@@ -1,0 +1,285 @@
+import { MODULE_ID, levelsFor, desired, darknessFor } from "./rules.js";
+import { loadPack } from "./pack.js";
+
+const CT = "pneuma-crewtools";
+
+/** Same rule as Crew Tools: the first active GM (by user id) does the GM work. */
+export function isPrimaryGM() {
+  return game.user?.isGM === true &&
+    Array.from(game.users).filter((u) => u.active && u.isGM).sort((a, b) => a.id.localeCompare(b.id))[0]?.id === game.user.id;
+}
+
+export function linkOf(scene) {
+  const f = scene?.flags?.[MODULE_ID];
+  return f?.pack && f?.hqActorId ? f : null;
+}
+
+export function linkedScenes() {
+  return game.scenes.filter((s) => linkOf(s));
+}
+
+/** Read one HQ from Crew Tools. Returns null (never throws) when it can't be read. */
+export function readHq(hqActorId) {
+  const api = game.modules.get(CT)?.active ? game.modules.get(CT).api : null;
+  const state = api?.headquarters?.getState?.(false);
+  if (!state || !Array.isArray(state.headquarters)) return null;
+  return state.headquarters.find((h) => h.actorId === hqActorId || h.id === hqActorId) ?? null;
+}
+
+let warned = false;
+function warnOnce(message) {
+  if (warned) return;
+  warned = true;
+  if (game.user?.isGM) ui.notifications.warn(`RAVEN//OS HQ: ${message}`);
+  console.warn(`${MODULE_ID} | ${message}`);
+}
+
+const managed = (doc) => doc.flags?.[MODULE_ID]?.key;
+const srcOf = (pack, src) => (/^(modules|systems|worlds|https?:)/.test(src) ? src : pack.base + src);
+const activeModules = () => new Set(game.modules.filter((m) => m.active).map((m) => m.id));
+/** The emblem pictures chosen for this HQ: { floor, entry } paths, or {} for none. */
+export function emblemImages(scene, pack) {
+  const e = scene?.flags?.[MODULE_ID]?.emblem;
+  if (!e || e.id === "none") return {};
+  if (e.id === "custom") return e.src ? { floor: e.src, entry: e.src } : {};
+  const preset = (pack.emblems ?? []).find((p) => p.id === e.id);
+  return preset ? { floor: preset.floor, entry: preset.entry } : {};
+}
+export const modeOf = (scene) => scene.flags?.[MODULE_ID]?.mode ?? "normal";
+const hourNow = () => { const c = game.time?.components; return c ? c.hour + (c.minute ?? 0) / 60 : null; };
+
+/** The darkness an HQ scene should have right now. */
+export function targetDarkness(scene, pack) {
+  const f = scene.flags[MODULE_ID];
+  return darknessFor(pack.environment, modeOf(scene), f.dayNight === false ? null : hourNow());
+}
+
+function tileData(pack, t, w) {
+  const first = t.states?.[0]?.src;
+  const src = srcOf(pack, w.src ?? (t.requires || t.image ? "blank.webp" : first));
+  const video = /\.(webm|mp4)$/i.test(src) ? { video: { loop: true, autoplay: true, volume: 0 } } : {};
+  return { x: t.rect[0], y: t.rect[1], width: t.rect[2], height: t.rect[3], sort: t.sort ?? 0, locked: true,
+    alpha: w.src ? w.alpha : 0, texture: { src, ...(t.image ? { fit: "contain" } : {}) }, ...video, flags: { [MODULE_ID]: { key: t.key, pack: pack.id } } };
+}
+function lightData(pack, l, w) {
+  return { x: l.x, y: l.y, walls: true, hidden: !w.on,
+    config: { dim: l.config.dim, bright: l.config.bright ?? 0, color: l.config.color, alpha: l.config.alpha ?? 0.3,
+      animation: { type: l.config.animation?.type ?? null, speed: l.config.animation?.speed ?? 5, intensity: l.config.animation?.intensity ?? 5 } },
+    flags: { [MODULE_ID]: { key: l.key, pack: pack.id } } };
+}
+
+/**
+ * Bring one linked scene in line with Crew Tools (or with preview levels).
+ * Changes only: tile picture + alpha, light on/off, darkness, and the lock on doors of unbuilt rooms.
+ * Only on documents this module created. Fail closed: if anything doesn't add up, change nothing.
+ */
+export async function syncScene(scene, { levels = null, quiet = true } = {}) {
+  const link = linkOf(scene);
+  if (!link) return { ok: false, reason: "not-linked" };
+  if (!game.user.isGM) return { ok: false, reason: "not-gm" };
+  let pack;
+  try { pack = await loadPack(link.pack); } catch (err) { warnOnce(err.message); return { ok: false, reason: "pack" }; }
+
+  const preview = levels ?? link.preview ?? null;
+  let use = preview;
+  if (!use) {
+    const hq = readHq(link.hqActorId);
+    if (!hq) { warnOnce("Crew Tools HQ not found; the HQ map was left as it is."); return { ok: false, reason: "no-hq" }; }
+    use = levelsFor(pack, hq.improvements);
+  }
+  const want = desired(pack, use, { mode: modeOf(scene), modules: activeModules(), images: emblemImages(scene, pack) });
+
+  // Every pack key must have exactly one document on the scene.
+  const tiles = new Map(), lights = new Map();
+  for (const t of scene.tiles) { const k = managed(t); if (!k) continue; if (tiles.has(k)) { warnOnce(`Duplicate HQ tile "${k}"; map left as it is. Use "Update map" in the HQ Map window.`); return { ok: false, reason: "duplicate" }; } tiles.set(k, t); }
+  for (const l of scene.lights) { const k = managed(l); if (!k) continue; if (lights.has(k)) { warnOnce(`Duplicate HQ light "${k}"; map left as it is. Use "Update map" in the HQ Map window.`); return { ok: false, reason: "duplicate" }; } lights.set(k, l); }
+  const missing = [...Object.keys(want.tiles).filter((k) => !tiles.has(k)), ...Object.keys(want.lights).filter((k) => !lights.has(k))];
+  if (missing.length) { warnOnce(`The HQ map is missing ${missing.length} piece(s) from its art pack; it was left as it is. Use "Update map" in the HQ Map window.`); return { ok: false, reason: "missing", missing }; }
+
+  const tileUpdates = [];
+  for (const [key, w] of Object.entries(want.tiles)) {
+    const doc = tiles.get(key);
+    const u = { _id: doc.id };
+    if (w.src) {
+      const src = srcOf(pack, w.src);
+      if (doc.texture.src !== src) u["texture.src"] = src;
+      if (Math.abs(doc.alpha - w.alpha) > 0.001) u.alpha = w.alpha;
+    } else if (doc.alpha !== 0) u.alpha = 0;
+    if (doc.hidden) u.hidden = false;
+    if (Object.keys(u).length > 1) tileUpdates.push(u);
+  }
+  const lightUpdates = [];
+  for (const [key, w] of Object.entries(want.lights)) {
+    const doc = lights.get(key);
+    if (doc.hidden === w.on) lightUpdates.push({ _id: doc.id, hidden: !w.on });
+  }
+  // Doors of unbuilt rooms are locked; they unlock when the room is built. A door the GM unlocked by hand stays unlocked.
+  const wallUpdates = [];
+  for (const wall of scene.walls) {
+    const f = wall.flags?.[MODULE_ID];
+    if (!f?.room || wall.door !== 1) continue;
+    const built = (use[f.room] ?? 0) > 0;
+    if (!built && !f.autoLocked) wallUpdates.push({ _id: wall.id, ds: 2, [`flags.${MODULE_ID}.autoLocked`]: true });
+    else if (built && f.autoLocked) wallUpdates.push({ _id: wall.id, ...(wall.ds === 2 ? { ds: 0 } : {}), [`flags.${MODULE_ID}.autoLocked`]: false });
+  }
+
+  // Load new pictures first so rooms don't flash empty while they change.
+  const load = foundry.canvas?.loadTexture ?? globalThis.loadTexture;
+  if (load) await Promise.allSettled(tileUpdates.filter((u) => u["texture.src"] && !/\.(webm|mp4)$/i.test(u["texture.src"])).map((u) => load(u["texture.src"])));
+
+  if (tileUpdates.length) await scene.updateEmbeddedDocuments("Tile", tileUpdates);
+  if (lightUpdates.length) await scene.updateEmbeddedDocuments("AmbientLight", lightUpdates);
+  if (wallUpdates.length) await scene.updateEmbeddedDocuments("Wall", wallUpdates);
+  const dark = targetDarkness(scene, pack);
+  if (Math.abs(scene.environment.darknessLevel - dark) > 0.005) await scene.update({ "environment.darknessLevel": dark }, { animateDarkness: 1500 });
+  warned = false;
+  const result = { ok: true, tiles: tileUpdates.length, lights: lightUpdates.length, doors: wallUpdates.length, levels: use, preview: Boolean(preview) };
+  if (!quiet) ui.notifications.info(`RAVEN//OS HQ: map synced (${result.tiles} room pictures, ${result.lights} lights changed).`);
+  return result;
+}
+
+/** Wall documents for a pack. "terrain" = chain-link fence: blocks movement, only limits sight, light and sound. */
+function wallData(pack) {
+  return pack.walls.map(([x0, y0, x1, y1, door, kind, room]) => ({
+    c: [x0, y0, x1, y1], door: door ? 1 : 0,
+    ...(kind === "terrain" ? { sight: 10, light: 10, sound: 10, move: 20 } : {}),
+    flags: { [MODULE_ID]: { pack: pack.id, ...(room ? { room } : {}) } },
+  }));
+}
+
+/** Replace this module's walls and doors on an HQ scene with the pack's (GM). Walls the GM drew by hand are left alone. */
+export async function rebuildWalls(scene) {
+  const link = linkOf(scene);
+  if (!link) throw new Error("This scene is not an HQ scene.");
+  const pack = await loadPack(link.pack);
+  const old = scene.walls.filter((w) => w.flags?.[MODULE_ID]).map((w) => w.id);
+  if (old.length) await scene.deleteEmbeddedDocuments("Wall", old);
+  const made = await scene.createEmbeddedDocuments("Wall", wallData(pack));
+  return { removed: old.length, created: made.length };
+}
+
+/** Set the scene's darkness and global light to the pack's values for the current mode and hour (GM). */
+export async function applyEnvironment(scene) {
+  const link = linkOf(scene);
+  if (!link) throw new Error("This scene is not an HQ scene.");
+  const pack = await loadPack(link.pack);
+  return scene.update({ environment: { darknessLevel: targetDarkness(scene, pack), globalLight: { enabled: pack.environment?.globalLight ?? true } } });
+}
+
+/**
+ * Bring an existing HQ scene up to its art pack after the pack changed (GM): adds missing pieces, removes ones the pack dropped,
+ * resets this module's lights, tile positions, walls and doors. Hand-made walls, lights, tiles and tokens are left alone.
+ */
+export async function upgradeScene(scene) {
+  const link = linkOf(scene);
+  if (!link) throw new Error("This scene is not an HQ scene.");
+  const pack = await loadPack(link.pack);
+  const off = { src: null, alpha: 1 };
+  const tKeys = new Map(pack.tiles.map((t) => [t.key, t])), lKeys = new Map(pack.lights.map((l) => [l.key, l]));
+  const out = { tilesAdded: 0, tilesRemoved: 0, lightsAdded: 0, lightsRemoved: 0 };
+  const seenT = new Set(), seenL = new Set(), delT = [], delL = [], updT = [], updL = [];
+  for (const d of scene.tiles) { const k = managed(d); if (!k) continue; if (!tKeys.has(k) || seenT.has(k)) delT.push(d.id); else { seenT.add(k); const t = tKeys.get(k); updT.push({ _id: d.id, x: t.rect[0], y: t.rect[1], width: t.rect[2], height: t.rect[3], sort: t.sort ?? 0, ...(t.image ? { "texture.fit": "contain" } : {}) }); } }
+  for (const d of scene.lights) { const k = managed(d); if (!k) continue; if (!lKeys.has(k) || seenL.has(k)) delL.push(d.id); else { seenL.add(k); const l = lightData(pack, lKeys.get(k), { on: !d.hidden }); updL.push({ _id: d.id, x: l.x, y: l.y, config: l.config }); } }
+  if (delT.length) await scene.deleteEmbeddedDocuments("Tile", delT);
+  if (delL.length) await scene.deleteEmbeddedDocuments("AmbientLight", delL);
+  if (updT.length) await scene.updateEmbeddedDocuments("Tile", updT);
+  if (updL.length) await scene.updateEmbeddedDocuments("AmbientLight", updL);
+  const newT = pack.tiles.filter((t) => !seenT.has(t.key)).map((t) => tileData(pack, t, off));
+  const newL = pack.lights.filter((l) => !seenL.has(l.key)).map((l) => lightData(pack, l, { on: false }));
+  if (newT.length) await scene.createEmbeddedDocuments("Tile", newT);
+  if (newL.length) await scene.createEmbeddedDocuments("AmbientLight", newL);
+  Object.assign(out, { tilesAdded: newT.length, tilesRemoved: delT.length, lightsAdded: newL.length, lightsRemoved: delL.length });
+  out.walls = await rebuildWalls(scene);
+  await scene.update({ [`flags.${MODULE_ID}.packVersion`]: pack.version, "environment.globalLight.enabled": pack.environment?.globalLight ?? true });
+  out.sync = await syncScene(scene);
+  return out;
+}
+
+/** Choose this HQ's emblem (GM): { id: "none" }, { id: "<preset id>" } or { id: "custom", src: "<image path>" }. */
+export async function setEmblem(scene, emblem) {
+  if (!linkOf(scene)) throw new Error("This scene is not an HQ scene.");
+  await scene.update({ [`flags.${MODULE_ID}.emblem`]: emblem });
+  return syncScene(scene);
+}
+
+/** Power state of the base: "normal", "emergency" (red beacons only) or "blackout" (GM). */
+export async function setMode(scene, mode) {
+  if (!["normal", "emergency", "blackout"].includes(mode)) throw new Error("Unknown mode.");
+  await scene.update({ [`flags.${MODULE_ID}.mode`]: mode });
+  return syncScene(scene);
+}
+/** Alarm sound on or off for everyone on the scene (GM). */
+export async function setAlarm(scene, on) {
+  return scene.update({ [`flags.${MODULE_ID}.alarm`]: Boolean(on) });
+}
+/** Dim the base late at night by the in-game clock, or not (GM). */
+export async function setDayNight(scene, on) {
+  await scene.update({ [`flags.${MODULE_ID}.dayNight`]: Boolean(on) });
+  return syncScene(scene);
+}
+/** In-game time moved: adjust darkness on HQ scenes if the hour calls for it (primary GM only). */
+export async function onWorldTime() {
+  if (!isPrimaryGM()) return;
+  for (const scene of linkedScenes()) {
+    try {
+      const pack = await loadPack(linkOf(scene).pack);
+      const dark = targetDarkness(scene, pack);
+      if (Math.abs(scene.environment.darknessLevel - dark) > 0.005) await scene.update({ "environment.darknessLevel": dark }, { animateDarkness: 3000 });
+    } catch (err) { console.warn(MODULE_ID, err); }
+  }
+}
+
+/** Build a new scene from an art pack and link it to a Crew Tools HQ. Creates one scene; touches nothing else. */
+export async function buildScene({ packId = "last-haiku", hqActorId, name, emblem = { id: "none" } } = {}) {
+  if (!game.user.isGM) throw new Error("Only a GM can build the HQ scene.");
+  const pack = await loadPack(packId);
+  const hq = readHq(hqActorId);
+  if (!hq) throw new Error("That Crew Tools HQ was not found.");
+  if (linkedScenes().some((s) => linkOf(s).hqActorId === hq.actorId)) throw new Error("This HQ already has a linked scene.");
+  const want = desired(pack, levelsFor(pack, hq.improvements), { mode: "normal", modules: activeModules(), images: emblemImages({ flags: { [MODULE_ID]: { emblem } } }, pack) });
+  const env = pack.environment ?? {};
+  const tiles = pack.tiles.map((t) => tileData(pack, t, want.tiles[t.key]));
+  const lights = pack.lights.map((l) => lightData(pack, l, want.lights[l.key]));
+  const walls = wallData(pack);
+
+  // Indoor scene: keep the Night City weather module's rain and clouds off it (same flag the old HQ scene carries).
+  const indoor = game.modules.get("simple-weather-night-city")?.active ? { "simple-weather-night-city": { "swr-fxActive": false } } : {};
+
+  return Scene.implementation.create({
+    name: name ?? `${hq.name} — HQ`,
+    width: pack.width, height: pack.height, padding: 0, backgroundColor: "#0a0a0c",
+    grid: { type: 1, size: pack.grid.size, distance: pack.grid.distance, units: pack.grid.units, alpha: 0.12 },
+    tokenVision: env.tokenVision ?? false, fog: { exploration: false },
+    environment: { darknessLevel: darknessFor(env, "normal", hourNow()), globalLight: { enabled: env.globalLight ?? true } },
+    navigation: false,
+    tiles, lights, walls,
+    flags: { ...indoor, [MODULE_ID]: { pack: pack.id, packVersion: pack.version, hqActorId: hq.actorId, links: {}, mode: "normal", dayNight: true, emblem } },
+  });
+}
+
+/** Preview any levels without buying (GM). Pass null to go back to the real levels. */
+export async function previewLevels(scene, levels) {
+  if (!linkOf(scene)) throw new Error("This scene is not an HQ scene.");
+  await scene.update({ [`flags.${MODULE_ID}.preview`]: levels ?? null });
+  return syncScene(scene);
+}
+
+/** Point a click spot (e.g. "stairs") at another scene. Pass null to clear. */
+export async function setLink(scene, key, targetSceneId) {
+  if (!linkOf(scene)) throw new Error("This scene is not an HQ scene.");
+  if (targetSceneId && !game.scenes.get(targetSceneId)) throw new Error("That scene does not exist.");
+  // A new destination forgets where the old scene's return button sat.
+  return scene.update({ [`flags.${MODULE_ID}.links.${key}`]: targetSceneId ?? null, [`flags.${MODULE_ID}.returns.-=${key}`]: null });
+}
+
+/** Crew Tools saved an HQ page: sync the scenes linked to that HQ (primary GM only, debounced). */
+let timer = null;
+export function onHqPageChange(page) {
+  const f = page?.flags?.[CT];
+  if (f?.recordKey !== "hq" || !f.hqActorId) return;
+  if (!isPrimaryGM()) return;
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    for (const s of linkedScenes()) if (linkOf(s).hqActorId === f.hqActorId) syncScene(s).catch((e) => console.error(MODULE_ID, e));
+  }, 250);
+}

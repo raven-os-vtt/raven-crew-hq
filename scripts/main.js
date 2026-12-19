@@ -1,0 +1,63 @@
+import { MODULE_ID, improvementLevel, levelsFor, desired } from "./rules.js";
+import { loadPack, clearPackCache } from "./pack.js";
+import { setEmblem, upgradeScene, setMode, setAlarm, setDayNight, onWorldTime, rebuildWalls, applyEnvironment, buildScene, syncScene, previewLevels, setLink, linkOf, linkedScenes, readHq, isPrimaryGM, onHqPageChange } from "./scene.js";
+import { drawHotspots } from "./hotspots.js";
+import { openConsole, refreshConsole } from "./console.js";
+import { registerRoomInfoKey, hideRoomInfo } from "./labels.js";
+import { applyAlarm } from "./alarm.js";
+import { registerCrewSetting, crewList, saveCrew, deleteCrew } from "./crews.js";
+import { registerVoteSetting, registerVoteSocket, refreshVoteUi, onVoteUi, openVoteWindow, openVote, closeVote, clearVote, voteState, votersFor, setCrew } from "./vote.js";
+
+Hooks.once("ready", () => {
+  const mod = game.modules.get(MODULE_ID);
+  mod.api = {
+    buildScene, syncScene, previewLevels, setLink, linkOf, linkedScenes, readHq, loadPack, clearPackCache, openConsole, rebuildWalls, applyEnvironment, upgradeScene, setMode, setAlarm, setDayNight,
+    vote: { state: voteState, open: openVote, close: closeVote, clear: clearVote, window: openVoteWindow, votersFor, setCrew },
+    crews: { list: crewList, save: saveCrew, remove: deleteCrew },
+    setEmblem,
+    rules: { improvementLevel, levelsFor, desired },
+    /** Sync every linked HQ scene now. */
+    syncAll: async () => { const out = []; for (const s of linkedScenes()) out.push(await syncScene(s)); return out; },
+  };
+  // One reconcile at start, by the primary GM only.
+  if (isPrimaryGM()) for (const s of linkedScenes()) syncScene(s).catch((e) => console.error(MODULE_ID, e));
+  addHudButton();
+  registerVoteSocket(); onVoteUi(refreshConsole); onVoteUi(drawHotspots); refreshVoteUi();
+  console.log(`${MODULE_ID} | ${mod.version} ready`);
+});
+
+// GM entry points: Configure Settings → RAVEN//OS HQ, and a button in the Crew Tools HUD.
+Hooks.once("init", () => {
+  registerRoomInfoKey();
+  registerVoteSetting();
+  registerCrewSetting(() => { refreshConsole(); refreshVoteUi(); });
+  game.settings.registerMenu(MODULE_ID, "console", {
+    name: "HQ map console", label: "Open HQ map console", hint: "See what the HQ map shows, set where the stairs lead, preview upgrades.",
+    icon: "fas fa-warehouse", restricted: true,
+    type: class extends foundry.applications.api.ApplicationV2 { render() { openConsole(); return this; } },
+  });
+});
+function addHudButton() {
+  if (!game.user.isGM) return;
+  const shortcuts = game.modules.get("pneuma-crewtools")?.api?.hudShortcuts;
+  if (!shortcuts?.register) return;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "rhq-hudbtn"; btn.textContent = "HQ Map"; btn.title = "Open the HQ map console";
+  btn.addEventListener("click", (ev) => { ev.preventDefault(); openConsole(); });
+  try { shortcuts.register(MODULE_ID, btn); } catch (err) { console.warn(MODULE_ID, "HUD button not added", err); }
+}
+
+// Crew Tools saves every purchase, upgrade, edit and removal to the HQ's journal page.
+Hooks.on("updateJournalEntryPage", (page) => { onHqPageChange(page); refreshConsole(); });
+Hooks.on("createJournalEntryPage", (page) => { onHqPageChange(page); refreshConsole(); });
+
+// Click spots (stairs, crew stash) on HQ scenes, redrawn when a link changes.
+Hooks.on("canvasReady", () => { hideRoomInfo(); drawHotspots(); applyAlarm(); });
+Hooks.on("canvasTearDown", () => { hideRoomInfo(); });
+Hooks.on("updateWorldTime", foundry.utils.debounce(() => onWorldTime(), 500));
+Hooks.on("updateScene", (scene, changed) => {
+  if (changed.flags?.[MODULE_ID]) drawHotspots();   // also redraws return buttons on the scene a link leads to
+  if (scene === canvas.scene && changed.flags?.[MODULE_ID]) applyAlarm();
+  if (changed.flags?.[MODULE_ID] || "name" in changed) refreshConsole();
+});
+for (const h of ["updateTile", "updateAmbientLight", "createScene", "deleteScene"]) Hooks.on(h, () => refreshConsole());

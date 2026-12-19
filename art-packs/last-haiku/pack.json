@@ -1,0 +1,3599 @@
+{
+ "id": "last-haiku",
+ "name": "Basement HQ",
+ "version": "2.2.1",
+ "format": 2,
+ "alarm": "alarm.ogg",
+ "emblems": [
+  {
+   "id": "last-haiku",
+   "name": "The Last Haiku",
+   "floor": "emblem-last-haiku.webp",
+   "entry": "emblem-last-haiku-full.webp"
+  }
+ ],
+ "grid": {
+  "size": 144,
+  "distance": 2,
+  "units": "m"
+ },
+ "width": 3840,
+ "height": 3456,
+ "environment": {
+  "darknessLevel": 0.6,
+  "globalLight": false,
+  "tokenVision": false,
+  "night": 0.2,
+  "emergency": 0.85,
+  "blackout": 0.97
+ },
+ "tiles": [
+  {
+   "key": "workshop",
+   "rect": [
+    0,
+    0,
+    1152,
+    768
+   ],
+   "sort": 10,
+   "source": "workshop",
+   "label": "Workshop",
+   "info": [
+    "A Tech using Maker specialties here banks the same time toward a second project.",
+    "And toward a third project as well."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "workshop-0.webp",
+     "label": "Not built"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "workshop-1.webp",
+     "label": "Built"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "workshop-2.webp",
+     "label": "Upgraded"
+    }
+   ]
+  },
+  {
+   "key": "serverRoom",
+   "rect": [
+    1152,
+    0,
+    768,
+    768
+   ],
+   "sort": 10,
+   "source": "serverRoom",
+   "label": "Server Room",
+   "info": [
+    "The HQ gets its own NET Architecture: 20,000eb of home defences.",
+    "A Netrunner can make, upgrade and invent cyberdecks, hardware and programs."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "serverRoom-0.webp",
+     "label": "Not built"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "serverRoom-1.webp",
+     "label": "Built"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "serverRoom-2.webp",
+     "label": "Upgraded"
+    }
+   ]
+  },
+  {
+   "key": "workstation",
+   "rect": [
+    1920,
+    0,
+    768,
+    768
+   ],
+   "sort": 10,
+   "source": "workstation",
+   "label": "Workstation",
+   "info": [
+    "One of the Exec's Team Members becomes a full crew member who earns IP and pay.",
+    "That Team Member stays loyal no matter what, unless the Exec betrays them."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "workstation-0.webp",
+     "label": "Not built"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "workstation-1.webp",
+     "label": "Built"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "workstation-2.webp",
+     "label": "Upgraded"
+    }
+   ]
+  },
+  {
+   "key": "medbay",
+   "rect": [
+    2688,
+    0,
+    1152,
+    768
+   ],
+   "sort": 10,
+   "source": "medbay",
+   "label": "Medbay",
+   "info": [
+    "Crew heal as if BODY were 2 higher. Medtechs: +2 First Aid, Paramedic and Surgery.",
+    "A Medtech can make, upgrade and invent Street Drugs using Science (Chemistry)."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "medbay-0.webp",
+     "label": "Not built"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "medbay-1.webp",
+     "label": "Built"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "medbay-2.webp",
+     "label": "Upgraded"
+    }
+   ]
+  },
+  {
+   "key": "garage",
+   "rect": [
+    0,
+    960,
+    1152,
+    768
+   ],
+   "sort": 10,
+   "source": "garage",
+   "label": "Garage",
+   "info": [
+    "The crew owns a Compact Groundcar. It can take Vehicle Upgrades but can never be sold.",
+    "Nomads can spend a week of downtime to redo their Moto choices."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "garage-0.webp",
+     "label": "Not built"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "garage-1.webp",
+     "label": "Built"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "garage-2.webp",
+     "label": "Upgraded"
+    }
+   ]
+  },
+  {
+   "key": "trainingArea",
+   "rect": [
+    0,
+    1728,
+    1152,
+    768
+   ],
+   "sort": 10,
+   "source": "trainingArea",
+   "label": "Training Area",
+   "info": [
+    "A week of downtime to Practice one combat skill or Athletics: +1 with it until the next group IP.",
+    "Solos Practice two skills at once."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "trainingArea-0.webp",
+     "label": "Not built"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "trainingArea-1.webp",
+     "label": "Built"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "trainingArea-2.webp",
+     "label": "Upgraded"
+    }
+   ]
+  },
+  {
+   "key": "evidenceWall",
+   "rect": [
+    2688,
+    960,
+    1152,
+    768
+   ],
+   "sort": 10,
+   "source": "evidenceWall",
+   "label": "Evidence Wall",
+   "info": [
+    "Lawmen and Medias: +2 to investigation skills (Criminology, Deduction, Library Search and more) on ongoing cases.",
+    "Lawmen get +3 instead. A Media story built here counts as +1 Credibility for Believability."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "evidenceWall-0.webp",
+     "label": "Not built"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "evidenceWall-1.webp",
+     "label": "Built"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "evidenceWall-2.webp",
+     "label": "Upgraded"
+    }
+   ]
+  },
+  {
+   "key": "lounge",
+   "rect": [
+    2688,
+    1728,
+    1152,
+    768
+   ],
+   "sort": 10,
+   "source": "lounge",
+   "label": "Lounge",
+   "info": [
+    "Fixers: +2 to social and deal-making skills in meetings held here.",
+    "Fixers and Medias: +2 to set up an in-person meeting with their contacts or sources."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "lounge-0.webp",
+     "label": "Not built"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "lounge-1.webp",
+     "label": "Built"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "lounge-2.webp",
+     "label": "Upgraded"
+    }
+   ]
+  },
+  {
+   "key": "studio",
+   "rect": [
+    1152,
+    2688,
+    768,
+    768
+   ],
+   "sort": 10,
+   "source": "studio",
+   "label": "Studio",
+   "info": [
+    "Rockerboys: +2 to Acting, Composition, Play Instrument, Paint/Draw/Sculpt and Photograph/Film here.",
+    "A week of downtime refining a project gives +2, stacking each week until it is done or a 1 is rolled."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "studio-0.webp",
+     "label": "Not built"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "studio-1.webp",
+     "label": "Built"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "studio-2.webp",
+     "label": "Upgraded"
+    }
+   ]
+  },
+  {
+   "key": "lockup",
+   "rect": [
+    1920,
+    2688,
+    768,
+    768
+   ],
+   "sort": 10,
+   "source": "lockup",
+   "label": "Lockup",
+   "info": [
+    "Hold one prisoner. No escape without BODY 13 or higher.",
+    "Three separate cells. Lawmen: +2 Interrogation once a prisoner has spent a day inside."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "lockup-0.webp",
+     "label": "Not built"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "lockup-1.webp",
+     "label": "Built"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "lockup-2.webp",
+     "label": "Upgraded"
+    }
+   ]
+  },
+  {
+   "key": "ops",
+   "rect": [
+    1344,
+    960,
+    1152,
+    1152
+   ],
+   "sort": 10,
+   "source": "moraleBoost",
+   "label": "Operations Floor",
+   "info": [
+    "Monthly Lifestyle costs 50eb less for everyone.",
+    "Each further level adds a perk: Humanity recovery, faster healing, LUCK, better Hustles."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "ops-0.webp",
+     "label": "Morale stage 0"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "ops-1.webp",
+     "label": "Morale stage 1"
+    },
+    {
+     "min": 2,
+     "max": 2,
+     "src": "ops-2.webp",
+     "label": "Morale stage 2"
+    },
+    {
+     "min": 3,
+     "max": 4,
+     "src": "ops-3.webp",
+     "label": "Morale stage 3"
+    },
+    {
+     "min": 5,
+     "max": 7,
+     "src": "ops-4.webp",
+     "label": "Morale stage 4"
+    },
+    {
+     "min": 8,
+     "max": null,
+     "src": "ops-5.webp",
+     "label": "Morale stage 5"
+    }
+   ]
+  },
+  {
+   "key": "utility",
+   "rect": [
+    0,
+    2688,
+    1152,
+    768
+   ],
+   "sort": 10,
+   "source": null,
+   "label": "Utility Room",
+   "info": [
+    "Boiler, power and laundry. Always here."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "utility.webp"
+    }
+   ]
+  },
+  {
+   "key": "entry",
+   "rect": [
+    2688,
+    2688,
+    1152,
+    768
+   ],
+   "sort": 10,
+   "source": null,
+   "label": "Entry",
+   "info": [
+    "The way in, and the stairs up to the apartments."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "entry.webp"
+    }
+   ]
+  },
+  {
+   "key": "stash",
+   "rect": [
+    1344,
+    2112,
+    1152,
+    384
+   ],
+   "sort": 10,
+   "source": null,
+   "label": "Crew Stashes",
+   "info": [
+    "Personal lockers and the crew stash."
+   ],
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "stash.webp"
+    }
+   ]
+  },
+  {
+   "key": "emblem-ops",
+   "rect": [
+    1764,
+    1370,
+    288,
+    288
+   ],
+   "sort": 12,
+   "source": "moraleBoost",
+   "image": "floor",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "alpha": 0.22
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "alpha": 0.42
+    },
+    {
+     "min": 2,
+     "max": 2,
+     "alpha": 0.55
+    },
+    {
+     "min": 3,
+     "max": 4,
+     "alpha": 0.7
+    },
+    {
+     "min": 5,
+     "max": 7,
+     "alpha": 0.86
+    },
+    {
+     "min": 8,
+     "max": null,
+     "alpha": 0.92
+    }
+   ]
+  },
+  {
+   "key": "emblem-entry",
+   "rect": [
+    3081,
+    3059,
+    331,
+    331
+   ],
+   "sort": 12,
+   "source": null,
+   "image": "entry",
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "alpha": 0.5
+    }
+   ]
+  },
+  {
+   "key": "halls",
+   "rect": [
+    0,
+    0,
+    3840,
+    3456
+   ],
+   "sort": 0,
+   "source": "moraleBoost",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "halls-0.webp"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "halls-1.webp"
+    },
+    {
+     "min": 2,
+     "max": 2,
+     "src": "halls-2.webp"
+    },
+    {
+     "min": 3,
+     "max": 4,
+     "src": "halls-3.webp"
+    },
+    {
+     "min": 5,
+     "max": 7,
+     "src": "halls-4.webp"
+    },
+    {
+     "min": 8,
+     "max": null,
+     "src": "halls-5.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-workshop",
+   "rect": [
+    501,
+    772,
+    151,
+    101
+   ],
+   "sort": 2,
+   "source": "workshop",
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "line-workshop.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-serverRoom",
+   "rect": [
+    1461,
+    772,
+    151,
+    101
+   ],
+   "sort": 2,
+   "source": "serverRoom",
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "line-serverRoom.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-workstation",
+   "rect": [
+    2229,
+    772,
+    151,
+    101
+   ],
+   "sort": 2,
+   "source": "workstation",
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "line-workstation.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-medbay",
+   "rect": [
+    3189,
+    772,
+    151,
+    101
+   ],
+   "sort": 2,
+   "source": "medbay",
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "line-medbay.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-garage",
+   "rect": [
+    1156,
+    1269,
+    101,
+    151
+   ],
+   "sort": 2,
+   "source": "garage",
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "line-garage.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-trainingArea",
+   "rect": [
+    1156,
+    2037,
+    101,
+    151
+   ],
+   "sort": 2,
+   "source": "trainingArea",
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "line-trainingArea.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-evidenceWall",
+   "rect": [
+    2584,
+    1269,
+    101,
+    151
+   ],
+   "sort": 2,
+   "source": "evidenceWall",
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "line-evidenceWall.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-lounge",
+   "rect": [
+    2584,
+    2037,
+    756,
+    564
+   ],
+   "sort": 2,
+   "source": "lounge",
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "line-lounge.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-utility",
+   "rect": [
+    501,
+    2584,
+    151,
+    101
+   ],
+   "sort": 2,
+   "source": null,
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "line-utility.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-studio",
+   "rect": [
+    1461,
+    2584,
+    151,
+    101
+   ],
+   "sort": 2,
+   "source": "studio",
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "line-studio.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-lockup",
+   "rect": [
+    2229,
+    2584,
+    151,
+    101
+   ],
+   "sort": 2,
+   "source": "lockup",
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "line-lockup.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-entry",
+   "rect": [
+    3189,
+    2584,
+    151,
+    101
+   ],
+   "sort": 2,
+   "source": null,
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "line-entry.webp"
+    }
+   ]
+  },
+  {
+   "key": "line-ops",
+   "rect": [
+    1240,
+    856,
+    1361,
+    756
+   ],
+   "sort": 2,
+   "source": null,
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "line-ops.webp"
+    }
+   ]
+  },
+  {
+   "key": "boards-workshop-0",
+   "rect": [
+    468,
+    723,
+    216,
+    89
+   ],
+   "sort": 15,
+   "source": "workshop",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "boards-h.webp"
+    }
+   ]
+  },
+  {
+   "key": "boards-serverRoom-0",
+   "rect": [
+    1428,
+    723,
+    216,
+    89
+   ],
+   "sort": 15,
+   "source": "serverRoom",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "boards-h.webp"
+    }
+   ]
+  },
+  {
+   "key": "boards-workstation-0",
+   "rect": [
+    2196,
+    723,
+    216,
+    89
+   ],
+   "sort": 15,
+   "source": "workstation",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "boards-h.webp"
+    }
+   ]
+  },
+  {
+   "key": "boards-medbay-0",
+   "rect": [
+    3156,
+    723,
+    216,
+    89
+   ],
+   "sort": 15,
+   "source": "medbay",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "boards-h.webp"
+    }
+   ]
+  },
+  {
+   "key": "boards-garage-0",
+   "rect": [
+    1107,
+    1236,
+    89,
+    216
+   ],
+   "sort": 15,
+   "source": "garage",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "boards-v.webp"
+    }
+   ]
+  },
+  {
+   "key": "boards-trainingArea-0",
+   "rect": [
+    1107,
+    2004,
+    89,
+    216
+   ],
+   "sort": 15,
+   "source": "trainingArea",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "boards-v.webp"
+    }
+   ]
+  },
+  {
+   "key": "boards-evidenceWall-0",
+   "rect": [
+    2643,
+    1236,
+    89,
+    216
+   ],
+   "sort": 15,
+   "source": "evidenceWall",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "boards-v.webp"
+    }
+   ]
+  },
+  {
+   "key": "boards-lounge-0",
+   "rect": [
+    2643,
+    2004,
+    89,
+    216
+   ],
+   "sort": 15,
+   "source": "lounge",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "boards-v.webp"
+    }
+   ]
+  },
+  {
+   "key": "boards-lounge-1",
+   "rect": [
+    3156,
+    2451,
+    216,
+    89
+   ],
+   "sort": 15,
+   "source": "lounge",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "boards-h.webp"
+    }
+   ]
+  },
+  {
+   "key": "boards-studio-0",
+   "rect": [
+    1428,
+    2643,
+    216,
+    89
+   ],
+   "sort": 15,
+   "source": "studio",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "boards-h.webp"
+    }
+   ]
+  },
+  {
+   "key": "boards-lockup-0",
+   "rect": [
+    2196,
+    2643,
+    216,
+    89
+   ],
+   "sort": 15,
+   "source": "lockup",
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "boards-h.webp"
+    }
+   ]
+  },
+  {
+   "key": "fx-utility-steam",
+   "rect": [
+    0,
+    3106,
+    374,
+    374
+   ],
+   "sort": 20,
+   "source": null,
+   "requires": "jb2a_patreon",
+   "alpha": 0.6,
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "modules/jb2a_patreon/Library/Generic/Fog/AmbientFog001_001_Loop_White_500x500.webm"
+    }
+   ]
+  },
+  {
+   "key": "fx-workshop-sparks",
+   "rect": [
+    655,
+    310,
+    216,
+    216
+   ],
+   "sort": 20,
+   "source": "workshop",
+   "requires": "jb2a_patreon",
+   "alpha": 0.9,
+   "states": [
+    {
+     "min": 2,
+     "max": null,
+     "src": "modules/jb2a_patreon/Library/Generic/Lightning/StaticElectricity_01_Regular_Orange_400x400.webm"
+    }
+   ]
+  },
+  {
+   "key": "fx-medbay-mist",
+   "rect": [
+    3480,
+    0,
+    317,
+    317
+   ],
+   "sort": 20,
+   "source": "medbay",
+   "requires": "jb2a_patreon",
+   "alpha": 0.65,
+   "states": [
+    {
+     "min": 2,
+     "max": null,
+     "src": "modules/jb2a_patreon/Library/Generic/Fog/AmbientFog001_001_Loop_BlueTeal_500x500.webm"
+    }
+   ]
+  },
+  {
+   "key": "fx-serverRoom-static",
+   "rect": [
+    1260,
+    252,
+    245,
+    245
+   ],
+   "sort": 20,
+   "source": "serverRoom",
+   "requires": "jb2a_patreon",
+   "alpha": 0.8,
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "modules/jb2a_patreon/Library/Generic/Lightning/StaticElectricity_01_Regular_Blue_400x400.webm"
+    }
+   ]
+  },
+  {
+   "key": "fx-serverRoom-static2",
+   "rect": [
+    1447,
+    252,
+    245,
+    245
+   ],
+   "sort": 20,
+   "source": "serverRoom",
+   "requires": "jb2a_patreon",
+   "alpha": 0.8,
+   "states": [
+    {
+     "min": 2,
+     "max": null,
+     "src": "modules/jb2a_patreon/Library/Generic/Lightning/StaticElectricity_02_Regular_Blue_400x400.webm"
+    }
+   ]
+  },
+  {
+   "key": "fx-workstation-motes",
+   "rect": [
+    2016,
+    96,
+    576,
+    576
+   ],
+   "sort": 20,
+   "source": "workstation",
+   "requires": "jb2a_patreon",
+   "alpha": 0.8,
+   "states": [
+    {
+     "min": 2,
+     "max": null,
+     "src": "modules/jb2a_patreon/Library/Generic/Particles/Particles002/ParticlesComplete002_001_Few_BluePurple_600x600.webm"
+    }
+   ]
+  },
+  {
+   "key": "fx-studio-haze",
+   "rect": [
+    1205,
+    2832,
+    662,
+    662
+   ],
+   "sort": 20,
+   "source": "studio",
+   "requires": "jb2a_patreon",
+   "alpha": 0.4,
+   "states": [
+    {
+     "min": 2,
+     "max": null,
+     "src": "modules/jb2a_patreon/Library/Generic/Fog/AmbientFog001_001_Loop_Blue_1200x1200.webm"
+    }
+   ]
+  },
+  {
+   "key": "fx-lounge-smoke",
+   "rect": [
+    3264,
+    2016,
+    461,
+    461
+   ],
+   "sort": 20,
+   "source": "lounge",
+   "requires": "jb2a_patreon",
+   "alpha": 0.4,
+   "states": [
+    {
+     "min": 2,
+     "max": null,
+     "src": "modules/jb2a_patreon/Library/Generic/Fog/AmbientFog001_001_Loop_PurpleRed_500x500.webm"
+    }
+   ]
+  },
+  {
+   "key": "fx-trainingArea-embers",
+   "rect": [
+    230,
+    1915,
+    461,
+    461
+   ],
+   "sort": 20,
+   "source": "trainingArea",
+   "requires": "jb2a_patreon",
+   "alpha": 0.85,
+   "states": [
+    {
+     "min": 2,
+     "max": null,
+     "src": "modules/jb2a_patreon/Library/Generic/Fireflies/Fireflies_01_Orange_Few01_400x400.webm"
+    }
+   ]
+  },
+  {
+   "key": "fx-ops-fireflies",
+   "rect": [
+    1603,
+    1219,
+    634,
+    634
+   ],
+   "sort": 20,
+   "source": "moraleBoost",
+   "requires": "jb2a_patreon",
+   "alpha": 0.85,
+   "states": [
+    {
+     "min": 8,
+     "max": null,
+     "src": "modules/jb2a_patreon/Library/Generic/Fireflies/Fireflies_01_Yellow_Few01_400x400.webm"
+    }
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "key": "workshop-built0",
+   "source": "workshop",
+   "min": 1,
+   "max": null,
+   "x": 317,
+   "y": 317,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#ffb060",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "workshop-built1",
+   "source": "workshop",
+   "min": 1,
+   "max": null,
+   "x": 835,
+   "y": 317,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#ffb060",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "workshop-up0",
+   "source": "workshop",
+   "min": 2,
+   "max": null,
+   "x": 763,
+   "y": 418,
+   "config": {
+    "dim": 5,
+    "bright": 2,
+    "color": "#ffd27a",
+    "alpha": 0.7,
+    "animation": {
+     "type": "torch",
+     "speed": 8,
+     "intensity": 9
+    }
+   }
+  },
+  {
+   "key": "medbay-built0",
+   "source": "medbay",
+   "min": 1,
+   "max": null,
+   "x": 3019,
+   "y": 374,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#8fe6dc",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "medbay-built1",
+   "source": "medbay",
+   "min": 1,
+   "max": null,
+   "x": 3494,
+   "y": 374,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#8fe6dc",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "medbay-up0",
+   "source": "medbay",
+   "min": 2,
+   "max": null,
+   "x": 3638,
+   "y": 158,
+   "config": {
+    "dim": 5,
+    "bright": 2,
+    "color": "#40d0ff",
+    "alpha": 0.7,
+    "animation": {
+     "type": "pulse",
+     "speed": 4,
+     "intensity": 8
+    }
+   }
+  },
+  {
+   "key": "serverRoom-built0",
+   "source": "serverRoom",
+   "min": 1,
+   "max": null,
+   "x": 1526,
+   "y": 374,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#4aa0ff",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "serverRoom-up0",
+   "source": "serverRoom",
+   "min": 2,
+   "max": null,
+   "x": 1382,
+   "y": 374,
+   "config": {
+    "dim": 5,
+    "bright": 2,
+    "color": "#38c8ff",
+    "alpha": 0.65,
+    "animation": {
+     "type": "grid",
+     "speed": 4,
+     "intensity": 6
+    }
+   }
+  },
+  {
+   "key": "serverRoom-up1",
+   "source": "serverRoom",
+   "min": 2,
+   "max": null,
+   "x": 1728,
+   "y": 605,
+   "config": {
+    "dim": 4,
+    "bright": 1,
+    "color": "#2f7bff",
+    "alpha": 0.5,
+    "animation": {
+     "type": "pulse",
+     "speed": 3,
+     "intensity": 6
+    }
+   }
+  },
+  {
+   "key": "workstation-built0",
+   "source": "workstation",
+   "min": 1,
+   "max": null,
+   "x": 2294,
+   "y": 374,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#8a3cff",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "workstation-up0",
+   "source": "workstation",
+   "min": 2,
+   "max": null,
+   "x": 2194,
+   "y": 187,
+   "config": {
+    "dim": 6,
+    "bright": 2.5,
+    "color": "#6a1fd0",
+    "alpha": 0.7,
+    "animation": {
+     "type": "energy",
+     "speed": 4,
+     "intensity": 6
+    }
+   }
+  },
+  {
+   "key": "workstation-up1",
+   "source": "workstation",
+   "min": 2,
+   "max": null,
+   "x": 2525,
+   "y": 389,
+   "config": {
+    "dim": 4,
+    "bright": 1.5,
+    "color": "#b06bff",
+    "alpha": 0.5,
+    "animation": {
+     "type": "pulse",
+     "speed": 3,
+     "intensity": 5
+    }
+   }
+  },
+  {
+   "key": "garage-built0",
+   "source": "garage",
+   "min": 1,
+   "max": null,
+   "x": 360,
+   "y": 1334,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#ff9a3c",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "garage-built1",
+   "source": "garage",
+   "min": 1,
+   "max": null,
+   "x": 864,
+   "y": 1334,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#ff9a3c",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "garage-up0",
+   "source": "garage",
+   "min": 2,
+   "max": null,
+   "x": 950,
+   "y": 1133,
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#58c8ff",
+    "alpha": 0.6,
+    "animation": {
+     "type": "pulse",
+     "speed": 4,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "garage-up1",
+   "source": "garage",
+   "min": 2,
+   "max": null,
+   "x": 950,
+   "y": 1594,
+   "config": {
+    "dim": 4,
+    "bright": 1.5,
+    "color": "#ffb060",
+    "alpha": 0.6,
+    "animation": {
+     "type": "torch",
+     "speed": 5,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "trainingArea-built0",
+   "source": "trainingArea",
+   "min": 1,
+   "max": null,
+   "x": 374,
+   "y": 2131,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#ffb45a",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "trainingArea-built1",
+   "source": "trainingArea",
+   "min": 1,
+   "max": null,
+   "x": 864,
+   "y": 2102,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#ffb45a",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "trainingArea-up0",
+   "source": "trainingArea",
+   "min": 2,
+   "max": null,
+   "x": 130,
+   "y": 1858,
+   "config": {
+    "dim": 4,
+    "bright": 1.5,
+    "color": "#ff4fd8",
+    "alpha": 0.7,
+    "animation": {
+     "type": "pulse",
+     "speed": 5,
+     "intensity": 8
+    }
+   }
+  },
+  {
+   "key": "trainingArea-up1",
+   "source": "trainingArea",
+   "min": 2,
+   "max": null,
+   "x": 432,
+   "y": 1858,
+   "config": {
+    "dim": 4,
+    "bright": 1.5,
+    "color": "#ffb45a",
+    "alpha": 0.6,
+    "animation": {
+     "type": "torch",
+     "speed": 5,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "evidenceWall-built0",
+   "source": "evidenceWall",
+   "min": 1,
+   "max": null,
+   "x": 3034,
+   "y": 1334,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#ffb070",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "evidenceWall-built1",
+   "source": "evidenceWall",
+   "min": 1,
+   "max": null,
+   "x": 3523,
+   "y": 1363,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#ffb070",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "evidenceWall-up0",
+   "source": "evidenceWall",
+   "min": 2,
+   "max": null,
+   "x": 3264,
+   "y": 1032,
+   "config": {
+    "dim": 8,
+    "bright": 2,
+    "color": "#ff3020",
+    "alpha": 0.65,
+    "animation": {
+     "type": "pulse",
+     "speed": 3,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "lounge-built0",
+   "source": "lounge",
+   "min": 1,
+   "max": null,
+   "x": 3005,
+   "y": 2074,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#ff6a3c",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "lounge-built1",
+   "source": "lounge",
+   "min": 1,
+   "max": null,
+   "x": 3523,
+   "y": 2131,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#ff6a3c",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "lounge-up0",
+   "source": "lounge",
+   "min": 2,
+   "max": null,
+   "x": 3494,
+   "y": 2290,
+   "config": {
+    "dim": 6,
+    "bright": 2,
+    "color": "#ff2a20",
+    "alpha": 0.65,
+    "animation": {
+     "type": "torch",
+     "speed": 4,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "lounge-up1",
+   "source": "lounge",
+   "min": 2,
+   "max": null,
+   "x": 3538,
+   "y": 1858,
+   "config": {
+    "dim": 4,
+    "bright": 1.5,
+    "color": "#ff9a40",
+    "alpha": 0.5,
+    "animation": {
+     "type": "pulse",
+     "speed": 3,
+     "intensity": 5
+    }
+   }
+  },
+  {
+   "key": "studio-built0",
+   "source": "studio",
+   "min": 1,
+   "max": null,
+   "x": 1536,
+   "y": 3005,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#f4f6ff",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "studio-up0",
+   "source": "studio",
+   "min": 2,
+   "max": null,
+   "x": 1282,
+   "y": 3307,
+   "config": {
+    "dim": 5,
+    "bright": 2,
+    "color": "#ff1e2d",
+    "alpha": 0.8,
+    "animation": {
+     "type": "pulse",
+     "speed": 5,
+     "intensity": 8
+    }
+   }
+  },
+  {
+   "key": "studio-up1",
+   "source": "studio",
+   "min": 2,
+   "max": null,
+   "x": 1536,
+   "y": 3336,
+   "config": {
+    "dim": 4.5,
+    "bright": 1.5,
+    "color": "#ffffff",
+    "alpha": 0.38,
+    "animation": {
+     "type": "sunburst",
+     "speed": 3,
+     "intensity": 4
+    }
+   }
+  },
+  {
+   "key": "studio-up2",
+   "source": "studio",
+   "min": 2,
+   "max": null,
+   "x": 1786,
+   "y": 3307,
+   "config": {
+    "dim": 5,
+    "bright": 2,
+    "color": "#2350ff",
+    "alpha": 0.8,
+    "animation": {
+     "type": "pulse",
+     "speed": 6,
+     "intensity": 8
+    }
+   }
+  },
+  {
+   "key": "studio-up3",
+   "source": "studio",
+   "min": 2,
+   "max": null,
+   "x": 1325,
+   "y": 2832,
+   "config": {
+    "dim": 4,
+    "bright": 1.5,
+    "color": "#2350ff",
+    "alpha": 0.6,
+    "animation": {
+     "type": "revolving",
+     "speed": 4,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "studio-up4",
+   "source": "studio",
+   "min": 2,
+   "max": null,
+   "x": 1757,
+   "y": 2832,
+   "config": {
+    "dim": 4,
+    "bright": 1.5,
+    "color": "#ff1e2d",
+    "alpha": 0.6,
+    "animation": {
+     "type": "revolving",
+     "speed": 5,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "lockup-built0",
+   "source": "lockup",
+   "min": 1,
+   "max": null,
+   "x": 2294,
+   "y": 3034,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#e8f0ff",
+    "alpha": 0.38,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "lockup-up0",
+   "source": "lockup",
+   "min": 2,
+   "max": null,
+   "x": 2294,
+   "y": 3005,
+   "config": {
+    "dim": 5,
+    "bright": 2,
+    "color": "#ffffff",
+    "alpha": 0.6,
+    "animation": {
+     "type": "torch",
+     "speed": 7,
+     "intensity": 9
+    }
+   }
+  },
+  {
+   "key": "utility-boiler",
+   "source": null,
+   "min": 0,
+   "max": null,
+   "x": 187,
+   "y": 3293,
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#ff8a30",
+    "alpha": 0.6,
+    "animation": {
+     "type": "flame",
+     "speed": 5,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "utility-tube",
+   "source": null,
+   "min": 0,
+   "max": null,
+   "x": 806,
+   "y": 2918,
+   "config": {
+    "dim": 7,
+    "bright": 2,
+    "color": "#bcd8ff",
+    "alpha": 0.3,
+    "animation": {
+     "type": "torch",
+     "speed": 6,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "entry-stairs",
+   "source": null,
+   "min": 0,
+   "max": null,
+   "x": 3725,
+   "y": 3264,
+   "config": {
+    "dim": 5,
+    "bright": 2,
+    "color": "#60e0ff",
+    "alpha": 0.55,
+    "animation": {
+     "type": "pulse",
+     "speed": 3,
+     "intensity": 6
+    }
+   }
+  },
+  {
+   "key": "entry-warm",
+   "source": null,
+   "min": 0,
+   "max": null,
+   "x": 3120,
+   "y": 3034,
+   "config": {
+    "dim": 8,
+    "bright": 3,
+    "color": "#ffb070",
+    "alpha": 0.3,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "stash-bulb",
+   "source": null,
+   "min": 0,
+   "max": null,
+   "x": 1920,
+   "y": 2299,
+   "config": {
+    "dim": 6,
+    "bright": 2,
+    "color": "#ffb060",
+    "alpha": 0.4,
+    "animation": {
+     "type": "torch",
+     "speed": 4,
+     "intensity": 6
+    }
+   }
+  },
+  {
+   "key": "ops-s0",
+   "source": "moraleBoost",
+   "min": 0,
+   "max": 0,
+   "x": 1920,
+   "y": 1536,
+   "config": {
+    "dim": 10,
+    "bright": 0,
+    "color": "#9fb4c8",
+    "alpha": 0.3,
+    "animation": {
+     "type": "torch",
+     "speed": 6,
+     "intensity": 8
+    }
+   }
+  },
+  {
+   "key": "ops-s1",
+   "source": "moraleBoost",
+   "min": 1,
+   "max": 1,
+   "x": 1920,
+   "y": 1536,
+   "config": {
+    "dim": 10,
+    "bright": 4,
+    "color": "#ffb060",
+    "alpha": 0.29,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "ops-s2",
+   "source": "moraleBoost",
+   "min": 2,
+   "max": 2,
+   "x": 1920,
+   "y": 1536,
+   "config": {
+    "dim": 11,
+    "bright": 5,
+    "color": "#ffb060",
+    "alpha": 0.33,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "ops-s3",
+   "source": "moraleBoost",
+   "min": 3,
+   "max": 4,
+   "x": 1920,
+   "y": 1536,
+   "config": {
+    "dim": 12,
+    "bright": 6,
+    "color": "#ffb060",
+    "alpha": 0.37,
+    "animation": {
+     "type": "torch",
+     "speed": 3,
+     "intensity": 4
+    }
+   }
+  },
+  {
+   "key": "ops-s4",
+   "source": "moraleBoost",
+   "min": 5,
+   "max": 7,
+   "x": 1920,
+   "y": 1536,
+   "config": {
+    "dim": 13,
+    "bright": 7,
+    "color": "#ffb060",
+    "alpha": 0.41000000000000003,
+    "animation": {
+     "type": "torch",
+     "speed": 3,
+     "intensity": 4
+    }
+   }
+  },
+  {
+   "key": "ops-s5",
+   "source": "moraleBoost",
+   "min": 8,
+   "max": null,
+   "x": 1920,
+   "y": 1536,
+   "config": {
+    "dim": 14,
+    "bright": 8,
+    "color": "#ffb060",
+    "alpha": 0.45,
+    "animation": {
+     "type": "torch",
+     "speed": 3,
+     "intensity": 4
+    }
+   }
+  },
+  {
+   "key": "hall-cold-0",
+   "source": "moraleBoost",
+   "min": 0,
+   "max": 0,
+   "x": 1248,
+   "y": 864,
+   "config": {
+    "dim": 6,
+    "bright": 0,
+    "color": "#9fb4c8",
+    "alpha": 0.25,
+    "animation": {
+     "type": "torch",
+     "speed": 7,
+     "intensity": 9
+    }
+   }
+  },
+  {
+   "key": "hall-warm-0",
+   "source": "moraleBoost",
+   "min": 1,
+   "max": null,
+   "x": 1248,
+   "y": 864,
+   "config": {
+    "dim": 7,
+    "bright": 2,
+    "color": "#ffb878",
+    "alpha": 0.3,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "hall-cold-1",
+   "source": "moraleBoost",
+   "min": 0,
+   "max": 0,
+   "x": 2592,
+   "y": 864,
+   "config": {
+    "dim": 6,
+    "bright": 0,
+    "color": "#9fb4c8",
+    "alpha": 0.25,
+    "animation": {
+     "type": "torch",
+     "speed": 7,
+     "intensity": 9
+    }
+   }
+  },
+  {
+   "key": "hall-warm-1",
+   "source": "moraleBoost",
+   "min": 1,
+   "max": null,
+   "x": 2592,
+   "y": 864,
+   "config": {
+    "dim": 7,
+    "bright": 2,
+    "color": "#ffb878",
+    "alpha": 0.3,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "hall-cold-2",
+   "source": "moraleBoost",
+   "min": 0,
+   "max": 0,
+   "x": 1248,
+   "y": 2592,
+   "config": {
+    "dim": 6,
+    "bright": 0,
+    "color": "#9fb4c8",
+    "alpha": 0.25,
+    "animation": {
+     "type": "torch",
+     "speed": 7,
+     "intensity": 9
+    }
+   }
+  },
+  {
+   "key": "hall-warm-2",
+   "source": "moraleBoost",
+   "min": 1,
+   "max": null,
+   "x": 1248,
+   "y": 2592,
+   "config": {
+    "dim": 7,
+    "bright": 2,
+    "color": "#ffb878",
+    "alpha": 0.3,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "hall-cold-3",
+   "source": "moraleBoost",
+   "min": 0,
+   "max": 0,
+   "x": 2592,
+   "y": 2592,
+   "config": {
+    "dim": 6,
+    "bright": 0,
+    "color": "#9fb4c8",
+    "alpha": 0.25,
+    "animation": {
+     "type": "torch",
+     "speed": 7,
+     "intensity": 9
+    }
+   }
+  },
+  {
+   "key": "hall-warm-3",
+   "source": "moraleBoost",
+   "min": 1,
+   "max": null,
+   "x": 2592,
+   "y": 2592,
+   "config": {
+    "dim": 7,
+    "bright": 2,
+    "color": "#ffb878",
+    "alpha": 0.3,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "hall-cold-4",
+   "source": "moraleBoost",
+   "min": 0,
+   "max": 0,
+   "x": 576,
+   "y": 864,
+   "config": {
+    "dim": 6,
+    "bright": 0,
+    "color": "#9fb4c8",
+    "alpha": 0.25,
+    "animation": {
+     "type": "torch",
+     "speed": 7,
+     "intensity": 9
+    }
+   }
+  },
+  {
+   "key": "hall-warm-4",
+   "source": "moraleBoost",
+   "min": 1,
+   "max": null,
+   "x": 576,
+   "y": 864,
+   "config": {
+    "dim": 7,
+    "bright": 2,
+    "color": "#ffb878",
+    "alpha": 0.3,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "hall-cold-5",
+   "source": "moraleBoost",
+   "min": 0,
+   "max": 0,
+   "x": 576,
+   "y": 2592,
+   "config": {
+    "dim": 6,
+    "bright": 0,
+    "color": "#9fb4c8",
+    "alpha": 0.25,
+    "animation": {
+     "type": "torch",
+     "speed": 7,
+     "intensity": 9
+    }
+   }
+  },
+  {
+   "key": "hall-warm-5",
+   "source": "moraleBoost",
+   "min": 1,
+   "max": null,
+   "x": 576,
+   "y": 2592,
+   "config": {
+    "dim": 7,
+    "bright": 2,
+    "color": "#ffb878",
+    "alpha": 0.3,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "hall-cold-6",
+   "source": "moraleBoost",
+   "min": 0,
+   "max": 0,
+   "x": 3264,
+   "y": 864,
+   "config": {
+    "dim": 6,
+    "bright": 0,
+    "color": "#9fb4c8",
+    "alpha": 0.25,
+    "animation": {
+     "type": "torch",
+     "speed": 7,
+     "intensity": 9
+    }
+   }
+  },
+  {
+   "key": "hall-warm-6",
+   "source": "moraleBoost",
+   "min": 1,
+   "max": null,
+   "x": 3264,
+   "y": 864,
+   "config": {
+    "dim": 7,
+    "bright": 2,
+    "color": "#ffb878",
+    "alpha": 0.3,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "hall-cold-7",
+   "source": "moraleBoost",
+   "min": 0,
+   "max": 0,
+   "x": 3264,
+   "y": 2592,
+   "config": {
+    "dim": 6,
+    "bright": 0,
+    "color": "#9fb4c8",
+    "alpha": 0.25,
+    "animation": {
+     "type": "torch",
+     "speed": 7,
+     "intensity": 9
+    }
+   }
+  },
+  {
+   "key": "hall-warm-7",
+   "source": "moraleBoost",
+   "min": 1,
+   "max": null,
+   "x": 3264,
+   "y": 2592,
+   "config": {
+    "dim": 7,
+    "bright": 2,
+    "color": "#ffb878",
+    "alpha": 0.3,
+    "animation": {
+     "type": null
+    }
+   }
+  },
+  {
+   "key": "emergency-0",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 576,
+   "y": 384,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-1",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 1536,
+   "y": 384,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-2",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 2304,
+   "y": 384,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-3",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 3264,
+   "y": 384,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-4",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 576,
+   "y": 1344,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-5",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 576,
+   "y": 2112,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-6",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 3264,
+   "y": 1344,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-7",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 3264,
+   "y": 2112,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-8",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 1920,
+   "y": 1536,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-9",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 1920,
+   "y": 2304,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-10",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 576,
+   "y": 3072,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-11",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 1536,
+   "y": 3072,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-12",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 2304,
+   "y": 3072,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-13",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 3264,
+   "y": 3072,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-14",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 1248,
+   "y": 864,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-15",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 2592,
+   "y": 864,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-16",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 1248,
+   "y": 2592,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  },
+  {
+   "key": "emergency-17",
+   "source": null,
+   "mode": "emergency",
+   "min": 0,
+   "max": null,
+   "x": 2592,
+   "y": 2592,
+   "config": {
+    "dim": 10,
+    "bright": 3,
+    "color": "#ff1414",
+    "alpha": 0.7,
+    "animation": {
+     "type": "siren",
+     "speed": 1,
+     "intensity": 7
+    }
+   }
+  }
+ ],
+ "walls": [
+  [
+   0,
+   0,
+   1152,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   0,
+   768,
+   504,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   504,
+   768,
+   648,
+   768,
+   1,
+   null,
+   "workshop"
+  ],
+  [
+   648,
+   768,
+   1152,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   0,
+   0,
+   0,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   1152,
+   0,
+   1152,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   1152,
+   0,
+   1920,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   1152,
+   768,
+   1464,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   1464,
+   768,
+   1608,
+   768,
+   1,
+   null,
+   "serverRoom"
+  ],
+  [
+   1608,
+   768,
+   1920,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   1152,
+   0,
+   1152,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   1920,
+   0,
+   1920,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   1920,
+   0,
+   2688,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   1920,
+   768,
+   2232,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   2232,
+   768,
+   2376,
+   768,
+   1,
+   null,
+   "workstation"
+  ],
+  [
+   2376,
+   768,
+   2688,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   1920,
+   0,
+   1920,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   0,
+   2688,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   0,
+   3840,
+   0,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   768,
+   3192,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   3192,
+   768,
+   3336,
+   768,
+   1,
+   null,
+   "medbay"
+  ],
+  [
+   3336,
+   768,
+   3840,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   0,
+   2688,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   3840,
+   0,
+   3840,
+   768,
+   0,
+   null,
+   null
+  ],
+  [
+   0,
+   960,
+   1152,
+   960,
+   0,
+   null,
+   null
+  ],
+  [
+   0,
+   1728,
+   1152,
+   1728,
+   0,
+   null,
+   null
+  ],
+  [
+   0,
+   960,
+   0,
+   1728,
+   0,
+   null,
+   null
+  ],
+  [
+   1152,
+   960,
+   1152,
+   1272,
+   0,
+   null,
+   null
+  ],
+  [
+   1152,
+   1272,
+   1152,
+   1416,
+   1,
+   null,
+   "garage"
+  ],
+  [
+   1152,
+   1416,
+   1152,
+   1728,
+   0,
+   null,
+   null
+  ],
+  [
+   0,
+   1728,
+   1152,
+   1728,
+   0,
+   null,
+   null
+  ],
+  [
+   0,
+   2496,
+   1152,
+   2496,
+   0,
+   null,
+   null
+  ],
+  [
+   0,
+   1728,
+   0,
+   2496,
+   0,
+   null,
+   null
+  ],
+  [
+   1152,
+   1728,
+   1152,
+   2040,
+   0,
+   null,
+   null
+  ],
+  [
+   1152,
+   2040,
+   1152,
+   2184,
+   1,
+   null,
+   "trainingArea"
+  ],
+  [
+   1152,
+   2184,
+   1152,
+   2496,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   960,
+   3840,
+   960,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   1728,
+   3840,
+   1728,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   960,
+   2688,
+   1272,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   1272,
+   2688,
+   1416,
+   1,
+   null,
+   "evidenceWall"
+  ],
+  [
+   2688,
+   1416,
+   2688,
+   1728,
+   0,
+   null,
+   null
+  ],
+  [
+   3840,
+   960,
+   3840,
+   1728,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   1728,
+   3840,
+   1728,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   2496,
+   3192,
+   2496,
+   0,
+   null,
+   null
+  ],
+  [
+   3192,
+   2496,
+   3336,
+   2496,
+   1,
+   null,
+   "lounge"
+  ],
+  [
+   3336,
+   2496,
+   3840,
+   2496,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   1728,
+   2688,
+   2040,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   2040,
+   2688,
+   2184,
+   1,
+   null,
+   "lounge"
+  ],
+  [
+   2688,
+   2184,
+   2688,
+   2496,
+   0,
+   null,
+   null
+  ],
+  [
+   3840,
+   1728,
+   3840,
+   2496,
+   0,
+   null,
+   null
+  ],
+  [
+   1344,
+   960,
+   1848,
+   960,
+   0,
+   null,
+   null
+  ],
+  [
+   1848,
+   960,
+   1992,
+   960,
+   1,
+   null,
+   null
+  ],
+  [
+   1992,
+   960,
+   2496,
+   960,
+   0,
+   null,
+   null
+  ],
+  [
+   1344,
+   2112,
+   1848,
+   2112,
+   0,
+   null,
+   null
+  ],
+  [
+   1848,
+   2112,
+   1992,
+   2112,
+   1,
+   null,
+   null
+  ],
+  [
+   1992,
+   2112,
+   2496,
+   2112,
+   0,
+   null,
+   null
+  ],
+  [
+   1344,
+   960,
+   1344,
+   1464,
+   0,
+   null,
+   null
+  ],
+  [
+   1344,
+   1464,
+   1344,
+   1608,
+   1,
+   null,
+   null
+  ],
+  [
+   1344,
+   1608,
+   1344,
+   2112,
+   0,
+   null,
+   null
+  ],
+  [
+   2496,
+   960,
+   2496,
+   1464,
+   0,
+   null,
+   null
+  ],
+  [
+   2496,
+   1464,
+   2496,
+   1608,
+   1,
+   null,
+   null
+  ],
+  [
+   2496,
+   1608,
+   2496,
+   2112,
+   0,
+   null,
+   null
+  ],
+  [
+   0,
+   2688,
+   504,
+   2688,
+   0,
+   null,
+   null
+  ],
+  [
+   504,
+   2688,
+   648,
+   2688,
+   1,
+   null,
+   null
+  ],
+  [
+   648,
+   2688,
+   1152,
+   2688,
+   0,
+   null,
+   null
+  ],
+  [
+   0,
+   3456,
+   1152,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   0,
+   2688,
+   0,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   1152,
+   2688,
+   1152,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   1152,
+   2688,
+   1464,
+   2688,
+   0,
+   null,
+   null
+  ],
+  [
+   1464,
+   2688,
+   1608,
+   2688,
+   1,
+   null,
+   "studio"
+  ],
+  [
+   1608,
+   2688,
+   1920,
+   2688,
+   0,
+   null,
+   null
+  ],
+  [
+   1152,
+   3456,
+   1920,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   1152,
+   2688,
+   1152,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   1920,
+   2688,
+   1920,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   1920,
+   2688,
+   2232,
+   2688,
+   0,
+   null,
+   null
+  ],
+  [
+   2232,
+   2688,
+   2376,
+   2688,
+   1,
+   null,
+   "lockup"
+  ],
+  [
+   2376,
+   2688,
+   2688,
+   2688,
+   0,
+   null,
+   null
+  ],
+  [
+   1920,
+   3456,
+   2688,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   1920,
+   2688,
+   1920,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   2688,
+   2688,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   2688,
+   3192,
+   2688,
+   0,
+   null,
+   null
+  ],
+  [
+   3192,
+   2688,
+   3336,
+   2688,
+   1,
+   null,
+   null
+  ],
+  [
+   3336,
+   2688,
+   3840,
+   2688,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   3456,
+   3840,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   2688,
+   2688,
+   2688,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   3840,
+   2688,
+   3840,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   1350,
+   2112,
+   1350,
+   2464,
+   0,
+   "terrain",
+   null
+  ],
+  [
+   2490,
+   2112,
+   2490,
+   2464,
+   0,
+   "terrain",
+   null
+  ],
+  [
+   1350,
+   2464,
+   1456,
+   2464,
+   0,
+   "terrain",
+   null
+  ],
+  [
+   1456,
+   2464,
+   1572,
+   2464,
+   1,
+   "terrain",
+   null
+  ],
+  [
+   1572,
+   2464,
+   2273,
+   2464,
+   0,
+   "terrain",
+   null
+  ],
+  [
+   2273,
+   2464,
+   2388,
+   2464,
+   1,
+   "terrain",
+   null
+  ],
+  [
+   2388,
+   2464,
+   2490,
+   2464,
+   0,
+   "terrain",
+   null
+  ]
+ ],
+ "hotspots": [
+  {
+   "key": "stairs",
+   "x": 3613,
+   "y": 3083,
+   "action": "scene",
+   "label": "Stairs up",
+   "returnLabel": "Stairs down"
+  },
+  {
+   "key": "stash",
+   "x": 2352,
+   "y": 2191,
+   "action": "hqActor",
+   "label": "Crew stash"
+  },
+  {
+   "key": "vote",
+   "x": 2417,
+   "y": 1104,
+   "action": "vote",
+   "label": "Facility vote"
+  }
+ ]
+}
