@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-alpha.19 (2026-12-20)
+
+- Real doors instead of door sound buttons. The garage shutter (new door in the outside wall), the blast door (new, across the top of the entry stairs, with walls down the stairwell), the cell doors (new see-through bars: cell 1 from Lockup level 1, cells 2 and 3 from level 2) and the two cage gates are Foundry doors with their own sound sets ("RAVEN HQ: …" in the wall's door sound list). Every other room door gets Foundry's Futuristic (fast) sound.
+- Padlock button locks or unlocks the right-hand cage gate (padlock sounds). Players go through the GM.
+- Power cut locks the garage shutter and blast door; power back puts them back as they were.
+- Removed the garage door, cell, blast door and cage gate buttons. Car lift stays a button. Chat setting option renamed "Activities and switches".
+- Pack 2.6.0. Existing scenes: run "Update map" (walls are rebuilt; door states reset).
+
 ## 1.0.0-alpha.18 (2026-12-20)
 
 - Chat cards: using something on the HQ map posts a short line under the character's name ("R0N1N starts sparring practice", "R0N1N rolls the garage door down"). Setting "HQ map: chat cards": Off, Activities only, Activities and doors (default), Everything. Pack 2.5.1 adds the lines.

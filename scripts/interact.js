@@ -4,7 +4,8 @@ import { linkOf, modeOf, isPrimaryGM } from "./scene.js";
 import { announce } from "./chat.js";
 
 // Things in a room players can click: a sound for everyone nearby (a random take, never the same twice in a row),
-// or something that opens and shuts (garage door, cell, gate), whose state the GM's client keeps on the scene.
+// something that switches on and off (car lift), whose state the GM's client keeps on the scene, or a padlock on a real door.
+// Doors themselves (garage shutter, blast door, cells, cage gates) are Foundry doors with their own sound sets.
 const SOCKET = `module.${MODULE_ID}`;
 const lastTake = new Map();
 const busyUntil = new Map();
@@ -40,6 +41,12 @@ export async function interact(scene, key) {
   if (it.power && modeOf(scene) === "blackout") { ui.notifications.info("No power."); return; }
   if (Date.now() < (busyUntil.get(key) ?? 0)) return;                   // let the last one finish
   busyUntil.set(key, Date.now() + 1500);
+  if (it.kind === "lock") {
+    if (game.user.isGM) return padlock(scene, it);
+    if (!game.users.some((u) => u.active && u.isGM)) { ui.notifications.info("A GM needs to be online for that."); return; }
+    game.socket.emit(SOCKET, { type: "lock", sceneId: scene.id, key, userId: game.user.id });
+    return;
+  }
   if (it.kind === "toggle") {
     const opening = !scene.flags?.[MODULE_ID]?.toggles?.[it.key];
     const line = it.say?.[opening ? 0 : 1];
@@ -61,13 +68,28 @@ async function flip(scene, pack, it) {
   return emit(scene, pack, it, it.files[open ? 0 : 1] ?? it.files[0]);
 }
 
+/** The door a lock button works on (a wall with the same key), or null. */
+export const lockDoor = (scene, it) => scene.walls.find((w) => w.door === 1 && w.flags?.[MODULE_ID]?.key === it.door) ?? null;
+
+/** GM: lock the door (shutting it if open) or unlock it. Foundry plays the door's lock or unlock sound for everyone. */
+async function padlock(scene, it) {
+  const w = lockDoor(scene, it);
+  if (!w) return;
+  return w.update({ ds: w.ds === 2 ? 0 : 2 });
+}
+
 export function registerInteractSocket() {
   game.socket.on(SOCKET, async (msg) => {
-    if (msg?.type !== "toggle" || !isPrimaryGM()) return;
+    if (!["toggle", "lock"].includes(msg?.type) || !isPrimaryGM()) return;
     const scene = game.scenes.get(msg.sceneId); const link = linkOf(scene);
     if (!link || !game.users.get(msg.userId)) return;
     try {
       const pack = await loadPack(link.pack);
+      if (msg.type === "lock") {
+        const it = (pack.interactables ?? []).find((x) => x.key === msg.key && x.kind === "lock");
+        if (it && levelOk(scene, it)) await padlock(scene, it);
+        return;
+      }
       const it = (pack.interactables ?? []).find((x) => x.key === msg.key && x.kind === "toggle");
       if (!it || !levelOk(scene, it) || (it.power && modeOf(scene) === "blackout")) return;
       await flip(scene, pack, it);

@@ -28,8 +28,19 @@ export async function loadPack(packId) {
     keys.add(`s:${s.key}`);
   }
   pack.base = base;
+  registerDoorSounds(pack);
   cache.set(packId, pack);
   return pack;
+}
+
+/** The pack's door sounds as Foundry door sound sets ("rhq-<pack>-<key>"). Each client plays a door's sound when it opens or shuts. */
+function registerDoorSounds(pack) {
+  const path = (x) => [x].flat().map((f) => (f.startsWith("sounds/") ? f : pack.base + f));
+  for (const [key, d] of Object.entries(pack.doorSounds ?? {})) {
+    const set = { label: `RAVEN HQ: ${d.label ?? key}` };
+    for (const i of ["open", "close", "lock", "unlock", "test"]) if (d[i]) set[i] = path(d[i]);
+    CONFIG.Wall.doorSounds[`rhq-${pack.id}-${key}`] = set;
+  }
 }
 
 export function clearPackCache() {

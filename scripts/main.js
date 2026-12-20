@@ -23,6 +23,8 @@ Hooks.once("ready", () => {
     /** Sync every linked HQ scene now. */
     syncAll: async () => { const out = []; for (const s of linkedScenes()) out.push(await syncScene(s)); return out; },
   };
+  // Door sound sets are registered when a pack loads, so load the HQ packs now on every client.
+  for (const s of linkedScenes()) loadPack(linkOf(s).pack).catch(() => {});
   // One reconcile at start, by the primary GM only.
   if (isPrimaryGM()) for (const s of linkedScenes()) syncScene(s).catch((e) => console.error(MODULE_ID, e));
   addHudButton();
@@ -66,4 +68,6 @@ Hooks.on("updateScene", (scene, changed) => {
   if (scene === canvas.scene && changed.flags?.[MODULE_ID]) applyAlarm();
   if (changed.flags?.[MODULE_ID] || "name" in changed) refreshConsole();
 });
+// Padlock button labels follow their door.
+Hooks.on("updateWall", (wall, changed) => { if (wall.parent === canvas.scene && "ds" in changed && wall.flags?.[MODULE_ID]?.key) drawHotspots(); });
 for (const h of ["updateTile", "updateAmbientLight", "createScene", "deleteScene"]) Hooks.on(h, () => refreshConsole());

@@ -130,14 +130,24 @@ export async function syncScene(scene, { levels = null, quiet = true } = {}) {
     if (doc.hidden === w.on) u.hidden = !w.on;
     if (Object.keys(u).length > 1) soundUpdates.push(u);
   }
+  // Walls that come with a room level (cell bars) switch on and off with it.
   // Doors of unbuilt rooms are locked; they unlock when the room is built. A door the GM unlocked by hand stays unlocked.
   const wallUpdates = [];
   for (const wall of scene.walls) {
     const f = wall.flags?.[MODULE_ID];
-    if (!f?.room || wall.door !== 1) continue;
-    const built = (use[f.room] ?? 0) > 0;
-    if (!built && !f.autoLocked) wallUpdates.push({ _id: wall.id, ds: 2, [`flags.${MODULE_ID}.autoLocked`]: true });
-    else if (built && f.autoLocked) wallUpdates.push({ _id: wall.id, ...(wall.ds === 2 ? { ds: 0 } : {}), [`flags.${MODULE_ID}.autoLocked`]: false });
+    if (!f) continue;
+    const u = {};
+    if (f.min != null && f.on) {
+      const want = (use[f.room] ?? 0) >= f.min ? f.on : WALL_OFF;
+      for (const k of WALL_KEYS) if (wall[k] !== want[k]) u[k] = want[k];
+      if (!want.door && wall.ds === 1) u.ds = 0;
+    }
+    if (f.room && (u.door ?? wall.door) === 1) {
+      const built = (use[f.room] ?? 0) > 0;
+      if (!built && !f.autoLocked) Object.assign(u, { ds: 2, [`flags.${MODULE_ID}.autoLocked`]: true });
+      else if (built && f.autoLocked) Object.assign(u, wall.ds === 2 && f.powerHeld == null ? { ds: 0 } : {}, { [`flags.${MODULE_ID}.autoLocked`]: false });
+    }
+    if (Object.keys(u).length) wallUpdates.push({ _id: wall.id, ...u });
   }
 
   // Load new pictures first so rooms don't flash empty while they change.
@@ -158,13 +168,41 @@ export async function syncScene(scene, { levels = null, quiet = true } = {}) {
   return result;
 }
 
-/** Wall documents for a pack. "terrain" = chain-link fence: blocks movement, only limits sight, light and sound. */
-function wallData(pack) {
-  return pack.walls.map(([x0, y0, x1, y1, door, kind, room]) => ({
-    c: [x0, y0, x1, y1], door: door ? 1 : 0,
-    ...(kind === "terrain" ? { sight: 10, light: 10, sound: 10, move: 20 } : {}),
-    flags: { [MODULE_ID]: { pack: pack.id, ...(room ? { room } : {}) } },
-  }));
+// "terrain" = chain-link fence: blocks movement, only limits sight, light and sound. "bars" = cell bars: block movement only.
+const SENSES = { terrain: { sight: 10, light: 10, sound: 10, move: 20 }, bars: { sight: 0, light: 0, sound: 0, move: 20 } };
+const WALL_OFF = { door: 0, sight: 0, light: 0, sound: 0, move: 0 };
+const WALL_KEYS = Object.keys(WALL_OFF);
+/** Door sound set name in CONFIG.Wall.doorSounds: "rhq:<key>" = the pack's own set, anything else = one of Foundry's. */
+export const doorSoundKey = (pack, s) => (s?.startsWith("rhq:") ? `rhq-${pack.id}-${s.slice(4)}` : s);
+
+/**
+ * Wall documents for a pack. Optional 8th field: { sound, key, power, min }. A wall with "min" (cell bars) only exists
+ * in the art from that room level; below it the wall is switched off (no door, blocks nothing) and syncScene switches it on.
+ */
+function wallData(pack, levels = {}) {
+  return pack.walls.map(([x0, y0, x1, y1, door, kind, room, meta = {}]) => {
+    const on = { door: door ? 1 : 0, sight: 20, light: 20, sound: 20, move: 20, ...(SENSES[kind] ?? {}) };
+    const active = meta.min == null || (levels[room] ?? 0) >= meta.min;
+    return {
+      c: [x0, y0, x1, y1], ...(active ? on : WALL_OFF),
+      ...(meta.sound ? { doorSound: doorSoundKey(pack, meta.sound) } : {}),
+      flags: { [MODULE_ID]: { pack: pack.id, ...(room ? { room } : {}), ...(meta.key ? { key: meta.key } : {}),
+        ...(meta.power ? { power: true } : {}), ...(meta.min != null ? { min: meta.min, on } : {}) } },
+    };
+  });
+}
+
+/** Power cut: doors marked "power" (garage shutter, blast door) lock and remember how they were; power back: they go back (GM). */
+async function powerDoors(scene, cut) {
+  const ups = [];
+  for (const w of scene.walls) {
+    const f = w.flags?.[MODULE_ID];
+    if (!f?.power || w.door !== 1) continue;
+    if (cut && w.ds !== 2 && f.powerHeld == null) ups.push({ _id: w.id, ds: 2, [`flags.${MODULE_ID}.powerHeld`]: w.ds });
+    else if (!cut && f.powerHeld != null) ups.push({ _id: w.id, ds: f.autoLocked ? 2 : f.powerHeld, [`flags.${MODULE_ID}.-=powerHeld`]: null });
+  }
+  if (ups.length) await scene.updateEmbeddedDocuments("Wall", ups);
+  return ups.length;
 }
 
 /** Replace this module's walls and doors on an HQ scene with the pack's (GM). Walls the GM drew by hand are left alone. */
@@ -174,7 +212,7 @@ export async function rebuildWalls(scene) {
   const pack = await loadPack(link.pack);
   const old = scene.walls.filter((w) => w.flags?.[MODULE_ID]).map((w) => w.id);
   if (old.length) await scene.deleteEmbeddedDocuments("Wall", old);
-  const made = await scene.createEmbeddedDocuments("Wall", wallData(pack));
+  const made = await scene.createEmbeddedDocuments("Wall", wallData(pack, link.levels ?? {}));
   return { removed: old.length, created: made.length };
 }
 
@@ -264,7 +302,9 @@ export async function setMode(scene, mode) {
       }
     } catch (err) { console.warn(MODULE_ID, err); }
   }
-  return syncScene(scene);
+  const out = await syncScene(scene);
+  if ((before === "blackout") !== (mode === "blackout")) out.powerDoors = await powerDoors(scene, mode === "blackout");
+  return out;
 }
 /** Alarm sound on or off for everyone on the scene (GM). */
 export async function setAlarm(scene, on) {
@@ -294,11 +334,12 @@ export async function buildScene({ packId = "last-haiku", hqActorId, name, emble
   const hq = readHq(hqActorId);
   if (!hq) throw new Error("That Crew Tools HQ was not found.");
   if (linkedScenes().some((s) => linkOf(s).hqActorId === hq.actorId)) throw new Error("This HQ already has a linked scene.");
-  const want = desired(pack, levelsFor(pack, hq.improvements), { mode: "normal", modules: activeModules(), images: emblemImages({ flags: { [MODULE_ID]: { emblem } } }, pack) });
+  const startLevels = levelsFor(pack, hq.improvements);
+  const want = desired(pack, startLevels, { mode: "normal", modules: activeModules(), images: emblemImages({ flags: { [MODULE_ID]: { emblem } } }, pack) });
   const env = pack.environment ?? {};
   const tiles = pack.tiles.map((t) => tileData(pack, t, want.tiles[t.key]));
   const lights = pack.lights.map((l) => lightData(pack, l, want.lights[l.key]));
-  const walls = wallData(pack);
+  const walls = wallData(pack, startLevels);
   const sounds = (pack.sounds ?? []).map((s) => soundData(pack, s, want.sounds[s.key]));
 
   // Indoor scene: keep the Night City weather module's rain and clouds off it (same flag the old HQ scene carries).

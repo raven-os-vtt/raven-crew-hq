@@ -10,7 +10,7 @@ export function registerChatSetting() {
     name: "HQ map: chat cards",
     hint: "Post a short line in chat when someone uses something on the HQ map, e.g. \"R0N1N starts sparring practice\".",
     scope: "world", config: true, type: String, default: "doors",
-    choices: { off: "Off", activities: "Activities only (♪)", doors: "Activities and doors (♪ ⇄)", all: "Everything, including one-off sounds (▶)" },
+    choices: { off: "Off", activities: "Activities only (♪)", doors: "Activities and switches (♪ ⇄)", all: "Everything, including one-off sounds (▶)" },
   });
 }
 

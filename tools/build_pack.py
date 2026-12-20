@@ -25,7 +25,7 @@ SRC={'workshop':('workshop-empty','workshop-L1','workshop-L2'),'serverRoom':('se
  'evidenceWall':('evidence-empty-doorlit','evidence-L1-doorlit','evidence-L2-doorlit'),'lounge':None,
  'studio':('studio-empty','studio-L1','studio-L2'),'lockup':('lockup-empty','lockup-L1','lockup-L2')}
 DOORS={'workshop':[(4,R,'t')],'serverRoom':[(8+R/2,R,'t')],'workstation':[(8+1.5*R,R,'t')],'medbay':[(ex,R,'t')],
- 'garage':[(8,1.5*R+C,'l')],'trainingArea':[(8,2.5*R+C,'l')],'evidenceWall':[(8+2*R,1.5*R+C,'r')],
+ 'garage':[(8,1.5*R+C,'l'),(0,R+C+375/144,'shutter',650/144,{'sound':'rhq:shutter','key':'shutter','power':True})],'trainingArea':[(8,2.5*R+C,'l')],'evidenceWall':[(8+2*R,1.5*R+C,'r')],
  'lounge':[(8+2*R,2.5*R+C,'r'),(ex,3*R+C,'bu')],'utility':[(4,3*R+2*C,'b')],'studio':[(8+R/2,3*R+2*C,'b')],
  'lockup':[(8+1.5*R,3*R+2*C,'b')],'entry':[(ex,3*R+2*C,'b')],
  'ops':[(8+C+4,R+C,'bu2'),(8+C,R+C+4,'r2'),(8+C+8,R+C+4,'l2')]}
@@ -201,7 +201,8 @@ tiles.append({'key':'halls','rect':[0,0,Ww,Hh],'sort':0,'source':'moraleBoost','
 off=0.1
 def spur(key):
     col=COL.get(key,WHT); mk=np.zeros((Hh,Ww),np.uint8)
-    for dx,dy,side in DOORS[key]:
+    for dx,dy,side,*_ in DOORS[key]:
+        if side=='shutter': continue   # outside door, no floor line
         if side=='t': a,b,bar=(dx,dy+0.08),(dx,cy_t),((dx-.45,dy+.1),(dx+.45,dy+.1))
         elif side=='b': a,b,bar=(dx,dy-0.08),(dx,cy_b),((dx-.45,dy-.1),(dx+.45,dy-.1))
         elif side=='bu': a,b,bar=(dx,dy+0.08),(dx,cy_b),((dx-.45,dy+.1),(dx+.45,dy+.1))
@@ -224,13 +225,20 @@ for key in DOORS:
 # ---- walls and doors (pixels). door=1 marks a door segment ----
 walls=[]
 CUR=[None]
-def seg(x0,y0,x1,y1,door=0): walls.append([px(x0),px(y0),px(x1),px(y1),door,None,CUR[0] if door else None])
+# 8th field (doors, bars): {'sound': Foundry door sound set or 'rhq:<key>' from pack.doorSounds, 'key', 'power', 'min'}
+ROOMDOOR={'sound':'futuristicFast'}
+def seg(x0,y0,x1,y1,door=0,meta=None):
+    w_=[px(x0),px(y0),px(x1),px(y1),door,None,CUR[0] if door else None]
+    if door or meta: w_.append(dict(meta or ROOMDOOR))
+    walls.append(w_)
 def edge(x0,y0,x1,y1,doors):
-    horiz=abs(y1-y0)<1e-6; cuts=sorted(d[0] if horiz else d[1] for d in doors); a=x0 if horiz else y0; end=x1 if horiz else y1
-    for c in cuts:
-        if horiz: seg(a,y0,c-.5,y0); seg(c-.5,y0,c+.5,y0,1)
-        else: seg(x0,a,x0,c-.5); seg(x0,c-.5,x0,c+.5,1)
-        a=c+.5
+    # a door is (x, y, side[, length in squares, meta]); default one square wide with the standard room door sound
+    horiz=abs(y1-y0)<1e-6; a=x0 if horiz else y0; end=x1 if horiz else y1
+    cuts=sorted([((d[0] if horiz else d[1]),(d[3] if len(d)>3 else 1)/2,(d[4] if len(d)>4 else None)) for d in doors],key=lambda t:t[0])
+    for c,hw,meta in cuts:
+        if horiz: seg(a,y0,c-hw,y0); seg(c-hw,y0,c+hw,y0,1,meta)
+        else: seg(x0,a,x0,c-hw); seg(x0,c-hw,x0,c+hw,1,meta)
+        a=c+hw
     if horiz: seg(a,y0,end,y0)
     else: seg(x0,a,x0,end)
 for key,(cat,x,y,w,h) in ROOMS.items():
@@ -246,10 +254,25 @@ CUR[0]=None
 _,sx,sy,sw,sh=ROOMS['stash']; fy=sy+sh-0.22; n0=len(walls)
 seg(sx+0.04,sy,sx+0.04,fy); seg(sx+sw-0.04,sy,sx+sw-0.04,fy)
 a_=sx+0.04
-for gx in (sx+1.18,sx+6.85):
-    seg(a_,fy,gx-0.4,fy); seg(gx-0.4,fy,gx+0.4,fy,1); a_=gx+0.4
+for gx,gk in ((sx+1.18,'gate'),(sx+6.85,'padlock')):
+    seg(a_,fy,gx-0.4,fy); seg(gx-0.4,fy,gx+0.4,fy,1,{'sound':'rhq:cage','key':gk}); a_=gx+0.4
 seg(a_,fy,sx+sw-0.04,fy)
 for w_ in walls[n0:]: w_[5]='terrain'
+
+# entry: walls down both sides of the stairwell and the blast door across its top (art: tile x 819/1055 px, door at y 395 px)
+_,nx_,ny_,_,nh_=ROOMS['entry']; T=lambda v:v/144
+seg(nx_+T(819),ny_+T(338),nx_+T(819),ny_+nh_); seg(nx_+T(1055),ny_+T(338),nx_+T(1055),ny_+nh_)
+seg(nx_+T(819),ny_+T(395),nx_+T(1055),ny_+T(395),1,{'sound':'rhq:blast','key':'blast','power':True})
+
+# lockup cells: see-through bars with a cell door each. Cell 1 is in the art from Lockup level 1, cells 2 and 3 from level 2.
+_,lx_,ly_,_,lh_=ROOMS['lockup']; CUR[0]='lockup'; n0=len(walls); by=ly_+T(494)
+def bars(x0,x1,d0,d1,vx,lo,key):
+    m={'min':lo}
+    seg(lx_+T(x0),by,lx_+T(d0),by,0,m); seg(lx_+T(d0),by,lx_+T(d1),by,1,{'sound':'rhq:cell','key':key,'min':lo}); seg(lx_+T(d1),by,lx_+T(x1),by,0,m)
+    if vx is not None: seg(lx_+T(vx),by,lx_+T(vx),ly_+lh_,0,m)
+bars(0,265,100,186,265,1,'cell-1'); bars(265,503,340,426,503,2,'cell-2'); bars(503,768,580,666,None,2,'cell-3')
+for w_ in walls[n0:]: w_[5]='bars'; w_[6]='lockup'
+CUR[0]=None
 
 # ---- boards over the doors of unbuilt rooms ----
 def boards(horizontal):
@@ -268,7 +291,8 @@ def boards(horizontal):
 save('boards-h.webp',boards(True)); save('boards-v.webp',boards(False))
 for key,(cat,x,y,w,h) in ROOMS.items():
     if not cat or key=='ops': continue
-    for i,(dx,dy,side) in enumerate(DOORS[key]):
+    for i,(dx,dy,side,*_) in enumerate(DOORS[key]):
+        if side=='shutter': continue
         hz=side in ('t','b','bu'); bw,bh=(1.5,0.62) if hz else (0.62,1.5)
         tiles.append({'key':f'boards-{key}-{i}','rect':[px(dx-bw/2),px(dy-bh/2),px(bw),px(bh)],'sort':15,'source':cat,
                       'states':[{'min':0,'max':0,'src':'boards-h.webp' if hz else 'boards-v.webp'}]})
@@ -453,7 +477,6 @@ I('medbay','pharma','Pharmaceuticals',v2n('medbay','medbay-chemistry-bench'),(6.
 I('medbay','surgery','Cyberware surgery',v2n('medbay','medbay-surgical-drill-suction'),(2.6,1.45),power=True)
 I('medbay','cryo','Cryotank',[('v1','Medbay-v1','05-Cryotank-Release')],(6.1,0.95),2,power=True)
 I('garage','wrench','Impact wrench',v2n('workshop','workshop-impact-wrench'),(3.0,0.75),power=True)
-I('garage','shutter','Garage door',[('v1','Garage-v1','05-Shutter-Open'),('v1','Garage-v1','06-Shutter-Close')],(0.35,2.65),0,kind='toggle',labels=['Open the garage door','Close the garage door'],power=True)
 I('garage','lift','Car lift',[('v1','Garage-v1','07-Lift-Raise'),('v1','Garage-v1','08-Lift-Lower')],(2.5,2.3),2,kind='toggle',labels=['Raise the lift','Lower the lift'],power=True)
 I('studio','news','Breaking news',[('syn','','news-sting.ogg')],(1.0,0.55),power=True)
 I('studio','onair','On air',[('v1','Broadcast-Studio-v1','05-On-Air')],(2.5,1.5),power=True)
@@ -463,13 +486,17 @@ I('serverRoom','datarun','Data run',[('syn','','netrun-data.ogg')],(4.0,0.95),po
 I('workstation','espresso','Espresso',[('v1','Corporate-Office-v1','05-Espresso')],(3.7,0.55),power=True)
 I('evidenceWall','camera','Photograph',[('v1','Evidence-Room-v1','05-Shutter')],(1.25,4.0))
 I('evidenceWall','tape','Play the tape',[('v1','Evidence-Room-v1','06-Tape-Deck')],(2.4,2.4))
-I('lockup','cell','Cell door',[('v1','Lockup-v1','05-Cell-Open'),('v1','Lockup-v1','06-Cell-Shut')],(2.5,3.45),kind='toggle',labels=['Open the cell','Shut the cell'])
 I('utility','sink','Sink',[('v1','Utility-Room-v1','05-Utility-Sink')],(6.6,1.5))
 I('utility','breaker','Breaker box',[('v1','Utility-Room-v1','06-Breaker')],(0.8,0.55))
 I('entry','knock','Knock',[('v1','Security-Entrance-v1','04-Knock')],(7.4,2.6))
-I('entry','blast','Blast door',[('v1','Security-Entrance-v1','05-Blast-Open'),('v1','Security-Entrance-v1','06-Blast-Shut')],(5.7,2.1),kind='toggle',labels=['Open the blast door','Shut the blast door'],power=True)
-I('stash','gate','Cage gate',[('v1','Storage-Cage-v1','03-Gate-Open'),('v1','Storage-Cage-v1','05-Gate-Shut')],(1.0,2.4),kind='toggle',labels=['Open the gate','Shut the gate'])
-I('stash','padlock','Padlock',[('v1','Storage-Cage-v1','02-Padlock-Off'),('v1','Storage-Cage-v1','06-Padlock-On')],(6.6,2.4),kind='toggle',labels=['Unlock the padlock','Lock the padlock'])
+I('stash','padlock','Padlock',[],(6.6,2.4),kind='lock',labels=['Unlock the padlock','Lock the padlock'])
+interactables[-1]['door']='padlock'
+# door sound sets: registered in Foundry as "rhq-<pack>-<key>"; paths starting "sounds/" are Foundry's own
+FUT='sounds/doors/futuristic/'
+DOORSND={'shutter':{'label':'Garage shutter','open':[take(('v1','Garage-v1','05-Shutter-Open'))],'close':[take(('v1','Garage-v1','06-Shutter-Close'))],'lock':FUT+'lock.ogg','unlock':FUT+'unlock.ogg','test':FUT+'test.ogg'},
+ 'blast':{'label':'Blast door','open':[take(('v1','Security-Entrance-v1','05-Blast-Open'))],'close':[take(('v1','Security-Entrance-v1','06-Blast-Shut'))],'lock':FUT+'lock.ogg','unlock':FUT+'unlock.ogg','test':FUT+'test.ogg'},
+ 'cell':{'label':'Cell door','open':[take(('v1','Lockup-v1','05-Cell-Open'))],'close':[take(('v1','Lockup-v1','06-Cell-Shut'))],'lock':'sounds/doors/jail/lock.ogg','unlock':'sounds/doors/jail/unlock.ogg','test':'sounds/doors/jail/test.ogg'},
+ 'cage':{'label':'Cage gate','open':[take(('v1','Storage-Cage-v1','03-Gate-Open'))],'close':[take(('v1','Storage-Cage-v1','05-Gate-Shut'))],'lock':[take(('v1','Storage-Cage-v1','06-Padlock-On'))],'unlock':[take(('v1','Storage-Cage-v1','02-Padlock-Off'))],'test':'sounds/doors/jail/test.ogg'}}
 # details: now and then one of a room's small sounds plays, for players whose token is in that room (each player's own timing)
 def D(key,files,lo=0,hi=None,vol=0.5,every=(50,130),area=None,at=None):
     cat,x,y,w,h=ROOMS[key] if key in ROOMS else (None,0,0,0,0)
@@ -502,10 +529,10 @@ _,exx,exy,_,_=ROOMS['entry']; _,sx,sy,sw,sh=ROOMS['stash']
 hot=[{'key':'stairs','x':px(exx+5.65)+px(1.55)//2,'y':px(exy+2.3)+int(0.45*S),'action':'scene','label':'Stairs up','returnLabel':'Stairs down'},
      {'key':'stash','x':px(sx+0.2)+int(6.8*S),'y':px(sy+0.3)+int(0.25*S),'action':'hqActor','label':'Crew stash'},
      {'key':'vote','x':px(ROOMS['ops'][1]+7.45),'y':px(ROOMS['ops'][2]+1.0),'action':'vote','label':'Facility vote'}]
-pack={'id':'last-haiku','name':'Basement HQ','version':'2.5.1','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
+pack={'id':'last-haiku','name':'Basement HQ','version':'2.6.0','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
  'grid':{'size':S,'distance':2,'units':'m'},'width':Ww,'height':Hh,
  'environment':{'darknessLevel':0.6,'globalLight':False,'tokenVision':False,'night':0.2,'emergency':0.85,'blackout':0.97},
- 'tiles':tiles,'lights':lights,'walls':walls,'sounds':sounds,'activities':activities,'interactables':interactables,'details':details,'power':POWER,'hotspots':hot}
+ 'tiles':tiles,'lights':lights,'walls':walls,'sounds':sounds,'activities':activities,'interactables':interactables,'doorSounds':DOORSND,'details':details,'power':POWER,'hotspots':hot}
 json.dump(pack,open(OUT+'pack.json','w'),indent=1)
 print(len(tiles),'tiles',len(lights),'lights',len(walls),'walls',len(sounds),'sounds'); 
 tot=sum(os.path.getsize(OUT+f) for f in os.listdir(OUT)); print('pack MB',round(tot/1e6,1), len(os.listdir(OUT)),'files')

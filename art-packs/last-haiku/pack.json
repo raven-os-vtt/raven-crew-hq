@@ -1,7 +1,7 @@
 {
  "id": "last-haiku",
  "name": "Basement HQ",
- "version": "2.5.1",
+ "version": "2.6.0",
  "format": 2,
  "alarm": "alarm.ogg",
  "emblems": [
@@ -2759,7 +2759,10 @@
    768,
    1,
    null,
-   "workshop"
+   "workshop",
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    648,
@@ -2813,7 +2816,10 @@
    768,
    1,
    null,
-   "serverRoom"
+   "serverRoom",
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    1608,
@@ -2867,7 +2873,10 @@
    768,
    1,
    null,
-   "workstation"
+   "workstation",
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    2376,
@@ -2921,7 +2930,10 @@
    768,
    1,
    null,
-   "medbay"
+   "medbay",
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    3336,
@@ -2972,6 +2984,29 @@
    0,
    960,
    0,
+   1010,
+   0,
+   null,
+   null
+  ],
+  [
+   0,
+   1010,
+   0,
+   1660,
+   1,
+   null,
+   "garage",
+   {
+    "sound": "rhq:shutter",
+    "key": "shutter",
+    "power": true
+   }
+  ],
+  [
+   0,
+   1660,
+   0,
    1728,
    0,
    null,
@@ -2993,7 +3028,10 @@
    1416,
    1,
    null,
-   "garage"
+   "garage",
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    1152,
@@ -3047,7 +3085,10 @@
    2184,
    1,
    null,
-   "trainingArea"
+   "trainingArea",
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    1152,
@@ -3092,7 +3133,10 @@
    1416,
    1,
    null,
-   "evidenceWall"
+   "evidenceWall",
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    2688,
@@ -3137,7 +3181,10 @@
    2496,
    1,
    null,
-   "lounge"
+   "lounge",
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    3336,
@@ -3164,7 +3211,10 @@
    2184,
    1,
    null,
-   "lounge"
+   "lounge",
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    2688,
@@ -3200,7 +3250,10 @@
    960,
    1,
    null,
-   null
+   null,
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    1992,
@@ -3227,7 +3280,10 @@
    2112,
    1,
    null,
-   null
+   null,
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    1992,
@@ -3254,7 +3310,10 @@
    1608,
    1,
    null,
-   null
+   null,
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    1344,
@@ -3281,7 +3340,10 @@
    1608,
    1,
    null,
-   null
+   null,
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    2496,
@@ -3308,7 +3370,10 @@
    2688,
    1,
    null,
-   null
+   null,
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    648,
@@ -3362,7 +3427,10 @@
    2688,
    1,
    null,
-   "studio"
+   "studio",
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    1608,
@@ -3416,7 +3484,10 @@
    2688,
    1,
    null,
-   "lockup"
+   "lockup",
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    2376,
@@ -3470,7 +3541,10 @@
    2688,
    1,
    null,
-   null
+   null,
+   {
+    "sound": "futuristicFast"
+   }
   ],
   [
    3336,
@@ -3542,7 +3616,11 @@
    2464,
    1,
    "terrain",
-   null
+   null,
+   {
+    "sound": "rhq:cage",
+    "key": "gate"
+   }
   ],
   [
    1572,
@@ -3560,7 +3638,11 @@
    2464,
    1,
    "terrain",
-   null
+   null,
+   {
+    "sound": "rhq:cage",
+    "key": "padlock"
+   }
   ],
   [
    2388,
@@ -3570,6 +3652,176 @@
    0,
    "terrain",
    null
+  ],
+  [
+   3507,
+   3026,
+   3507,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   3743,
+   3026,
+   3743,
+   3456,
+   0,
+   null,
+   null
+  ],
+  [
+   3507,
+   3083,
+   3743,
+   3083,
+   1,
+   null,
+   null,
+   {
+    "sound": "rhq:blast",
+    "key": "blast",
+    "power": true
+   }
+  ],
+  [
+   1920,
+   3182,
+   2020,
+   3182,
+   0,
+   "bars",
+   "lockup",
+   {
+    "min": 1
+   }
+  ],
+  [
+   2020,
+   3182,
+   2106,
+   3182,
+   1,
+   "bars",
+   "lockup",
+   {
+    "sound": "rhq:cell",
+    "key": "cell-1",
+    "min": 1
+   }
+  ],
+  [
+   2106,
+   3182,
+   2185,
+   3182,
+   0,
+   "bars",
+   "lockup",
+   {
+    "min": 1
+   }
+  ],
+  [
+   2185,
+   3182,
+   2185,
+   3456,
+   0,
+   "bars",
+   "lockup",
+   {
+    "min": 1
+   }
+  ],
+  [
+   2185,
+   3182,
+   2260,
+   3182,
+   0,
+   "bars",
+   "lockup",
+   {
+    "min": 2
+   }
+  ],
+  [
+   2260,
+   3182,
+   2346,
+   3182,
+   1,
+   "bars",
+   "lockup",
+   {
+    "sound": "rhq:cell",
+    "key": "cell-2",
+    "min": 2
+   }
+  ],
+  [
+   2346,
+   3182,
+   2423,
+   3182,
+   0,
+   "bars",
+   "lockup",
+   {
+    "min": 2
+   }
+  ],
+  [
+   2423,
+   3182,
+   2423,
+   3456,
+   0,
+   "bars",
+   "lockup",
+   {
+    "min": 2
+   }
+  ],
+  [
+   2423,
+   3182,
+   2500,
+   3182,
+   0,
+   "bars",
+   "lockup",
+   {
+    "min": 2
+   }
+  ],
+  [
+   2500,
+   3182,
+   2586,
+   3182,
+   1,
+   "bars",
+   "lockup",
+   {
+    "sound": "rhq:cell",
+    "key": "cell-3",
+    "min": 2
+   }
+  ],
+  [
+   2586,
+   3182,
+   2688,
+   3182,
+   0,
+   "bars",
+   "lockup",
+   {
+    "min": 2
+   }
   ]
  ],
  "sounds": [
@@ -5174,31 +5426,6 @@
    ]
   },
   {
-   "key": "shutter",
-   "room": "garage",
-   "source": "garage",
-   "min": 0,
-   "kind": "toggle",
-   "label": "Garage door",
-   "labels": [
-    "Open the garage door",
-    "Close the garage door"
-   ],
-   "files": [
-    "audio/int-05-shutter-open.ogg",
-    "audio/int-06-shutter-close.ogg"
-   ],
-   "x": 50,
-   "y": 1342,
-   "radius": 12.6,
-   "volume": 0.7,
-   "power": true,
-   "say": [
-    "{n} hauls the garage door up.",
-    "{n} rolls the garage door down."
-   ]
-  },
-  {
    "key": "lift",
    "room": "garage",
    "source": "garage",
@@ -5385,31 +5612,6 @@
    ]
   },
   {
-   "key": "cell",
-   "room": "lockup",
-   "source": "lockup",
-   "min": 1,
-   "kind": "toggle",
-   "label": "Cell door",
-   "labels": [
-    "Open the cell",
-    "Shut the cell"
-   ],
-   "files": [
-    "audio/int-05-cell-open.ogg",
-    "audio/int-06-cell-shut.ogg"
-   ],
-   "x": 2280,
-   "y": 3185,
-   "radius": 10.5,
-   "volume": 0.7,
-   "power": false,
-   "say": [
-    "{n} opens the cell.",
-    "{n} slams the cell shut."
-   ]
-  },
-  {
    "key": "sink",
    "room": "utility",
    "source": null,
@@ -5470,70 +5672,17 @@
    ]
   },
   {
-   "key": "blast",
-   "room": "entry",
-   "source": null,
-   "min": 0,
-   "kind": "toggle",
-   "label": "Blast door",
-   "labels": [
-    "Open the blast door",
-    "Shut the blast door"
-   ],
-   "files": [
-    "audio/int-05-blast-open.ogg",
-    "audio/int-06-blast-shut.ogg"
-   ],
-   "x": 3509,
-   "y": 2990,
-   "radius": 12.6,
-   "volume": 0.7,
-   "power": true,
-   "say": [
-    "{n} opens the blast door.",
-    "{n} seals the blast door."
-   ]
-  },
-  {
-   "key": "gate",
-   "room": "stash",
-   "source": null,
-   "min": 0,
-   "kind": "toggle",
-   "label": "Cage gate",
-   "labels": [
-    "Open the gate",
-    "Shut the gate"
-   ],
-   "files": [
-    "audio/int-03-gate-open.ogg",
-    "audio/int-05-gate-shut.ogg"
-   ],
-   "x": 1488,
-   "y": 2458,
-   "radius": 11.4,
-   "volume": 0.7,
-   "power": false,
-   "say": [
-    "{n} opens the cage gate.",
-    "{n} shuts the cage gate."
-   ]
-  },
-  {
    "key": "padlock",
    "room": "stash",
    "source": null,
    "min": 0,
-   "kind": "toggle",
+   "kind": "lock",
    "label": "Padlock",
    "labels": [
     "Unlock the padlock",
     "Lock the padlock"
    ],
-   "files": [
-    "audio/int-02-padlock-off.ogg",
-    "audio/int-06-padlock-on.ogg"
-   ],
+   "files": [],
    "x": 2294,
    "y": 2458,
    "radius": 11.4,
@@ -5542,9 +5691,64 @@
    "say": [
     "{n} unlocks the padlock.",
     "{n} snaps the padlock shut."
-   ]
+   ],
+   "door": "padlock"
   }
  ],
+ "doorSounds": {
+  "shutter": {
+   "label": "Garage shutter",
+   "open": [
+    "audio/int-05-shutter-open.ogg"
+   ],
+   "close": [
+    "audio/int-06-shutter-close.ogg"
+   ],
+   "lock": "sounds/doors/futuristic/lock.ogg",
+   "unlock": "sounds/doors/futuristic/unlock.ogg",
+   "test": "sounds/doors/futuristic/test.ogg"
+  },
+  "blast": {
+   "label": "Blast door",
+   "open": [
+    "audio/int-05-blast-open.ogg"
+   ],
+   "close": [
+    "audio/int-06-blast-shut.ogg"
+   ],
+   "lock": "sounds/doors/futuristic/lock.ogg",
+   "unlock": "sounds/doors/futuristic/unlock.ogg",
+   "test": "sounds/doors/futuristic/test.ogg"
+  },
+  "cell": {
+   "label": "Cell door",
+   "open": [
+    "audio/int-05-cell-open.ogg"
+   ],
+   "close": [
+    "audio/int-06-cell-shut.ogg"
+   ],
+   "lock": "sounds/doors/jail/lock.ogg",
+   "unlock": "sounds/doors/jail/unlock.ogg",
+   "test": "sounds/doors/jail/test.ogg"
+  },
+  "cage": {
+   "label": "Cage gate",
+   "open": [
+    "audio/int-03-gate-open.ogg"
+   ],
+   "close": [
+    "audio/int-05-gate-shut.ogg"
+   ],
+   "lock": [
+    "audio/int-06-padlock-on.ogg"
+   ],
+   "unlock": [
+    "audio/int-02-padlock-off.ogg"
+   ],
+   "test": "sounds/doors/jail/test.ogg"
+  }
+ },
  "details": [
   {
    "key": "det-utility-0",

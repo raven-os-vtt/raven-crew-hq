@@ -3,7 +3,7 @@ import { loadPack } from "./pack.js";
 import { linkOf, linkedScenes } from "./scene.js";
 import { voteState, visibleVotes, openVoteWindow } from "./vote.js";
 import { toggleActivity } from "./activity.js";
-import { interact, levelOk } from "./interact.js";
+import { interact, levelOk, lockDoor } from "./interact.js";
 
 // Small round buttons on the map (like door icons) that do something when clicked.
 const ICON = { scene: "\u21C5", hqActor: "\u25A3", back: "\u21C5", vote: "\u2713", activity: "\u266A", activityOn: "\u25A0", oneshot: "\u25B6", toggle: "\u21C4" };
@@ -96,9 +96,10 @@ async function ownButtons(scene, out) {
   // Interactables: click for a sound (pool, bar, drill…) or to open/shut something (garage door, cell, gate).
   for (const it of pack.interactables ?? []) {
     if (!levelOk(scene, it)) continue;
-    const open = Boolean(link.toggles?.[it.key]);
-    const label = it.kind === "toggle" ? (it.labels?.[open ? 1 : 0] ?? it.label) : it.label;
-    add(`int-${it.key}`, it, { icon: it.kind === "toggle" ? "toggle" : "oneshot", label, small: true, onClick: () => interact(scene, it.key) });
+    let label = it.label;
+    if (it.kind === "toggle") label = it.labels?.[link.toggles?.[it.key] ? 1 : 0] ?? it.label;
+    if (it.kind === "lock") { const d = lockDoor(scene, it); if (!d) continue; label = it.labels?.[d.ds === 2 ? 0 : 1] ?? it.label; }
+    add(`int-${it.key}`, it, { icon: it.kind === "oneshot" ? "oneshot" : "toggle", label, small: true, onClick: () => interact(scene, it.key) });
   }
   for (const spot of pack.hotspots ?? []) {
     const k = `hot-${spot.key}`;
