@@ -368,19 +368,85 @@ SYN=os.environ.get('HQ_SYNTH_SRC')
 def syn(name):
     if SYN: os.makedirs(AOUT,exist_ok=True); shutil.copyfile(f'{SYN}/{name}',AOUT+name)
     return 'audio/'+name
-ACT={ # room: (label, [(min level, folder, stem)], spot offset inside the room in squares from its top-left)
- 'garage':('Work on the car',[(1,'Garage-v1','03-Hand-Tools'),(2,'Garage-v1','04-Refit')],(2.0,1.2)),
- 'workshop':('Bench work',[(1,'Tech-Workshop-v1','03-Bench-Work')],(2.0,1.2)),
- 'trainingArea':('Train',[(1,'Dojo-v1','03-Heavy-Bag')],(2.0,1.2)),
- 'workstation':('Desk work',[(1,'Corporate-Office-v1','03-Desk-Work')],(1.2,1.2)),
- 'medbay':('Treat a patient',[(1,'Medbay-v1','03-Treatment')],(2.0,1.2)),
- 'lounge':('Tea and chess',[(1,'Fixers-Lounge-v1','04-Tea-and-Chess')],(2.0,1.2))}
+V2=os.environ.get('HQ_AUDIO_V2')   # unpacked "HQ Audio v2 (interactions)" folder
+def aud2(sub,stem,name):
+    if V2:
+        os.makedirs(AOUT+'credits',exist_ok=True)
+        shutil.copyfile(f'{V2}/{sub}/{stem}.ogg',AOUT+name); shutil.copyfile(f'{V2}/Credits.txt',AOUT+'credits/Interactions-v2.txt')
+    return 'audio/'+name
+# activity loops: (label, [(min level, source, folder, stem)], button spot in squares from the room's top-left). 'v2' = the v2 pack.
+ACT={
+ 'garage':('Work on the car',[(1,'v1','Garage-v1','03-Hand-Tools'),(2,'v1','Garage-v1','04-Refit')],(2.0,3.6)),
+ 'workshop':('Machine shop',[(1,'v2','workshop','workshop-machine-shop-1')],(3.6,1.3)),
+ 'trainingArea':('Sparring practice',[(1,'v2','dojo','dojo-sparring-practice-1')],(4.0,2.6)),
+ 'workstation':('Desk work',[(1,'v1','Corporate-Office-v1','03-Desk-Work')],(2.0,1.25)),
+ 'medbay':('Run the clinic',[(1,'v2','medbay','medbay-cyber-clinic-1')],(2.6,3.55)),
+ 'lounge':('Busy bar',[(1,'v2','lounge','lounge-busy-bar-1')],(6.6,1.35)),
+ 'studio':('Rehearse',[(1,'v1','Broadcast-Studio-v1','03-Soundcheck')],(3.6,4.1)),
+ 'lockup':('Interrogation',[(1,'v1','Lockup-v1','04-Interview')],(2.6,1.9)),
+ 'utility':('Laundry',[(0,'v1','Utility-Room-v1','03-Wash-Cycle')],(5.6,0.7))}
 activities=[]
 for key,(label,files,(ox,oy)) in ACT.items():
     cat,x,y,w,h=ROOMS[key]
-    st=[{'min':lo,'max':(files[i+1][0]-1 if i+1<len(files) else None),'src':aud(f,stem,f'{key}-activity-{i}.ogg')} for i,(lo,f,stem) in enumerate(files)]
+    st=[{'min':lo,'max':(files[i+1][0]-1 if i+1<len(files) else None),'src':(aud(f,stem,f'{key}-activity-{i}.ogg') if v=='v1' else aud2(f,stem,f'{key}-activity-{i}.ogg'))} for i,(lo,v,f,stem) in enumerate(files)]
     sounds.append({'key':f'act-{key}','source':cat,'activity':key,'x':px(x+w/2),'y':px(y+h/2),'radius':round(math.hypot(w,h)/2*2+1.5,1),'volume':0.45,'walls':True,'easing':False,'states':st})
-    activities.append({'key':key,'source':cat,'min':files[0][0],'label':label,'x':px(x+ox),'y':px(y+oy)})
+    activities.append({'key':key,'source':cat,'min':files[0][0],'label':label,'x':px(x+ox),'y':px(y+oy),'power':key in ('workshop','studio','utility','medbay')})
+# interactables: click to play a sound for everyone nearby ('oneshot', a random take) or flip something open/shut ('toggle').
+# power=True: electrical, does nothing in a power cut. min/max: level of the room's facility (ops floor: Morale Boost level).
+def take(spec):
+    v,sub,stem=spec
+    if v=='v1': return aud(sub,stem,f'int-{stem.lower()}.ogg')
+    if v=='v2': return aud2(sub,stem,f'int-{stem}.ogg')
+    return syn(stem)
+def v2n(sub,stem,n=3): return [('v2',sub,f'{stem}-{i}') for i in range(1,n+1)]
+interactables=[]
+def I(room,key,label,files,at,lo=None,kind='oneshot',labels=None,power=False,vol=0.7):
+    cat,x,y,w,h=ROOMS[room]
+    if lo is None: lo=1 if cat else 0
+    interactables.append({'key':key,'room':room,'source':cat,'min':lo,'kind':kind,'label':label,'labels':labels,'files':[take(f) for f in files],
+        'x':px(x+at[0]),'y':px(y+at[1]),'radius':round(math.hypot(w,h)/2*2+3,1),'volume':vol,'power':power})
+# ops floor (by Morale level: the object appears in the art at that stage)
+I('ops','arcade','Play the arcade',[('syn','','arcade-1.ogg'),('syn','','arcade-2.ogg'),('syn','','arcade-3.ogg')],(7.35,1.0),1,power=True,vol=0.55)
+I('ops','pool','Pool: break',v2n('ops','ops-pool-break'),(6.5,0.95),3)
+I('ops','pool-pocket','Pool: sink one',v2n('ops','ops-pool-pocket'),(6.5,1.55),3)
+I('ops','bar','Crack a beer',v2n('ops','ops-bottle-open')+v2n('ops','ops-beer-pour'),(1.2,5.6),3)
+I('ops','cheers','Cheers',v2n('ops','ops-cheers'),(2.2,6.0),3)
+I('ops','tv','Turn on the TV',[('syn','','tv-on.ogg')],(2.0,0.45),5,power=True)
+I('ops','pingpong','Ping pong',v2n('ops','ops-ping-pong-rally'),(6.6,5.6),5)
+I('ops','kitchen','Cook',v2n('ops','ops-knife-chop')+v2n('ops','ops-timer-ding'),(1.6,6.85),8)
+# rooms
+I('trainingArea','katana','Katana drill',v2n('dojo','dojo-katana-clash'),(4.0,0.75))
+I('trainingArea','archery','Archery',v2n('dojo','dojo-arrow-target'),(1.4,4.45))
+I('trainingArea','spar','Spar',v2n('dojo','dojo-sparring-exchange'),(3.0,1.9))
+I('lounge','whiskey','Pour a whiskey',v2n('lounge','lounge-whiskey-ice'),(5.0,0.75))
+I('lounge','deal','Count the money',v2n('lounge','lounge-count-chips'),(5.0,3.6))
+I('lounge','toast','Raise a glass',v2n('lounge','lounge-heavy-glasses'),(2.6,3.7))
+I('lounge','cigar','Light a cigar',v2n('lounge','lounge-cigar-light'),(2.0,1.3))
+I('workshop','drill','Drill',v2n('workshop','workshop-cordless-drill'),(2.3,2.7),power=True)
+I('workshop','weld','Weld',v2n('workshop','workshop-arc-welding'),(5.2,2.4),power=True)
+I('workshop','press','Hydraulic press',v2n('workshop','workshop-hydraulic-press'),(6.9,2.4),power=True)
+I('workshop','grinder','Grind',v2n('workshop','workshop-angle-grinder'),(1.6,1.3),power=True)
+I('medbay','pharma','Pharmaceuticals',v2n('medbay','medbay-chemistry-bench'),(6.9,2.6))
+I('medbay','surgery','Cyberware surgery',v2n('medbay','medbay-surgical-drill-suction'),(2.6,1.45),power=True)
+I('medbay','cryo','Cryotank',[('v1','Medbay-v1','05-Cryotank-Release')],(6.1,0.95),2,power=True)
+I('garage','wrench','Impact wrench',v2n('workshop','workshop-impact-wrench'),(3.0,0.75),power=True)
+I('garage','shutter','Garage door',[('v1','Garage-v1','05-Shutter-Open'),('v1','Garage-v1','06-Shutter-Close')],(0.35,2.65),0,kind='toggle',labels=['Open the garage door','Close the garage door'],power=True)
+I('garage','lift','Car lift',[('v1','Garage-v1','07-Lift-Raise'),('v1','Garage-v1','08-Lift-Lower')],(2.5,2.3),2,kind='toggle',labels=['Raise the lift','Lower the lift'],power=True)
+I('studio','news','Breaking news',[('syn','','news-sting.ogg')],(1.0,0.55),power=True)
+I('studio','onair','On air',[('v1','Broadcast-Studio-v1','05-On-Air')],(2.5,1.5),power=True)
+I('studio','applause','Applause',[('v1','Broadcast-Studio-v1','06-Applause')],(2.5,4.15))
+I('serverRoom','jackin','Jack in',[('syn','','netrun-jackin.ogg')],(3.3,2.2),power=True)
+I('serverRoom','datarun','Data run',[('syn','','netrun-data.ogg')],(4.0,0.95),power=True)
+I('workstation','espresso','Espresso',[('v1','Corporate-Office-v1','05-Espresso')],(3.7,0.55),power=True)
+I('evidenceWall','camera','Photograph',[('v1','Evidence-Room-v1','05-Shutter')],(1.25,4.0))
+I('evidenceWall','tape','Play the tape',[('v1','Evidence-Room-v1','06-Tape-Deck')],(2.4,2.4))
+I('lockup','cell','Cell door',[('v1','Lockup-v1','05-Cell-Open'),('v1','Lockup-v1','06-Cell-Shut')],(2.5,3.45),kind='toggle',labels=['Open the cell','Shut the cell'])
+I('utility','sink','Sink',[('v1','Utility-Room-v1','05-Utility-Sink')],(6.6,1.5))
+I('utility','breaker','Breaker box',[('v1','Utility-Room-v1','06-Breaker')],(0.8,0.55))
+I('entry','knock','Knock',[('v1','Security-Entrance-v1','04-Knock')],(7.4,2.6))
+I('entry','blast','Blast door',[('v1','Security-Entrance-v1','05-Blast-Open'),('v1','Security-Entrance-v1','06-Blast-Shut')],(5.7,2.1),kind='toggle',labels=['Open the blast door','Shut the blast door'],power=True)
+I('stash','gate','Cage gate',[('v1','Storage-Cage-v1','03-Gate-Open'),('v1','Storage-Cage-v1','05-Gate-Shut')],(1.0,2.4),kind='toggle',labels=['Open the gate','Shut the gate'])
+I('stash','padlock','Padlock',[('v1','Storage-Cage-v1','02-Padlock-Off'),('v1','Storage-Cage-v1','06-Padlock-On')],(6.6,2.4),kind='toggle',labels=['Unlock the padlock','Lock the padlock'])
 # details: now and then one of a room's small sounds plays, for players whose token is in that room (each player's own timing)
 def D(key,files,lo=0,hi=None,vol=0.5,every=(50,130),area=None,at=None):
     cat,x,y,w,h=ROOMS[key] if key in ROOMS else (None,0,0,0,0)
@@ -398,7 +464,7 @@ details.append(D('evidenceWall',[('Evidence-Room-v1','05-Shutter'),('Evidence-Ro
 details.append(D('trainingArea',[('Dojo-v1','05-Meditation-Bowl')],1,every=(80,180)))
 details.append(D('medbay',[('Medbay-v1','05-Cryotank-Release')],2,every=(80,180)))
 details.append(D('entry',[('Security-Entrance-v1','03-Stair-Approach')],every=(70,160)))
-details.append(D('studio',[('synth','news-sting.ogg'),('Broadcast-Studio-v1','05-On-Air')],1,every=(60,140)))
+details.append(D('studio',[('Broadcast-Studio-v1','05-On-Air')],1,every=(90,200)))
 details.append(D('serverRoom',[('synth','netrun-jackin.ogg'),('synth','netrun-data.ogg')],1,every=(45,110)))
 details.append(D('ops',[('Corridors-v1','06-Pipe-Knock')],0,2,vol=0.4))
 _,ox_,oy_,ow_,oh_=ROOMS['ops']
@@ -413,10 +479,10 @@ _,exx,exy,_,_=ROOMS['entry']; _,sx,sy,sw,sh=ROOMS['stash']
 hot=[{'key':'stairs','x':px(exx+5.65)+px(1.55)//2,'y':px(exy+2.3)+int(0.45*S),'action':'scene','label':'Stairs up','returnLabel':'Stairs down'},
      {'key':'stash','x':px(sx+0.2)+int(6.8*S),'y':px(sy+0.3)+int(0.25*S),'action':'hqActor','label':'Crew stash'},
      {'key':'vote','x':px(ROOMS['ops'][1]+7.45),'y':px(ROOMS['ops'][2]+1.0),'action':'vote','label':'Facility vote'}]
-pack={'id':'last-haiku','name':'Basement HQ','version':'2.4.0','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
+pack={'id':'last-haiku','name':'Basement HQ','version':'2.5.0','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
  'grid':{'size':S,'distance':2,'units':'m'},'width':Ww,'height':Hh,
  'environment':{'darknessLevel':0.6,'globalLight':False,'tokenVision':False,'night':0.2,'emergency':0.85,'blackout':0.97},
- 'tiles':tiles,'lights':lights,'walls':walls,'sounds':sounds,'activities':activities,'details':details,'power':POWER,'hotspots':hot}
+ 'tiles':tiles,'lights':lights,'walls':walls,'sounds':sounds,'activities':activities,'interactables':interactables,'details':details,'power':POWER,'hotspots':hot}
 json.dump(pack,open(OUT+'pack.json','w'),indent=1)
 print(len(tiles),'tiles',len(lights),'lights',len(walls),'walls',len(sounds),'sounds'); 
 tot=sum(os.path.getsize(OUT+f) for f in os.listdir(OUT)); print('pack MB',round(tot/1e6,1), len(os.listdir(OUT)),'files')

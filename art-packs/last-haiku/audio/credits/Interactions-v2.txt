@@ -1,0 +1,115 @@
+The Last Haiku — HQ Audio v2 (interactions) and preview
+Remixed audio released under CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Keep these credits with redistributions. Original recordings retain their own terms. Production includes trimming, pitch and timing changes, equalization, stereo placement, layering, original synthesized effects, room reflections and crossfades. No endorsement implied.
+
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+Wikimedia Commons source recordings
+air — stilgar • Public domain • https://commons.wikimedia.org/wiki/File:Can_of_compressed_air.ogg
+arc — Work With Sounds / Technical Museum of Slovenia • CC BY 4.0 • https://commons.wikimedia.org/wiki/File:WWS_Welding.ogg
+breath — hugh • Public domain • https://commons.wikimedia.org/wiki/File:Breathing_man.ogg
+bub — hugh • Public domain • https://commons.wikimedia.org/wiki/File:Boiling_lentils.ogg
+chip — ezwa • Public domain • https://commons.wikimedia.org/wiki/File:Coins_dropped_in_wooden_moneybox.ogg
+chop — hugh • Public domain • https://commons.wikimedia.org/wiki/File:Chopping_leeks.ogg
+coins — ezwa • Public domain • https://commons.wikimedia.org/wiki/File:Shaking_coins_in_palm.ogg
+cork — Amada44 • CC BY-SA 3.0 • https://commons.wikimedia.org/wiki/File:Sound_Effects_-_Opening_of_a_Bottle.ogg
+down — stephan • Public domain • https://commons.wikimedia.org/wiki/File:Hydraulic_lift_down.ogg
+drill — Maximilian Schönherr • CC BY-SA 4.0 • https://commons.wikimedia.org/wiki/File:Akkuschrauber_–_Cordless_Screwdriver.ogg
+drip — ZooFari • CC BY-SA 3.0 • https://commons.wikimedia.org/wiki/File:Water_drops_dripping.ogg
+fan — Hippocampuz • CC BY-SA 4.0 • https://commons.wikimedia.org/wiki/File:Ventilador_de_estudio.ogg
+feet — MaksimPinigin • CC BY-SA 4.0 • https://commons.wikimedia.org/wiki/File:ZapSibAudio-Steps.ogg
+glass — hugh • Public domain • https://commons.wikimedia.org/wiki/File:Binging_glass.ogg
+grind — Pittigrilli • CC BY-SA 4.0 • https://commons.wikimedia.org/wiki/File:Angle_Grinder_cutting_a_steel_chain_-_Soundbite.ogg
+grunt — stilgar • Public domain • https://commons.wikimedia.org/wiki/File:Male_pain_grunts.ogg
+iron — Camshaft64 • CC BY-SA 4.0 • https://commons.wikimedia.org/wiki/File:Metal_Clanging_Noises.ogg
+lighter — stephan • Public domain • https://commons.wikimedia.org/wiki/File:Cheap_cigarette_lighter.ogg
+mill — Work With Sounds / Technical Museum of Slovenia • CC BY 4.0 • https://commons.wikimedia.org/wiki/File:WWS_Millingonehead.ogg
+ping — aldor • Public domain • https://commons.wikimedia.org/wiki/File:Ping_pong.ogg
+pool — Dsw4 • Public domain • https://commons.wikimedia.org/wiki/File:Pool_Sounds.ogg
+pour — chocoholic • Public domain • https://commons.wikimedia.org/wiki/File:Pouring_iced_tea.ogg
+rat — CapsLok • CC0 • https://commons.wikimedia.org/wiki/File:Tools_Ratchet.ogg
+resto — stephan • Public domain • https://commons.wikimedia.org/wiki/File:Restaurant_ambience.ogg
+steel — Membeth • Public domain • https://commons.wikimedia.org/wiki/File:Chisel.1st.ogg
+tack — stephan • Public domain • https://commons.wikimedia.org/wiki/File:Mechanical_tack.ogg
+thud — gregoryweir • Public domain • https://commons.wikimedia.org/wiki/File:Dull_thud.ogg
+tin — stephan • Public domain • https://commons.wikimedia.org/wiki/File:Putting_down_thin_metal_object.ogg
+ugh — gregoryweir • Public domain • https://commons.wikimedia.org/wiki/File:Grunt_of_pain.ogg
+up — stephan • Public domain • https://commons.wikimedia.org/wiki/File:Hydraulic_lift_pushing_up.ogg
+vent — Work With Sounds / Technical Museum of Slovenia • CC BY 4.0 • https://commons.wikimedia.org/wiki/File:WWS_Ventilationfan.ogg
+wood — stephan • Public domain • https://commons.wikimedia.org/wiki/File:Hitting_wooden_pole.ogg
+
+Sources by file
+dojo/dojo-arrow-target-1.ogg — tack, thud, wood
+dojo/dojo-arrow-target-2.ogg — tack, thud, wood
+dojo/dojo-arrow-target-3.ogg — tack, thud, wood
+dojo/dojo-katana-clash-1.ogg — iron, steel
+dojo/dojo-katana-clash-2.ogg — iron, steel
+dojo/dojo-katana-clash-3.ogg — iron, steel
+dojo/dojo-sparring-exchange-1.ogg — breath, feet, grunt, thud, ugh, wood
+dojo/dojo-sparring-exchange-2.ogg — breath, feet, grunt, thud, ugh, wood
+dojo/dojo-sparring-exchange-3.ogg — breath, feet, grunt, thud, ugh, wood
+dojo/dojo-sparring-practice-1.ogg — breath, feet, grunt, thud, ugh, vent, wood
+lounge/lounge-busy-bar-1.ogg — glass, pour, resto, thud
+lounge/lounge-cigar-light-1.ogg — breath, lighter, tack
+lounge/lounge-cigar-light-2.ogg — breath, lighter, tack
+lounge/lounge-cigar-light-3.ogg — breath, lighter, tack
+lounge/lounge-count-chips-1.ogg — chip, coins
+lounge/lounge-count-chips-2.ogg — chip, coins
+lounge/lounge-count-chips-3.ogg — chip, coins
+lounge/lounge-heavy-glasses-1.ogg — glass, thud
+lounge/lounge-heavy-glasses-2.ogg — glass, thud
+lounge/lounge-heavy-glasses-3.ogg — glass, thud
+lounge/lounge-whiskey-ice-1.ogg — glass, pour
+lounge/lounge-whiskey-ice-2.ogg — glass, pour
+lounge/lounge-whiskey-ice-3.ogg — glass, pour
+medbay/medbay-chemistry-bench-1.ogg — bub, drip, glass, lighter, thud
+medbay/medbay-chemistry-bench-2.ogg — bub, drip, glass, lighter, thud
+medbay/medbay-chemistry-bench-3.ogg — bub, drip, glass, lighter, thud
+medbay/medbay-cyber-clinic-1.ogg — air, bub, drill, fan, tack, tin, vent
+medbay/medbay-surgical-drill-suction-1.ogg — air, bub, drill, tack, tin
+medbay/medbay-surgical-drill-suction-2.ogg — air, bub, drill, tack, tin
+medbay/medbay-surgical-drill-suction-3.ogg — air, bub, drill, tack, tin
+ops/ops-beer-pour-1.ogg — glass, pour, thud
+ops/ops-beer-pour-2.ogg — glass, pour, thud
+ops/ops-beer-pour-3.ogg — glass, pour, thud
+ops/ops-bottle-open-1.ogg — cork, tack, tin
+ops/ops-bottle-open-2.ogg — cork, tack, tin
+ops/ops-bottle-open-3.ogg — cork, tack, tin
+ops/ops-cheers-1.ogg — glass
+ops/ops-cheers-2.ogg — glass
+ops/ops-cheers-3.ogg — glass
+ops/ops-knife-chop-1.ogg — chop
+ops/ops-knife-chop-2.ogg — chop
+ops/ops-knife-chop-3.ogg — chop
+ops/ops-ping-pong-rally-1.ogg — ping
+ops/ops-ping-pong-rally-2.ogg — ping
+ops/ops-ping-pong-rally-3.ogg — ping
+ops/ops-pool-break-1.ogg — pool
+ops/ops-pool-break-2.ogg — pool
+ops/ops-pool-break-3.ogg — pool
+ops/ops-pool-pocket-1.ogg — pool, thud
+ops/ops-pool-pocket-2.ogg — pool, thud
+ops/ops-pool-pocket-3.ogg — pool, thud
+ops/ops-timer-ding-1.ogg — steel, tack
+ops/ops-timer-ding-2.ogg — steel, tack
+ops/ops-timer-ding-3.ogg — steel, tack
+workshop/workshop-angle-grinder-1.ogg — grind, iron
+workshop/workshop-angle-grinder-2.ogg — grind, iron
+workshop/workshop-angle-grinder-3.ogg — grind, iron
+workshop/workshop-arc-welding-1.ogg — arc, tack
+workshop/workshop-arc-welding-2.ogg — arc, tack
+workshop/workshop-arc-welding-3.ogg — arc, tack
+workshop/workshop-cordless-drill-1.ogg — drill, tack
+workshop/workshop-cordless-drill-2.ogg — drill, tack
+workshop/workshop-cordless-drill-3.ogg — drill, tack
+workshop/workshop-hydraulic-press-1.ogg — down, iron, rat, tack, thud, up
+workshop/workshop-hydraulic-press-2.ogg — down, iron, rat, tack, thud, up
+workshop/workshop-hydraulic-press-3.ogg — down, iron, rat, tack, thud, up
+workshop/workshop-impact-wrench-1.ogg — drill, rat, tack, wood
+workshop/workshop-impact-wrench-2.ogg — drill, rat, tack, wood
+workshop/workshop-impact-wrench-3.ogg — drill, rat, tack, wood
+workshop/workshop-machine-shop-1.ogg — arc, down, drill, iron, mill, rat, tack, thud, up

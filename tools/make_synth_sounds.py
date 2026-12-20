@@ -4,6 +4,8 @@ Writes Ogg Vorbis files (stereo, 24 kHz) to the folder given as the first argume
   netrun-jackin.ogg  plug click, rising data whine, modem-like chirps
   netrun-data.ogg    a short burst of data blips
   news-sting.ogg     a "breaking news" sting: riser, chord stab, ticker beeps
+  arcade-1..3.ogg    coin drop and a few seconds of chiptune
+  tv-on.ogg          TV click, static, then the news sting through a small speaker
 Usage: python3 make_synth_sounds.py <out-dir>
 """
 import os, subprocess, sys, tempfile
@@ -144,10 +146,47 @@ def newssting():
     return pan(out, 0) * 1.0 + pan(np.roll(out, int(SR * 0.009)), 0.5) * 0.25
 
 
+def arcade(seed):
+    r = np.random.default_rng(seed)
+    L = 5.0
+    out = np.zeros(int(SR * L))
+    # coin drop: two quick rising square blips
+    place(out, blip(988, 0.06, "square", 0.3), 0.0); place(out, blip(1319, 0.12, "square", 0.3), 0.07)
+    # a short chiptune run: square lead on a minor scale, triangle-ish bass
+    scale = [220, 247, 262, 294, 330, 349, 392, 440, 494, 523, 587, 659]
+    at = 0.35
+    while at < L - 0.6:
+        d = r.choice([0.08, 0.12, 0.16])
+        place(out, blip(scale[r.integers(4, len(scale))], d, "square", 0.16), at)
+        if r.random() < 0.5: place(out, blip(scale[r.integers(0, 4)] / 2, d * 2, "sine", 0.22), at)
+        if r.random() < 0.12:                                   # a laser "pew"
+            tt = t(0.18); f = 1800 * np.exp(-tt * 14) + 200
+            place(out, np.sign(np.sin(2 * np.cumsum(np.pi * f / SR))) * np.exp(-tt * 10) * 0.12, at)
+        at += d
+    # game-over-ish falling tail
+    for i, f in enumerate([523, 440, 349, 262]): place(out, blip(f, 0.14, "square", 0.18), L - 0.6 + i * 0.13)
+    out = lp(out, 6000) * env(len(out), 0.0, 0.2)
+    return pan(out, 0) * 0.9 + pan(np.roll(out, int(SR * 0.006)), 0.4) * 0.2
+
+
+def tv_on():
+    L = 4.6
+    out = np.zeros(int(SR * L))
+    tt = t(0.06); place(out, hp(rng.standard_normal(len(tt)), 1500) * np.exp(-tt * 80) * 0.5, 0.0)   # click
+    tt = t(0.25); place(out, np.sin(2 * np.pi * 15700 * tt) * env(len(tt), 0.01, 0.1) * 0.04, 0.02)  # CRT whine
+    tt = t(1.0); place(out, lp(hp(rng.standard_normal(len(tt)), 400), 7000) * env(len(tt), 0.02, 0.35) * 0.35, 0.05)  # static
+    sting = newssting()[:, 0]
+    place(out, lp(hp(sting, 300), 4500) * 0.75, 0.95)        # through a small speaker
+    out *= env(len(out), 0.0, 0.3)
+    return pan(out, 0)
+
+
 if __name__ == "__main__":
     d = sys.argv[1]
     os.makedirs(d, exist_ok=True)
     write(os.path.join(d, "netrun-jackin.ogg"), jackin())
     write(os.path.join(d, "netrun-data.ogg"), databurst())
     write(os.path.join(d, "news-sting.ogg"), newssting())
+    for i in (1, 2, 3): write(os.path.join(d, f"arcade-{i}.ogg"), arcade(100 + i))
+    write(os.path.join(d, "tv-on.ogg"), tv_on())
     print("ok")

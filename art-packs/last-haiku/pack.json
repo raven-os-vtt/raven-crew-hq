@@ -1,7 +1,7 @@
 {
  "id": "last-haiku",
  "name": "Basement HQ",
- "version": "2.4.0",
+ "version": "2.5.0",
  "format": 2,
  "alarm": "alarm.ogg",
  "emblems": [
@@ -4458,6 +4458,60 @@
      "src": "audio/lounge-activity-0.ogg"
     }
    ]
+  },
+  {
+   "key": "act-studio",
+   "source": "studio",
+   "activity": "studio",
+   "x": 1536,
+   "y": 3072,
+   "radius": 9.0,
+   "volume": 0.45,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "audio/studio-activity-0.ogg"
+    }
+   ]
+  },
+  {
+   "key": "act-lockup",
+   "source": "lockup",
+   "activity": "lockup",
+   "x": 2304,
+   "y": 3072,
+   "radius": 9.0,
+   "volume": 0.45,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 1,
+     "max": null,
+     "src": "audio/lockup-activity-0.ogg"
+    }
+   ]
+  },
+  {
+   "key": "act-utility",
+   "source": null,
+   "activity": "utility",
+   "x": 576,
+   "y": 3072,
+   "radius": 11.1,
+   "volume": 0.45,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/utility-activity-0.ogg"
+    }
+   ]
   }
  ],
  "activities": [
@@ -4467,47 +4521,834 @@
    "min": 1,
    "label": "Work on the car",
    "x": 288,
-   "y": 1133
+   "y": 1478,
+   "power": false
   },
   {
    "key": "workshop",
    "source": "workshop",
    "min": 1,
-   "label": "Bench work",
-   "x": 288,
-   "y": 173
+   "label": "Machine shop",
+   "x": 518,
+   "y": 187,
+   "power": true
   },
   {
    "key": "trainingArea",
    "source": "trainingArea",
    "min": 1,
-   "label": "Train",
-   "x": 288,
-   "y": 1901
+   "label": "Sparring practice",
+   "x": 576,
+   "y": 2102,
+   "power": false
   },
   {
    "key": "workstation",
    "source": "workstation",
    "min": 1,
    "label": "Desk work",
-   "x": 2093,
-   "y": 173
+   "x": 2208,
+   "y": 180,
+   "power": false
   },
   {
    "key": "medbay",
    "source": "medbay",
    "min": 1,
-   "label": "Treat a patient",
-   "x": 2976,
-   "y": 173
+   "label": "Run the clinic",
+   "x": 3062,
+   "y": 511,
+   "power": true
   },
   {
    "key": "lounge",
    "source": "lounge",
    "min": 1,
-   "label": "Tea and chess",
+   "label": "Busy bar",
+   "x": 3638,
+   "y": 1922,
+   "power": false
+  },
+  {
+   "key": "studio",
+   "source": "studio",
+   "min": 1,
+   "label": "Rehearse",
+   "x": 1670,
+   "y": 3278,
+   "power": true
+  },
+  {
+   "key": "lockup",
+   "source": "lockup",
+   "min": 1,
+   "label": "Interrogation",
+   "x": 2294,
+   "y": 2962,
+   "power": false
+  },
+  {
+   "key": "utility",
+   "source": null,
+   "min": 0,
+   "label": "Laundry",
+   "x": 806,
+   "y": 2789,
+   "power": true
+  }
+ ],
+ "interactables": [
+  {
+   "key": "arcade",
+   "room": "ops",
+   "source": "moraleBoost",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Play the arcade",
+   "labels": null,
+   "files": [
+    "audio/arcade-1.ogg",
+    "audio/arcade-2.ogg",
+    "audio/arcade-3.ogg"
+   ],
+   "x": 2402,
+   "y": 1104,
+   "radius": 14.3,
+   "volume": 0.55,
+   "power": true
+  },
+  {
+   "key": "pool",
+   "room": "ops",
+   "source": "moraleBoost",
+   "min": 3,
+   "kind": "oneshot",
+   "label": "Pool: break",
+   "labels": null,
+   "files": [
+    "audio/int-ops-pool-break-1.ogg",
+    "audio/int-ops-pool-break-2.ogg",
+    "audio/int-ops-pool-break-3.ogg"
+   ],
+   "x": 2280,
+   "y": 1097,
+   "radius": 14.3,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "pool-pocket",
+   "room": "ops",
+   "source": "moraleBoost",
+   "min": 3,
+   "kind": "oneshot",
+   "label": "Pool: sink one",
+   "labels": null,
+   "files": [
+    "audio/int-ops-pool-pocket-1.ogg",
+    "audio/int-ops-pool-pocket-2.ogg",
+    "audio/int-ops-pool-pocket-3.ogg"
+   ],
+   "x": 2280,
+   "y": 1183,
+   "radius": 14.3,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "bar",
+   "room": "ops",
+   "source": "moraleBoost",
+   "min": 3,
+   "kind": "oneshot",
+   "label": "Crack a beer",
+   "labels": null,
+   "files": [
+    "audio/int-ops-bottle-open-1.ogg",
+    "audio/int-ops-bottle-open-2.ogg",
+    "audio/int-ops-bottle-open-3.ogg",
+    "audio/int-ops-beer-pour-1.ogg",
+    "audio/int-ops-beer-pour-2.ogg",
+    "audio/int-ops-beer-pour-3.ogg"
+   ],
+   "x": 1517,
+   "y": 1766,
+   "radius": 14.3,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "cheers",
+   "room": "ops",
+   "source": "moraleBoost",
+   "min": 3,
+   "kind": "oneshot",
+   "label": "Cheers",
+   "labels": null,
+   "files": [
+    "audio/int-ops-cheers-1.ogg",
+    "audio/int-ops-cheers-2.ogg",
+    "audio/int-ops-cheers-3.ogg"
+   ],
+   "x": 1661,
+   "y": 1824,
+   "radius": 14.3,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "tv",
+   "room": "ops",
+   "source": "moraleBoost",
+   "min": 5,
+   "kind": "oneshot",
+   "label": "Turn on the TV",
+   "labels": null,
+   "files": [
+    "audio/tv-on.ogg"
+   ],
+   "x": 1632,
+   "y": 1025,
+   "radius": 14.3,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "pingpong",
+   "room": "ops",
+   "source": "moraleBoost",
+   "min": 5,
+   "kind": "oneshot",
+   "label": "Ping pong",
+   "labels": null,
+   "files": [
+    "audio/int-ops-ping-pong-rally-1.ogg",
+    "audio/int-ops-ping-pong-rally-2.ogg",
+    "audio/int-ops-ping-pong-rally-3.ogg"
+   ],
+   "x": 2294,
+   "y": 1766,
+   "radius": 14.3,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "kitchen",
+   "room": "ops",
+   "source": "moraleBoost",
+   "min": 8,
+   "kind": "oneshot",
+   "label": "Cook",
+   "labels": null,
+   "files": [
+    "audio/int-ops-knife-chop-1.ogg",
+    "audio/int-ops-knife-chop-2.ogg",
+    "audio/int-ops-knife-chop-3.ogg",
+    "audio/int-ops-timer-ding-1.ogg",
+    "audio/int-ops-timer-ding-2.ogg",
+    "audio/int-ops-timer-ding-3.ogg"
+   ],
+   "x": 1574,
+   "y": 1946,
+   "radius": 14.3,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "katana",
+   "room": "trainingArea",
+   "source": "trainingArea",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Katana drill",
+   "labels": null,
+   "files": [
+    "audio/int-dojo-katana-clash-1.ogg",
+    "audio/int-dojo-katana-clash-2.ogg",
+    "audio/int-dojo-katana-clash-3.ogg"
+   ],
+   "x": 576,
+   "y": 1836,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "archery",
+   "room": "trainingArea",
+   "source": "trainingArea",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Archery",
+   "labels": null,
+   "files": [
+    "audio/int-dojo-arrow-target-1.ogg",
+    "audio/int-dojo-arrow-target-2.ogg",
+    "audio/int-dojo-arrow-target-3.ogg"
+   ],
+   "x": 202,
+   "y": 2369,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "spar",
+   "room": "trainingArea",
+   "source": "trainingArea",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Spar",
+   "labels": null,
+   "files": [
+    "audio/int-dojo-sparring-exchange-1.ogg",
+    "audio/int-dojo-sparring-exchange-2.ogg",
+    "audio/int-dojo-sparring-exchange-3.ogg"
+   ],
+   "x": 432,
+   "y": 2002,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "whiskey",
+   "room": "lounge",
+   "source": "lounge",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Pour a whiskey",
+   "labels": null,
+   "files": [
+    "audio/int-lounge-whiskey-ice-1.ogg",
+    "audio/int-lounge-whiskey-ice-2.ogg",
+    "audio/int-lounge-whiskey-ice-3.ogg"
+   ],
+   "x": 3408,
+   "y": 1836,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "deal",
+   "room": "lounge",
+   "source": "lounge",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Count the money",
+   "labels": null,
+   "files": [
+    "audio/int-lounge-count-chips-1.ogg",
+    "audio/int-lounge-count-chips-2.ogg",
+    "audio/int-lounge-count-chips-3.ogg"
+   ],
+   "x": 3408,
+   "y": 2246,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "toast",
+   "room": "lounge",
+   "source": "lounge",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Raise a glass",
+   "labels": null,
+   "files": [
+    "audio/int-lounge-heavy-glasses-1.ogg",
+    "audio/int-lounge-heavy-glasses-2.ogg",
+    "audio/int-lounge-heavy-glasses-3.ogg"
+   ],
+   "x": 3062,
+   "y": 2261,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "cigar",
+   "room": "lounge",
+   "source": "lounge",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Light a cigar",
+   "labels": null,
+   "files": [
+    "audio/int-lounge-cigar-light-1.ogg",
+    "audio/int-lounge-cigar-light-2.ogg",
+    "audio/int-lounge-cigar-light-3.ogg"
+   ],
    "x": 2976,
-   "y": 1901
+   "y": 1915,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "drill",
+   "room": "workshop",
+   "source": "workshop",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Drill",
+   "labels": null,
+   "files": [
+    "audio/int-workshop-cordless-drill-1.ogg",
+    "audio/int-workshop-cordless-drill-2.ogg",
+    "audio/int-workshop-cordless-drill-3.ogg"
+   ],
+   "x": 331,
+   "y": 389,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "weld",
+   "room": "workshop",
+   "source": "workshop",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Weld",
+   "labels": null,
+   "files": [
+    "audio/int-workshop-arc-welding-1.ogg",
+    "audio/int-workshop-arc-welding-2.ogg",
+    "audio/int-workshop-arc-welding-3.ogg"
+   ],
+   "x": 749,
+   "y": 346,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "press",
+   "room": "workshop",
+   "source": "workshop",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Hydraulic press",
+   "labels": null,
+   "files": [
+    "audio/int-workshop-hydraulic-press-1.ogg",
+    "audio/int-workshop-hydraulic-press-2.ogg",
+    "audio/int-workshop-hydraulic-press-3.ogg"
+   ],
+   "x": 994,
+   "y": 346,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "grinder",
+   "room": "workshop",
+   "source": "workshop",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Grind",
+   "labels": null,
+   "files": [
+    "audio/int-workshop-angle-grinder-1.ogg",
+    "audio/int-workshop-angle-grinder-2.ogg",
+    "audio/int-workshop-angle-grinder-3.ogg"
+   ],
+   "x": 230,
+   "y": 187,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "pharma",
+   "room": "medbay",
+   "source": "medbay",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Pharmaceuticals",
+   "labels": null,
+   "files": [
+    "audio/int-medbay-chemistry-bench-1.ogg",
+    "audio/int-medbay-chemistry-bench-2.ogg",
+    "audio/int-medbay-chemistry-bench-3.ogg"
+   ],
+   "x": 3682,
+   "y": 374,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "surgery",
+   "room": "medbay",
+   "source": "medbay",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Cyberware surgery",
+   "labels": null,
+   "files": [
+    "audio/int-medbay-surgical-drill-suction-1.ogg",
+    "audio/int-medbay-surgical-drill-suction-2.ogg",
+    "audio/int-medbay-surgical-drill-suction-3.ogg"
+   ],
+   "x": 3062,
+   "y": 209,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "cryo",
+   "room": "medbay",
+   "source": "medbay",
+   "min": 2,
+   "kind": "oneshot",
+   "label": "Cryotank",
+   "labels": null,
+   "files": [
+    "audio/int-05-cryotank-release.ogg"
+   ],
+   "x": 3566,
+   "y": 137,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "wrench",
+   "room": "garage",
+   "source": "garage",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Impact wrench",
+   "labels": null,
+   "files": [
+    "audio/int-workshop-impact-wrench-1.ogg",
+    "audio/int-workshop-impact-wrench-2.ogg",
+    "audio/int-workshop-impact-wrench-3.ogg"
+   ],
+   "x": 432,
+   "y": 1068,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "shutter",
+   "room": "garage",
+   "source": "garage",
+   "min": 0,
+   "kind": "toggle",
+   "label": "Garage door",
+   "labels": [
+    "Open the garage door",
+    "Close the garage door"
+   ],
+   "files": [
+    "audio/int-05-shutter-open.ogg",
+    "audio/int-06-shutter-close.ogg"
+   ],
+   "x": 50,
+   "y": 1342,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "lift",
+   "room": "garage",
+   "source": "garage",
+   "min": 2,
+   "kind": "toggle",
+   "label": "Car lift",
+   "labels": [
+    "Raise the lift",
+    "Lower the lift"
+   ],
+   "files": [
+    "audio/int-07-lift-raise.ogg",
+    "audio/int-08-lift-lower.ogg"
+   ],
+   "x": 360,
+   "y": 1291,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "news",
+   "room": "studio",
+   "source": "studio",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Breaking news",
+   "labels": null,
+   "files": [
+    "audio/news-sting.ogg"
+   ],
+   "x": 1296,
+   "y": 2767,
+   "radius": 10.5,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "onair",
+   "room": "studio",
+   "source": "studio",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "On air",
+   "labels": null,
+   "files": [
+    "audio/int-05-on-air.ogg"
+   ],
+   "x": 1512,
+   "y": 2904,
+   "radius": 10.5,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "applause",
+   "room": "studio",
+   "source": "studio",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Applause",
+   "labels": null,
+   "files": [
+    "audio/int-06-applause.ogg"
+   ],
+   "x": 1512,
+   "y": 3286,
+   "radius": 10.5,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "jackin",
+   "room": "serverRoom",
+   "source": "serverRoom",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Jack in",
+   "labels": null,
+   "files": [
+    "audio/netrun-jackin.ogg"
+   ],
+   "x": 1627,
+   "y": 317,
+   "radius": 10.5,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "datarun",
+   "room": "serverRoom",
+   "source": "serverRoom",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Data run",
+   "labels": null,
+   "files": [
+    "audio/netrun-data.ogg"
+   ],
+   "x": 1728,
+   "y": 137,
+   "radius": 10.5,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "espresso",
+   "room": "workstation",
+   "source": "workstation",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Espresso",
+   "labels": null,
+   "files": [
+    "audio/int-05-espresso.ogg"
+   ],
+   "x": 2453,
+   "y": 79,
+   "radius": 10.5,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "camera",
+   "room": "evidenceWall",
+   "source": "evidenceWall",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Photograph",
+   "labels": null,
+   "files": [
+    "audio/int-05-shutter.ogg"
+   ],
+   "x": 2868,
+   "y": 1536,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "tape",
+   "room": "evidenceWall",
+   "source": "evidenceWall",
+   "min": 1,
+   "kind": "oneshot",
+   "label": "Play the tape",
+   "labels": null,
+   "files": [
+    "audio/int-06-tape-deck.ogg"
+   ],
+   "x": 3034,
+   "y": 1306,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "cell",
+   "room": "lockup",
+   "source": "lockup",
+   "min": 1,
+   "kind": "toggle",
+   "label": "Cell door",
+   "labels": [
+    "Open the cell",
+    "Shut the cell"
+   ],
+   "files": [
+    "audio/int-05-cell-open.ogg",
+    "audio/int-06-cell-shut.ogg"
+   ],
+   "x": 2280,
+   "y": 3185,
+   "radius": 10.5,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "sink",
+   "room": "utility",
+   "source": null,
+   "min": 0,
+   "kind": "oneshot",
+   "label": "Sink",
+   "labels": null,
+   "files": [
+    "audio/int-05-utility-sink.ogg"
+   ],
+   "x": 950,
+   "y": 2904,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "breaker",
+   "room": "utility",
+   "source": null,
+   "min": 0,
+   "kind": "oneshot",
+   "label": "Breaker box",
+   "labels": null,
+   "files": [
+    "audio/int-06-breaker.ogg"
+   ],
+   "x": 115,
+   "y": 2767,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "knock",
+   "room": "entry",
+   "source": null,
+   "min": 0,
+   "kind": "oneshot",
+   "label": "Knock",
+   "labels": null,
+   "files": [
+    "audio/int-04-knock.ogg"
+   ],
+   "x": 3754,
+   "y": 3062,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "blast",
+   "room": "entry",
+   "source": null,
+   "min": 0,
+   "kind": "toggle",
+   "label": "Blast door",
+   "labels": [
+    "Open the blast door",
+    "Shut the blast door"
+   ],
+   "files": [
+    "audio/int-05-blast-open.ogg",
+    "audio/int-06-blast-shut.ogg"
+   ],
+   "x": 3509,
+   "y": 2990,
+   "radius": 12.6,
+   "volume": 0.7,
+   "power": true
+  },
+  {
+   "key": "gate",
+   "room": "stash",
+   "source": null,
+   "min": 0,
+   "kind": "toggle",
+   "label": "Cage gate",
+   "labels": [
+    "Open the gate",
+    "Shut the gate"
+   ],
+   "files": [
+    "audio/int-03-gate-open.ogg",
+    "audio/int-05-gate-shut.ogg"
+   ],
+   "x": 1488,
+   "y": 2458,
+   "radius": 11.4,
+   "volume": 0.7,
+   "power": false
+  },
+  {
+   "key": "padlock",
+   "room": "stash",
+   "source": null,
+   "min": 0,
+   "kind": "toggle",
+   "label": "Padlock",
+   "labels": [
+    "Unlock the padlock",
+    "Lock the padlock"
+   ],
+   "files": [
+    "audio/int-02-padlock-off.ogg",
+    "audio/int-06-padlock-on.ogg"
+   ],
+   "x": 2294,
+   "y": 2458,
+   "radius": 11.4,
+   "volume": 0.7,
+   "power": false
   }
  ],
  "details": [
@@ -4730,13 +5571,12 @@
    "min": 1,
    "max": null,
    "files": [
-    "audio/news-sting.ogg",
     "audio/detail-05-on-air.ogg"
    ],
    "volume": 0.5,
    "every": [
-    60,
-    140
+    90,
+    200
    ],
    "x": 1536,
    "y": 3072,

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-alpha.15 (2026-12-19)
+
+- Pack 2.5.0. Interactables: every room has things to click. A ▶ button plays a sound for everyone nearby (a random take each time); a ⇄ button opens or shuts something (garage door, car lift, cell, cage gate, padlock, blast door): sound only, walls and doors do not change. Ops floor buttons appear as the Morale art adds the object (arcade, pool, bar, TV, ping pong, kitchen). Electrical ones do nothing in a power cut.
+- New activity loops from "HQ Audio v2": sparring practice (dojo), busy bar (lounge), machine shop (workshop), cyber clinic (medbay); plus rehearse (studio), interrogation (lockup), laundry (utility).
+- Made in code: arcade machine (3 takes), TV switching on.
+- Audio v2 credits in `art-packs/last-haiku/audio/credits/Interactions-v2.txt`.
+
 ## 1.0.0-alpha.14 (2026-12-19)
 
 - Pack 2.4.0. Room backgrounds at half the volume. The ops floor stops at the Open Bar loop (no kitchen sizzle at high Morale).
