@@ -16,7 +16,7 @@ export function improvementLevel(improvements, id) {
 /** Every Crew Tools catalog id the pack listens to. */
 export function packSources(pack) {
   const ids = new Set();
-  for (const e of [...(pack.tiles ?? []), ...(pack.lights ?? [])]) if (e.source) ids.add(e.source);
+  for (const e of [...(pack.tiles ?? []), ...(pack.lights ?? []), ...(pack.sounds ?? [])]) if (e.source) ids.add(e.source);
   return [...ids];
 }
 
@@ -34,6 +34,7 @@ export function inRange(entry, level) {
  * ctx.mode: "normal" | "emergency" | "blackout". ctx.modules: ids of active modules (for tiles that need one).
  * Tiles: one tile per key; `src` is the picture to show, or null to show nothing (alpha 0, never "hidden").
  * Lights: on or off. Normal lights go out in an emergency or blackout; emergency lights only come on in an emergency.
+ * Sounds: which loop a room plays, and whether it plays at all (silent in a blackout).
  */
 export function desired(pack, levels, ctx = {}) {
   const mode = ctx.mode ?? "normal";
@@ -53,7 +54,14 @@ export function desired(pack, levels, ctx = {}) {
     const wanted = (l.mode ?? "normal") === mode;
     lights[l.key] = { on: wanted && inRange(l, level) };
   }
-  return { tiles, lights };
+  // Room sounds: one looping sound per key, file chosen by level. A power cut silences everything.
+  const sounds = {};
+  for (const s of pack.sounds ?? []) {
+    const level = s.source ? (levels[s.source] ?? 0) : 0;
+    const state = (s.states ?? []).find((x) => inRange(x, level));
+    sounds[s.key] = { src: state?.src ?? null, on: Boolean(state) && mode !== "blackout" };
+  }
+  return { tiles, lights, sounds };
 }
 
 /** Scene darkness for a mode and time of day. The base is a basement: no daylight, but the house lights dim late at night. */

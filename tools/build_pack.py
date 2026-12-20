@@ -331,15 +331,49 @@ for i,(x,y) in enumerate(EM):
     lights.append({'key':f'emergency-{i}','source':None,'mode':'emergency','min':0,'max':None,'x':px(x),'y':px(y),
                    'config':{'dim':10,'bright':3,'color':'#ff1414','alpha':0.7,'animation':A('siren',1,7)}})
 
+# ---- sounds: one looping ambient sound per room, file chosen by facility level like the room picture ----
+# Source loops: "Last Haiku HQ Audio v1" (CC BY-SA 4.0 mixes; credits per folder in audio/credits). AUDIO_SRC = unpacked zip.
+import shutil, math
+AUDIO_SRC=os.environ.get('HQ_AUDIO_SRC'); AOUT=OUT+'audio/'
+ENV={'workshop':('Tech-Workshop-v1',['00-Bare-Concrete','01-Bench-Idle','02-Shop-Idle']),'serverRoom':('Server-Room-v1',['00-Cold-Shell','01-Single-Rack-Row','02-Twin-Rack-Rows']),
+ 'workstation':('Corporate-Office-v1',['00-Empty-Suite','01-Assistant-Office','02-Executive-Office']),'medbay':('Medbay-v1',['00-Empty-Ward','01-Street-Clinic','02-Cold-Storage']),
+ 'garage':('Garage-v1',['00-Empty-Shell','01-Parking-Bays','02-Service-Bay']),'trainingArea':('Dojo-v1',['00-Bare-Room','01-Tatami','02-Maple-Dojo']),
+ 'evidenceWall':('Evidence-Room-v1',['00-Empty-Archive','01-Reporters-Desk','02-Analysis-Suite']),'lounge':('Fixers-Lounge-v1',['00-Concrete-Shell','01-Back-Room','02-Private-Lounge']),
+ 'studio':('Broadcast-Studio-v1',['00-Empty-Stage','01-Rehearsal-Room','02-Broadcast-Suite']),'lockup':('Lockup-v1',['00-Bare-Concrete','01-Single-Cell','02-Three-Cells']),
+ 'ops':('Common-Hall-v1',['00-Abandoned','01-First-Night','02-Hangout','03-Open-Bar','04-After-Hours','05-Maple-Court']),
+ 'utility':('Utility-Room-v1',['02-Boiler-Running']),'entry':('Security-Entrance-v1',['00-Sealed']),'stash':('Storage-Cage-v1',['00-Quiet-Cage'])}
+def aud(folder,stem,name):
+    if AUDIO_SRC:
+        os.makedirs(AOUT,exist_ok=True); os.makedirs(AOUT+'credits',exist_ok=True)
+        shutil.copyfile(f'{AUDIO_SRC}/{folder}/{stem}.ogg',AOUT+name)
+        shutil.copyfile(f'{AUDIO_SRC}/{folder}/Credits.txt',AOUT+f'credits/{folder}.txt')
+    return 'audio/'+name
+sounds=[]; SV=0.6
+for key,(folder,stems) in ENV.items():
+    cat,x,y,w,h=ROOMS[key]
+    rad=round(math.hypot(w,h)/2*2+1.5,1)            # metres (2 m per square): the whole room, plus a little out of an open door
+    if key=='ops': st=[{'min':lo,'max':hi,'src':aud(folder,stems[i],f'{key}-{i}.ogg')} for i,(lo,hi) in enumerate(STAGES)]
+    elif cat: st=[{'min':i,'max':(None if i==len(stems)-1 else i),'src':aud(folder,stems[i],f'{key}-{i}.ogg')} for i in range(len(stems))]
+    else: st=[{'min':0,'max':None,'src':aud(folder,stems[0],f'{key}-0.ogg')}]
+    sounds.append({'key':f'amb-{key}','source':cat,'x':px(x+w/2),'y':px(y+h/2),'radius':rad,'volume':SV,'walls':True,'easing':False,'states':st})
+# corridors: one listening zone, several emitters of the same loop (Foundry plays one copy). Day loop / night loop by scene darkness.
+CORR=[(cx_l,cy_t),(cx_r,cy_t),(cx_l,cy_b),(cx_r,cy_b),(4,cy_t),(4,cy_b),(ex,cy_t),(ex,cy_b),(cx_l,(cy_t+cy_b)/2),(cx_r,(cy_t+cy_b)/2)]
+day=aud('Corridors-v1','01-Building-Awake','corridor-day.ogg'); night=aud('Corridors-v1','00-Night-Shift','corridor-night.ogg')
+for i,(x,y) in enumerate(CORR):
+    sounds.append({'key':f'amb-corridor-day-{i}','source':None,'x':px(x),'y':px(y),'radius':13,'volume':SV*0.8,'walls':True,'easing':False,'darkness':{'min':0,'max':0.69},'states':[{'min':0,'max':None,'src':day}]})
+    sounds.append({'key':f'amb-corridor-night-{i}','source':None,'x':px(x),'y':px(y),'radius':13,'volume':SV*0.8,'walls':True,'easing':False,'darkness':{'min':0.7,'max':1},'states':[{'min':0,'max':None,'src':night}]})
+_,ux,uy,uw,uh=ROOMS['utility']
+POWER={'sound':aud('Utility-Room-v1','06-Breaker','breaker.ogg'),'x':px(ux+uw/2),'y':px(uy+uh/2),'radius':120,'volume':0.9,'delayMs':700}
+
 # ---- hotspots ----
 _,exx,exy,_,_=ROOMS['entry']; _,sx,sy,sw,sh=ROOMS['stash']
 hot=[{'key':'stairs','x':px(exx+5.65)+px(1.55)//2,'y':px(exy+2.3)+int(0.45*S),'action':'scene','label':'Stairs up','returnLabel':'Stairs down'},
      {'key':'stash','x':px(sx+0.2)+int(6.8*S),'y':px(sy+0.3)+int(0.25*S),'action':'hqActor','label':'Crew stash'},
      {'key':'vote','x':px(ROOMS['ops'][1]+7.45),'y':px(ROOMS['ops'][2]+1.0),'action':'vote','label':'Facility vote'}]
-pack={'id':'last-haiku','name':'Basement HQ','version':'2.2.1','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
+pack={'id':'last-haiku','name':'Basement HQ','version':'2.3.0','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
  'grid':{'size':S,'distance':2,'units':'m'},'width':Ww,'height':Hh,
  'environment':{'darknessLevel':0.6,'globalLight':False,'tokenVision':False,'night':0.2,'emergency':0.85,'blackout':0.97},
- 'tiles':tiles,'lights':lights,'walls':walls,'hotspots':hot}
+ 'tiles':tiles,'lights':lights,'walls':walls,'sounds':sounds,'power':POWER,'hotspots':hot}
 json.dump(pack,open(OUT+'pack.json','w'),indent=1)
-print(len(tiles),'tiles',len(lights),'lights',len(walls),'walls'); 
+print(len(tiles),'tiles',len(lights),'lights',len(walls),'walls',len(sounds),'sounds'); 
 tot=sum(os.path.getsize(OUT+f) for f in os.listdir(OUT)); print('pack MB',round(tot/1e6,1), len(os.listdir(OUT)),'files')

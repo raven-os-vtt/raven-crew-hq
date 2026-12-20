@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-alpha.13 (2026-12-19)
+
+- Room sounds (pack 2.3.0): every room, the ops floor and the corridors play a looping background that follows facility level, Morale Boost and day or night. Uses Foundry ambient sounds, so walls block them and each player hears where their token is.
+- Power out: the breaker is heard, then lights and all room sounds cut. Power back on: breaker, then everything returns.
+- Audio: "Last Haiku HQ Audio v1" mixes, CC BY-SA 4.0; source credits in `art-packs/last-haiku/audio/credits`.
+
 ## 1.0.0-alpha.12 (2026-12-19)
 
 - Room cards (hold I) no longer stick on screen after a quick tap.

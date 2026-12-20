@@ -68,9 +68,17 @@ function lightData(pack, l, w) {
     flags: { [MODULE_ID]: { key: l.key, pack: pack.id } } };
 }
 
+function soundData(pack, s, w) {
+  const first = s.states?.[0]?.src;
+  return { x: s.x, y: s.y, radius: s.radius, path: srcOf(pack, w?.src ?? first), repeat: true, volume: s.volume ?? 0.5,
+    walls: s.walls ?? true, easing: s.easing ?? true, hidden: !(w?.on ?? false),
+    darkness: { min: s.darkness?.min ?? 0, max: s.darkness?.max ?? 1 },
+    flags: { [MODULE_ID]: { key: s.key, pack: pack.id } } };
+}
+
 /**
  * Bring one linked scene in line with Crew Tools (or with preview levels).
- * Changes only: tile picture + alpha, light on/off, darkness, and the lock on doors of unbuilt rooms.
+ * Changes only: tile picture + alpha, light on/off, room sound file + on/off, darkness, and the lock on doors of unbuilt rooms.
  * Only on documents this module created. Fail closed: if anything doesn't add up, change nothing.
  */
 export async function syncScene(scene, { levels = null, quiet = true } = {}) {
@@ -93,7 +101,9 @@ export async function syncScene(scene, { levels = null, quiet = true } = {}) {
   const tiles = new Map(), lights = new Map();
   for (const t of scene.tiles) { const k = managed(t); if (!k) continue; if (tiles.has(k)) { warnOnce(`Duplicate HQ tile "${k}"; map left as it is. Use "Update map" in the HQ Map window.`); return { ok: false, reason: "duplicate" }; } tiles.set(k, t); }
   for (const l of scene.lights) { const k = managed(l); if (!k) continue; if (lights.has(k)) { warnOnce(`Duplicate HQ light "${k}"; map left as it is. Use "Update map" in the HQ Map window.`); return { ok: false, reason: "duplicate" }; } lights.set(k, l); }
-  const missing = [...Object.keys(want.tiles).filter((k) => !tiles.has(k)), ...Object.keys(want.lights).filter((k) => !lights.has(k))];
+  const sounds = new Map();
+  for (const s of scene.sounds) { const k = managed(s); if (!k) continue; if (sounds.has(k)) { warnOnce(`Duplicate HQ sound "${k}"; map left as it is. Use "Update map" in the HQ Map window.`); return { ok: false, reason: "duplicate" }; } sounds.set(k, s); }
+  const missing = [...Object.keys(want.tiles).filter((k) => !tiles.has(k)), ...Object.keys(want.lights).filter((k) => !lights.has(k)), ...Object.keys(want.sounds).filter((k) => !sounds.has(k))];
   if (missing.length) { warnOnce(`The HQ map is missing ${missing.length} piece(s) from its art pack; it was left as it is. Use "Update map" in the HQ Map window.`); return { ok: false, reason: "missing", missing }; }
 
   const tileUpdates = [];
@@ -113,6 +123,13 @@ export async function syncScene(scene, { levels = null, quiet = true } = {}) {
     const doc = lights.get(key);
     if (doc.hidden === w.on) lightUpdates.push({ _id: doc.id, hidden: !w.on });
   }
+  const soundUpdates = [];
+  for (const [key, w] of Object.entries(want.sounds)) {
+    const doc = sounds.get(key); const u = { _id: doc.id };
+    if (w.src && doc.path !== srcOf(pack, w.src)) u.path = srcOf(pack, w.src);
+    if (doc.hidden === w.on) u.hidden = !w.on;
+    if (Object.keys(u).length > 1) soundUpdates.push(u);
+  }
   // Doors of unbuilt rooms are locked; they unlock when the room is built. A door the GM unlocked by hand stays unlocked.
   const wallUpdates = [];
   for (const wall of scene.walls) {
@@ -130,10 +147,11 @@ export async function syncScene(scene, { levels = null, quiet = true } = {}) {
   if (tileUpdates.length) await scene.updateEmbeddedDocuments("Tile", tileUpdates);
   if (lightUpdates.length) await scene.updateEmbeddedDocuments("AmbientLight", lightUpdates);
   if (wallUpdates.length) await scene.updateEmbeddedDocuments("Wall", wallUpdates);
+  if (soundUpdates.length) await scene.updateEmbeddedDocuments("AmbientSound", soundUpdates);
   const dark = targetDarkness(scene, pack);
   if (Math.abs(scene.environment.darknessLevel - dark) > 0.005) await scene.update({ "environment.darknessLevel": dark }, { animateDarkness: 1500 });
   warned = false;
-  const result = { ok: true, tiles: tileUpdates.length, lights: lightUpdates.length, doors: wallUpdates.length, levels: use, preview: Boolean(preview) };
+  const result = { ok: true, tiles: tileUpdates.length, lights: lightUpdates.length, doors: wallUpdates.length, sounds: soundUpdates.length, levels: use, preview: Boolean(preview) };
   if (!quiet) ui.notifications.info(`RAVEN//OS HQ: map synced (${result.tiles} room pictures, ${result.lights} lights changed).`);
   return result;
 }
@@ -176,10 +194,18 @@ export async function upgradeScene(scene) {
   const pack = await loadPack(link.pack);
   const off = { src: null, alpha: 1 };
   const tKeys = new Map(pack.tiles.map((t) => [t.key, t])), lKeys = new Map(pack.lights.map((l) => [l.key, l]));
+  const sKeys = new Map((pack.sounds ?? []).map((s) => [s.key, s]));
   const out = { tilesAdded: 0, tilesRemoved: 0, lightsAdded: 0, lightsRemoved: 0 };
   const seenT = new Set(), seenL = new Set(), delT = [], delL = [], updT = [], updL = [];
   for (const d of scene.tiles) { const k = managed(d); if (!k) continue; if (!tKeys.has(k) || seenT.has(k)) delT.push(d.id); else { seenT.add(k); const t = tKeys.get(k); updT.push({ _id: d.id, x: t.rect[0], y: t.rect[1], width: t.rect[2], height: t.rect[3], sort: t.sort ?? 0, ...(t.image ? { "texture.fit": "contain" } : {}) }); } }
   for (const d of scene.lights) { const k = managed(d); if (!k) continue; if (!lKeys.has(k) || seenL.has(k)) delL.push(d.id); else { seenL.add(k); const l = lightData(pack, lKeys.get(k), { on: !d.hidden }); updL.push({ _id: d.id, x: l.x, y: l.y, config: l.config }); } }
+  const seenS = new Set(), delS = [], updS = [];
+  for (const d of scene.sounds) { const k = managed(d); if (!k) continue; if (!sKeys.has(k) || seenS.has(k)) delS.push(d.id); else { seenS.add(k); const s = soundData(pack, sKeys.get(k), { on: !d.hidden }); updS.push({ _id: d.id, x: s.x, y: s.y, radius: s.radius, volume: s.volume, walls: s.walls, easing: s.easing, darkness: s.darkness, repeat: true }); } }
+  if (delS.length) await scene.deleteEmbeddedDocuments("AmbientSound", delS);
+  if (updS.length) await scene.updateEmbeddedDocuments("AmbientSound", updS);
+  const newS = (pack.sounds ?? []).filter((s) => !seenS.has(s.key)).map((s) => soundData(pack, s, { on: false }));
+  if (newS.length) await scene.createEmbeddedDocuments("AmbientSound", newS);
+  Object.assign(out, { soundsAdded: newS.length, soundsRemoved: delS.length });
   if (delT.length) await scene.deleteEmbeddedDocuments("Tile", delT);
   if (delL.length) await scene.deleteEmbeddedDocuments("AmbientLight", delL);
   if (updT.length) await scene.updateEmbeddedDocuments("Tile", updT);
@@ -206,7 +232,18 @@ export async function setEmblem(scene, emblem) {
 /** Power state of the base: "normal", "emergency" (red beacons only) or "blackout" (GM). */
 export async function setMode(scene, mode) {
   if (!["normal", "emergency", "blackout"].includes(mode)) throw new Error("Unknown mode.");
+  const before = modeOf(scene);
   await scene.update({ [`flags.${MODULE_ID}.mode`]: mode });
+  // Cutting or restoring power: everyone on the map hears the breaker, then the lights and room sounds follow.
+  if ((before === "blackout") !== (mode === "blackout")) {
+    try {
+      const pack = await loadPack(linkOf(scene).pack); const p = pack.power;
+      if (p?.sound && canvas.scene?.id === scene.id) {
+        canvas.sounds.emitAtPosition(srcOf(pack, p.sound), { x: p.x, y: p.y }, p.radius ?? 100, { volume: p.volume ?? 0.8, walls: false, easing: false, gmAlways: true });
+        await new Promise((r) => setTimeout(r, p.delayMs ?? 600));
+      }
+    } catch (err) { console.warn(MODULE_ID, err); }
+  }
   return syncScene(scene);
 }
 /** Alarm sound on or off for everyone on the scene (GM). */
@@ -242,6 +279,7 @@ export async function buildScene({ packId = "last-haiku", hqActorId, name, emble
   const tiles = pack.tiles.map((t) => tileData(pack, t, want.tiles[t.key]));
   const lights = pack.lights.map((l) => lightData(pack, l, want.lights[l.key]));
   const walls = wallData(pack);
+  const sounds = (pack.sounds ?? []).map((s) => soundData(pack, s, want.sounds[s.key]));
 
   // Indoor scene: keep the Night City weather module's rain and clouds off it (same flag the old HQ scene carries).
   const indoor = game.modules.get("simple-weather-night-city")?.active ? { "simple-weather-night-city": { "swr-fxActive": false } } : {};
@@ -253,7 +291,7 @@ export async function buildScene({ packId = "last-haiku", hqActorId, name, emble
     tokenVision: env.tokenVision ?? false, fog: { exploration: false },
     environment: { darknessLevel: darknessFor(env, "normal", hourNow()), globalLight: { enabled: env.globalLight ?? true } },
     navigation: false,
-    tiles, lights, walls,
+    tiles, lights, walls, sounds,
     flags: { ...indoor, [MODULE_ID]: { pack: pack.id, packVersion: pack.version, hqActorId: hq.actorId, links: {}, mode: "normal", dayNight: true, emblem } },
   });
 }

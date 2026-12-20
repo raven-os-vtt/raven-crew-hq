@@ -1,7 +1,7 @@
 {
  "id": "last-haiku",
  "name": "Basement HQ",
- "version": "2.2.1",
+ "version": "2.3.0",
  "format": 2,
  "alarm": "alarm.ogg",
  "emblems": [
@@ -3572,6 +3572,799 @@
    null
   ]
  ],
+ "sounds": [
+  {
+   "key": "amb-workshop",
+   "source": "workshop",
+   "x": 576,
+   "y": 384,
+   "radius": 11.1,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "audio/workshop-0.ogg"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "audio/workshop-1.ogg"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "audio/workshop-2.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-serverRoom",
+   "source": "serverRoom",
+   "x": 1536,
+   "y": 384,
+   "radius": 9.0,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "audio/serverRoom-0.ogg"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "audio/serverRoom-1.ogg"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "audio/serverRoom-2.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-workstation",
+   "source": "workstation",
+   "x": 2304,
+   "y": 384,
+   "radius": 9.0,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "audio/workstation-0.ogg"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "audio/workstation-1.ogg"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "audio/workstation-2.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-medbay",
+   "source": "medbay",
+   "x": 3264,
+   "y": 384,
+   "radius": 11.1,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "audio/medbay-0.ogg"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "audio/medbay-1.ogg"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "audio/medbay-2.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-garage",
+   "source": "garage",
+   "x": 576,
+   "y": 1344,
+   "radius": 11.1,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "audio/garage-0.ogg"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "audio/garage-1.ogg"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "audio/garage-2.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-trainingArea",
+   "source": "trainingArea",
+   "x": 576,
+   "y": 2112,
+   "radius": 11.1,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "audio/trainingArea-0.ogg"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "audio/trainingArea-1.ogg"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "audio/trainingArea-2.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-evidenceWall",
+   "source": "evidenceWall",
+   "x": 3264,
+   "y": 1344,
+   "radius": 11.1,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "audio/evidenceWall-0.ogg"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "audio/evidenceWall-1.ogg"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "audio/evidenceWall-2.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-lounge",
+   "source": "lounge",
+   "x": 3264,
+   "y": 2112,
+   "radius": 11.1,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "audio/lounge-0.ogg"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "audio/lounge-1.ogg"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "audio/lounge-2.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-studio",
+   "source": "studio",
+   "x": 1536,
+   "y": 3072,
+   "radius": 9.0,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "audio/studio-0.ogg"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "audio/studio-1.ogg"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "audio/studio-2.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-lockup",
+   "source": "lockup",
+   "x": 2304,
+   "y": 3072,
+   "radius": 9.0,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "audio/lockup-0.ogg"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "audio/lockup-1.ogg"
+    },
+    {
+     "min": 2,
+     "max": null,
+     "src": "audio/lockup-2.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-ops",
+   "source": "moraleBoost",
+   "x": 1920,
+   "y": 1536,
+   "radius": 12.8,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": 0,
+     "src": "audio/ops-0.ogg"
+    },
+    {
+     "min": 1,
+     "max": 1,
+     "src": "audio/ops-1.ogg"
+    },
+    {
+     "min": 2,
+     "max": 2,
+     "src": "audio/ops-2.ogg"
+    },
+    {
+     "min": 3,
+     "max": 4,
+     "src": "audio/ops-3.ogg"
+    },
+    {
+     "min": 5,
+     "max": 7,
+     "src": "audio/ops-4.ogg"
+    },
+    {
+     "min": 8,
+     "max": null,
+     "src": "audio/ops-5.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-utility",
+   "source": null,
+   "x": 576,
+   "y": 3072,
+   "radius": 11.1,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/utility-0.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-entry",
+   "source": null,
+   "x": 3264,
+   "y": 3072,
+   "radius": 11.1,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/entry-0.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-stash",
+   "source": null,
+   "x": 1920,
+   "y": 2304,
+   "radius": 9.9,
+   "volume": 0.6,
+   "walls": true,
+   "easing": false,
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/stash-0.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-day-0",
+   "source": null,
+   "x": 1248,
+   "y": 864,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0,
+    "max": 0.69
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-day.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-night-0",
+   "source": null,
+   "x": 1248,
+   "y": 864,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0.7,
+    "max": 1
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-night.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-day-1",
+   "source": null,
+   "x": 2592,
+   "y": 864,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0,
+    "max": 0.69
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-day.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-night-1",
+   "source": null,
+   "x": 2592,
+   "y": 864,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0.7,
+    "max": 1
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-night.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-day-2",
+   "source": null,
+   "x": 1248,
+   "y": 2592,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0,
+    "max": 0.69
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-day.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-night-2",
+   "source": null,
+   "x": 1248,
+   "y": 2592,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0.7,
+    "max": 1
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-night.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-day-3",
+   "source": null,
+   "x": 2592,
+   "y": 2592,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0,
+    "max": 0.69
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-day.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-night-3",
+   "source": null,
+   "x": 2592,
+   "y": 2592,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0.7,
+    "max": 1
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-night.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-day-4",
+   "source": null,
+   "x": 576,
+   "y": 864,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0,
+    "max": 0.69
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-day.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-night-4",
+   "source": null,
+   "x": 576,
+   "y": 864,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0.7,
+    "max": 1
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-night.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-day-5",
+   "source": null,
+   "x": 576,
+   "y": 2592,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0,
+    "max": 0.69
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-day.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-night-5",
+   "source": null,
+   "x": 576,
+   "y": 2592,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0.7,
+    "max": 1
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-night.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-day-6",
+   "source": null,
+   "x": 3264,
+   "y": 864,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0,
+    "max": 0.69
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-day.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-night-6",
+   "source": null,
+   "x": 3264,
+   "y": 864,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0.7,
+    "max": 1
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-night.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-day-7",
+   "source": null,
+   "x": 3264,
+   "y": 2592,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0,
+    "max": 0.69
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-day.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-night-7",
+   "source": null,
+   "x": 3264,
+   "y": 2592,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0.7,
+    "max": 1
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-night.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-day-8",
+   "source": null,
+   "x": 1248,
+   "y": 1728,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0,
+    "max": 0.69
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-day.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-night-8",
+   "source": null,
+   "x": 1248,
+   "y": 1728,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0.7,
+    "max": 1
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-night.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-day-9",
+   "source": null,
+   "x": 2592,
+   "y": 1728,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0,
+    "max": 0.69
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-day.ogg"
+    }
+   ]
+  },
+  {
+   "key": "amb-corridor-night-9",
+   "source": null,
+   "x": 2592,
+   "y": 1728,
+   "radius": 13,
+   "volume": 0.48,
+   "walls": true,
+   "easing": false,
+   "darkness": {
+    "min": 0.7,
+    "max": 1
+   },
+   "states": [
+    {
+     "min": 0,
+     "max": null,
+     "src": "audio/corridor-night.ogg"
+    }
+   ]
+  }
+ ],
+ "power": {
+  "sound": "audio/breaker.ogg",
+  "x": 576,
+  "y": 3072,
+  "radius": 120,
+  "volume": 0.9,
+  "delayMs": 700
+ },
  "hotspots": [
   {
    "key": "stairs",

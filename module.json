@@ -2,7 +2,7 @@
   "id": "raven-crew-hq",
   "title": "RAVEN//OS — HQ Extension",
   "description": "An upgradable HQ scene for Pneuma Crew Tools. The map follows the HQ improvements Crew Tools holds: rooms, lights, hallways and guide lines change as facilities are built, upgraded or removed. Art comes from a swappable art pack. Never writes Crew Tools data.",
-  "version": "1.0.0-alpha.12",
+  "version": "1.0.0-alpha.13",
   "authors": [
     {
       "name": "Kieran (RAVEN//OS)"
