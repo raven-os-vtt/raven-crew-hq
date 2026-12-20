@@ -2,7 +2,7 @@ import { MODULE_ID, levelsFor, packSources } from "./rules.js";
 import { loadPack } from "./pack.js";
 import { voteState, candidateChoices, openVote, closeVote, clearVote, openVoteWindow, votersFor, setCrew, playerAccounts, suggestedVoters } from "./vote.js";
 import { crewList, getCrew, saveCrew, deleteCrew } from "./crews.js";
-import { buildScene, syncScene, previewLevels, setLink, linkOf, linkedScenes, readHq, upgradeScene, setMode, setAlarm, setDayNight, modeOf, setEmblem } from "./scene.js";
+import { buildScene, syncScene, previewLevels, setLink, linkOf, linkedScenes, readHq, upgradeScene, setMode, setAlarm, setDayNight, modeOf, setEmblem, resetSpots } from "./scene.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const CT = "pneuma-crewtools";
@@ -26,7 +26,7 @@ export class HqConsole extends HandlebarsApplicationMixin(ApplicationV2) {
     actions: {
       viewScene: HqConsole.#viewScene, syncNow: HqConsole.#syncNow, startPreview: HqConsole.#startPreview,
       endPreview: HqConsole.#endPreview, step: HqConsole.#step, build: HqConsole.#build,
-      upgrade: HqConsole.#upgrade, crewNew: HqConsole.#crewNew, crewEditOpen: HqConsole.#crewEditOpen, crewCancel: HqConsole.#crewCancel, crewSave: HqConsole.#crewSave, crewDelete: HqConsole.#crewDelete, emblemBrowse: HqConsole.#emblemBrowse, voteOpen: HqConsole.#voteOpen, voteClose: HqConsole.#voteClose, voteClear: HqConsole.#voteClear, voteView: HqConsole.#voteView, mode: HqConsole.#mode, alarm: HqConsole.#alarm, dayNight: HqConsole.#dayNight,
+      upgrade: HqConsole.#upgrade, crewNew: HqConsole.#crewNew, crewEditOpen: HqConsole.#crewEditOpen, crewCancel: HqConsole.#crewCancel, crewSave: HqConsole.#crewSave, crewDelete: HqConsole.#crewDelete, emblemBrowse: HqConsole.#emblemBrowse, voteOpen: HqConsole.#voteOpen, voteClose: HqConsole.#voteClose, voteClear: HqConsole.#voteClear, voteView: HqConsole.#voteView, mode: HqConsole.#mode, alarm: HqConsole.#alarm, dayNight: HqConsole.#dayNight, resetSpots: HqConsole.#resetSpots,
     },
   };
   static PARTS = { main: { template: `modules/${MODULE_ID}/templates/console.hbs` } };
@@ -64,7 +64,7 @@ export class HqConsole extends HandlebarsApplicationMixin(ApplicationV2) {
       links: (pack?.hotspots ?? []).filter((h) => h.action === "scene").map((h) => ({ key: h.key, label: h.label, target: link.links?.[h.key] ?? "" })),
       scenes: game.scenes.filter((s) => s.id !== scene.id).map((s) => ({ id: s.id, name: s.name })).sort((a, b) => a.name.localeCompare(b.name)),
       mode: modeOf(scene), isNormal: modeOf(scene) === "normal", isEmergency: modeOf(scene) === "emergency", isBlackout: modeOf(scene) === "blackout",
-      alarm: Boolean(link.alarm), dayNight: link.dayNight !== false,
+      alarm: Boolean(link.alarm), dayNight: link.dayNight !== false, movedSpots: Object.keys(link.spots ?? {}).length,
       outdated: Boolean(pack) && link.packVersion !== pack.version,
       vote: await this.#voteContext(link.hqActorId),
       crews: crewList().map((c) => ({ ...c, selected: c.id === link.crewId })),
@@ -227,6 +227,15 @@ export class HqConsole extends HandlebarsApplicationMixin(ApplicationV2) {
       await setDayNight(this.scene, on);
       return on ? "The lights now dim late at night by the in-game clock." : "The lights stay the same at all hours.";
     });
+  }
+
+  static async #resetSpots() {
+    const n = Object.keys(linkOf(this.scene)?.spots ?? {}).length;
+    if (!n) return;
+    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "Reset buttons" },
+      content: `<p>Put the ${n} moved button${n === 1 ? "" : "s"} back where the art pack places ${n === 1 ? "it" : "them"}?</p>`, rejectClose: false });
+    if (!ok) return;
+    return this.#run(async () => { await resetSpots(this.scene); return `${n} button${n === 1 ? "" : "s"} back in ${n === 1 ? "its" : "their"} original spot.`; });
   }
 
   static #build() {

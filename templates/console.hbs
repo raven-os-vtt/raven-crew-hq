@@ -93,6 +93,11 @@
         <span class="nm">Dim the lights late at night</span>
         <button type="button" class="rhq-mini {{#if dayNight}}cyan{{/if}}" data-action="dayNight" aria-pressed="{{dayNight}}">{{#if dayNight}}On{{else}}Off{{/if}}</button>
       </div>
+      <div class="rhq-row">
+        <span class="nm">Map buttons{{#if movedSpots}} · <span class="rhq-note">{{movedSpots}} moved</span>{{/if}}</span>
+        <button type="button" class="rhq-mini" data-action="resetSpots" {{#unless movedSpots}}disabled{{/unless}} title="Put every button you dragged back where the art pack places it">Reset all</button>
+      </div>
+      <p class="rhq-note">GMs can drag any button on the map to move it.</p>
 
       <h3 class="rhq-hd">Rooms</h3>
       {{#each rooms}}

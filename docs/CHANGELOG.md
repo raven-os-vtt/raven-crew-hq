@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-alpha.17 (2026-12-20)
+
+- HQ Map window: "Map buttons · Reset all" puts every dragged button back (asks first).
+
 ## 1.0.0-alpha.16 (2026-12-20)
 
 - The GM can drag any button on the HQ map (sounds, activity switches, stairs, crew stash, vote) to a new spot; it is saved on the scene, and the sound plays from where the button now sits. `api.resetSpots(scene)` puts them all back.
