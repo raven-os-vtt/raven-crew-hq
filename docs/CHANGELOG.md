@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-alpha.18 (2026-12-20)
+
+- Chat cards: using something on the HQ map posts a short line under the character's name ("R0N1N starts sparring practice", "R0N1N rolls the garage door down"). Setting "HQ map: chat cards": Off, Activities only, Activities and doors (default), Everything. Pack 2.5.1 adds the lines.
+
 ## 1.0.0-alpha.17 (2026-12-20)
 
 - HQ Map window: "Map buttons · Reset all" puts every dragged button back (asks first).

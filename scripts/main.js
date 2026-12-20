@@ -7,6 +7,7 @@ import { registerRoomInfoKey, hideRoomInfo } from "./labels.js";
 import { applyAlarm } from "./alarm.js";
 import { registerActivitySocket } from "./activity.js";
 import { registerInteractSocket, interact } from "./interact.js";
+import { registerChatSetting } from "./chat.js";
 import { startDetails, stopDetails } from "./details.js";
 import { registerCrewSetting, crewList, saveCrew, deleteCrew } from "./crews.js";
 import { registerVoteSetting, registerVoteSocket, refreshVoteUi, onVoteUi, openVoteWindow, openVote, closeVote, clearVote, voteState, votersFor, setCrew } from "./vote.js";
@@ -32,6 +33,7 @@ Hooks.once("ready", () => {
 // GM entry points: Configure Settings → RAVEN//OS HQ, and a button in the Crew Tools HUD.
 Hooks.once("init", () => {
   registerRoomInfoKey();
+  registerChatSetting();
   registerVoteSetting();
   registerCrewSetting(() => { refreshConsole(); refreshVoteUi(); });
   game.settings.registerMenu(MODULE_ID, "console", {

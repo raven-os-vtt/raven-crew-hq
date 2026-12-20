@@ -1,6 +1,7 @@
 import { MODULE_ID } from "./rules.js";
 import { loadPack } from "./pack.js";
 import { linkOf, modeOf, isPrimaryGM } from "./scene.js";
+import { announce } from "./chat.js";
 
 // Things in a room players can click: a sound for everyone nearby (a random take, never the same twice in a row),
 // or something that opens and shuts (garage door, cell, gate), whose state the GM's client keeps on the scene.
@@ -40,11 +41,15 @@ export async function interact(scene, key) {
   if (Date.now() < (busyUntil.get(key) ?? 0)) return;                   // let the last one finish
   busyUntil.set(key, Date.now() + 1500);
   if (it.kind === "toggle") {
-    if (game.user.isGM) return flip(scene, pack, it);
+    const opening = !scene.flags?.[MODULE_ID]?.toggles?.[it.key];
+    const line = it.say?.[opening ? 0 : 1];
+    if (game.user.isGM) { announce(scene, "toggle", line ? [line] : []); return flip(scene, pack, it); }
     if (!game.users.some((u) => u.active && u.isGM)) { ui.notifications.info("A GM needs to be online for that."); return; }
     game.socket.emit(SOCKET, { type: "toggle", sceneId: scene.id, key, userId: game.user.id });
+    announce(scene, "toggle", line ? [line] : []);
     return;
   }
+  announce(scene, "oneshot", it.say);
   const file = pick(it); lastTake.set(key, file);
   return emit(scene, pack, it, file);
 }

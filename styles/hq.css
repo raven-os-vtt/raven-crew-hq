@@ -63,3 +63,11 @@
 #pneuma-crewtools-calendar .rhq-hudbtn:hover { border-color: #ff4655; box-shadow: inset 0 0 10px rgba(255, 70, 85, .35); }
 
 #pneuma-crewtools-calendar .rhq-hudbtn.vote { border-color: #fcee0a; color: #fcee0a; }
+
+/* Chat cards from the HQ map (inside Foundry's chat log, so hex values are repeated). */
+.chat-message .rhq-chat { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-left: 3px solid #ff4655; background: #12070a; color: #f5e9ea; font-style: italic; }
+.chat-message .rhq-chat-toggle { border-left-color: #5ef6ff; }
+.chat-message .rhq-chat-oneshot { border-left-color: #7d4a53; }
+.chat-message .rhq-chat-ico { flex: none; font-style: normal; color: #ff4655; font-weight: 700; }
+.chat-message .rhq-chat-toggle .rhq-chat-ico { color: #5ef6ff; }
+.chat-message .rhq-chat-oneshot .rhq-chat-ico { color: #c98d96; }

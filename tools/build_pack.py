@@ -385,12 +385,22 @@ ACT={
  'studio':('Rehearse',[(1,'v1','Broadcast-Studio-v1','03-Soundcheck')],(3.6,4.1)),
  'lockup':('Interrogation',[(1,'v1','Lockup-v1','04-Interview')],(2.6,1.9)),
  'utility':('Laundry',[(0,'v1','Utility-Room-v1','03-Wash-Cycle')],(5.6,0.7))}
+SAY_ACT={ # (starting, stopping) chat lines; {n} = the character
+ 'garage':(["{n} gets under the car.","{n} starts working on the car."],["{n} wipes their hands and leaves the car."]),
+ 'workshop':(["{n} fires up the machine shop.","{n} gets to work at the bench."],["{n} shuts the machines down."]),
+ 'trainingArea':(["{n} starts sparring practice.","{n} steps onto the mat."],["{n} bows out of practice."]),
+ 'workstation':(["{n} sits down to work the desk."],["{n} logs off and pushes back from the desk."]),
+ 'medbay':(["{n} opens the clinic.","{n} scrubs in."],["{n} closes up the clinic."]),
+ 'lounge':(["{n} opens the bar.","The lounge fills up around {n}."],["{n} calls last orders."]),
+ 'studio':(["{n} starts rehearsing."],["{n} unplugs and calls it a night."]),
+ 'lockup':(["{n} sits down across from the prisoner."],["{n} ends the interrogation."]),
+ 'utility':(["{n} throws a load in the wash."],["{n} pulls the laundry out."])}
 activities=[]
 for key,(label,files,(ox,oy)) in ACT.items():
     cat,x,y,w,h=ROOMS[key]
     st=[{'min':lo,'max':(files[i+1][0]-1 if i+1<len(files) else None),'src':(aud(f,stem,f'{key}-activity-{i}.ogg') if v=='v1' else aud2(f,stem,f'{key}-activity-{i}.ogg'))} for i,(lo,v,f,stem) in enumerate(files)]
     sounds.append({'key':f'act-{key}','source':cat,'activity':key,'x':px(x+w/2),'y':px(y+h/2),'radius':round(math.hypot(w,h)/2*2+1.5,1),'volume':0.45,'walls':True,'easing':False,'states':st})
-    activities.append({'key':key,'source':cat,'min':files[0][0],'label':label,'x':px(x+ox),'y':px(y+oy),'power':key in ('workshop','studio','utility','medbay')})
+    activities.append({'key':key,'source':cat,'min':files[0][0],'label':label,'x':px(x+ox),'y':px(y+oy),'power':key in ('workshop','studio','utility','medbay'),'sayOn':SAY_ACT[key][0],'sayOff':SAY_ACT[key][1]})
 # interactables: click to play a sound for everyone nearby ('oneshot', a random take) or flip something open/shut ('toggle').
 # power=True: electrical, does nothing in a power cut. min/max: level of the room's facility (ops floor: Morale Boost level).
 def take(spec):
@@ -400,11 +410,24 @@ def take(spec):
     return syn(stem)
 def v2n(sub,stem,n=3): return [('v2',sub,f'{stem}-{i}') for i in range(1,n+1)]
 interactables=[]
+SAY={ # one-shot: lines to pick from; toggle: [opening, shutting]
+ 'arcade':["{n} feeds the arcade a coin.","{n} goes for a high score."],'pool':["{n} breaks.","{n} racks up and breaks."],'pool-pocket':["{n} sinks one.","{n} calls the pocket and sinks it."],
+ 'bar':["{n} cracks a beer.","{n} grabs a cold one."],'cheers':["{n} raises a glass. Cheers!"],'tv':["{n} turns on the TV."],'pingpong':["{n} plays a quick rally."],
+ 'kitchen':["{n} gets cooking.","{n} starts chopping."],'katana':["{n} runs sword drills.","Steel rings as {n} drills with the katana."],'archery':["{n} looses an arrow.","{n} puts an arrow in the target."],
+ 'spar':["{n} trades blows on the mat."],'whiskey':["{n} pours a whiskey over ice."],'deal':["{n} counts out the money."],'toast':["{n} raises a glass."],'cigar':["{n} lights a cigar."],
+ 'drill':["{n} puts the drill to work."],'weld':["{n} lays down a weld."],'press':["{n} runs the hydraulic press."],'grinder':["{n} grinds down a part."],
+ 'pharma':["{n} gets to work at the drug bench.","{n} cooks up some pharmaceuticals."],'surgery':["{n} starts cyberware surgery."],'cryo':["{n} vents the cryotank."],
+ 'wrench':["{n} works the impact wrench."],'news':["{n} cuts to breaking news."],'onair':["{n} goes on air."],'applause':["{n} takes a bow."],
+ 'jackin':["{n} jacks in.","{n} plugs into the Net."],'datarun':["{n} runs some data."],'espresso':["{n} pulls an espresso."],'camera':["{n} photographs the evidence."],
+ 'tape':["{n} plays back a tape."],'sink':["{n} runs the sink."],'breaker':["{n} checks the breaker box."],'knock':["{n} knocks on the door."],
+ 'shutter':["{n} hauls the garage door up.","{n} rolls the garage door down."],'lift':["{n} raises the car lift.","{n} lowers the car lift."],
+ 'cell':["{n} opens the cell.","{n} slams the cell shut."],'blast':["{n} opens the blast door.","{n} seals the blast door."],
+ 'gate':["{n} opens the cage gate.","{n} shuts the cage gate."],'padlock':["{n} unlocks the padlock.","{n} snaps the padlock shut."]}
 def I(room,key,label,files,at,lo=None,kind='oneshot',labels=None,power=False,vol=0.7):
     cat,x,y,w,h=ROOMS[room]
     if lo is None: lo=1 if cat else 0
     interactables.append({'key':key,'room':room,'source':cat,'min':lo,'kind':kind,'label':label,'labels':labels,'files':[take(f) for f in files],
-        'x':px(x+at[0]),'y':px(y+at[1]),'radius':round(math.hypot(w,h)/2*2+3,1),'volume':vol,'power':power})
+        'x':px(x+at[0]),'y':px(y+at[1]),'radius':round(math.hypot(w,h)/2*2+3,1),'volume':vol,'power':power,'say':SAY[key]})
 # ops floor (by Morale level: the object appears in the art at that stage)
 I('ops','arcade','Play the arcade',[('syn','','arcade-1.ogg'),('syn','','arcade-2.ogg'),('syn','','arcade-3.ogg')],(7.35,1.0),1,power=True,vol=0.55)
 I('ops','pool','Pool: break',v2n('ops','ops-pool-break'),(6.5,0.95),3)
@@ -479,7 +502,7 @@ _,exx,exy,_,_=ROOMS['entry']; _,sx,sy,sw,sh=ROOMS['stash']
 hot=[{'key':'stairs','x':px(exx+5.65)+px(1.55)//2,'y':px(exy+2.3)+int(0.45*S),'action':'scene','label':'Stairs up','returnLabel':'Stairs down'},
      {'key':'stash','x':px(sx+0.2)+int(6.8*S),'y':px(sy+0.3)+int(0.25*S),'action':'hqActor','label':'Crew stash'},
      {'key':'vote','x':px(ROOMS['ops'][1]+7.45),'y':px(ROOMS['ops'][2]+1.0),'action':'vote','label':'Facility vote'}]
-pack={'id':'last-haiku','name':'Basement HQ','version':'2.5.0','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
+pack={'id':'last-haiku','name':'Basement HQ','version':'2.5.1','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
  'grid':{'size':S,'distance':2,'units':'m'},'width':Ww,'height':Hh,
  'environment':{'darknessLevel':0.6,'globalLight':False,'tokenVision':False,'night':0.2,'emergency':0.85,'blackout':0.97},
  'tiles':tiles,'lights':lights,'walls':walls,'sounds':sounds,'activities':activities,'interactables':interactables,'details':details,'power':POWER,'hotspots':hot}
