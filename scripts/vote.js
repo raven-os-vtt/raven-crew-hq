@@ -79,8 +79,12 @@ export async function closeVote(hqId) {
 
 export async function clearVote(hqId) {
   if (!game.user.isGM) throw new Error("Only a GM can clear a vote.");
-  if (voteState(hqId).status === "open") throw new Error("Close the vote first.");
+  const v = voteState(hqId);
+  if (v.status === "open") throw new Error("Close the vote first.");
   await saveVote(hqId, null);
+  // The ballots go with the vote: nothing is kept once the GM clears it.
+  const j = await ballotJournal();
+  if (v.id && j?.flags?.[MODULE_ID]?.ballots?.[v.id]) await j.update({ [`flags.${MODULE_ID}.ballots.-=${v.id}`]: null }, { render: false });
 }
 
 /** Primary GM: check and save one ballot. Returns { ok, reason }. */
@@ -177,7 +181,8 @@ export function openVoteWindow(hqId = null) { voteApp ??= new VoteApp(); if (hqI
 
 let hudBtn = null, extraRefresh = [];
 export function onVoteUi(fn) { extraRefresh.push(fn); }
-export function refreshVoteUi() {
+export function refreshVoteUi({ clearStatus = false } = {}) {
+  if (clearStatus && voteApp && !voteApp.ui.busy) voteApp.ui.status = "";
   if (voteApp?.rendered) voteApp.render();
   for (const fn of extraRefresh) { try { fn(); } catch (err) { console.warn(MODULE_ID, err); } }
   // A "Vote" button in the Crew Tools HUD for everyone while there is a vote to see.

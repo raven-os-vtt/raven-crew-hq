@@ -3,15 +3,16 @@ import { loadPack } from "./pack.js";
 import { linkOf } from "./scene.js";
 
 // Hold a key to see every room's name and state on the HQ map. Nothing to click, so it never gets in the way of play.
-let overlay = null;
+let overlay = null, seq = 0;
 const srcOf = (pack, src) => (/^(modules|systems|worlds|https?:)/.test(src) ? src : pack.base + src);
 
 export async function showRoomInfo() {
   hideRoomInfo();
+  const mine = seq;                      // a key release (or a second press) while the pack loads cancels this draw
   const scene = canvas.scene; const link = linkOf(scene);
   if (!link || !canvas.interface) return;
   let pack; try { pack = await loadPack(link.pack); } catch { return; }
-  if (canvas.scene !== scene) return;
+  if (canvas.scene !== scene || mine !== seq) return;
   const box = new PIXI.Container(); box.eventMode = "none";
   const size = Math.round(canvas.grid.size * 0.2);
   // Keep the text readable when zoomed out: grow the cards as the view shrinks (up to 2.4x).
@@ -46,6 +47,7 @@ export async function showRoomInfo() {
 }
 
 export function hideRoomInfo() {
+  seq += 1;
   overlay?.destroy({ children: true }); overlay = null;
 }
 

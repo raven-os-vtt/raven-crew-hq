@@ -54,6 +54,7 @@ Hooks.on("createJournalEntryPage", (page) => { onHqPageChange(page); refreshCons
 // Click spots (stairs, crew stash) on HQ scenes, redrawn when a link changes.
 Hooks.on("canvasReady", () => { hideRoomInfo(); drawHotspots(); applyAlarm(); });
 Hooks.on("canvasTearDown", () => { hideRoomInfo(); });
+Hooks.on("userConnected", () => refreshVoteUi({ clearStatus: true }));
 Hooks.on("updateWorldTime", foundry.utils.debounce(() => onWorldTime(), 500));
 Hooks.on("updateScene", (scene, changed) => {
   if (changed.flags?.[MODULE_ID]) drawHotspots();   // also redraws return buttons on the scene a link leads to

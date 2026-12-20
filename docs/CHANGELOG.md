@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-alpha.12 (2026-12-19)
+
+- Room cards (hold I) no longer stick on screen after a quick tap.
+- Clearing a vote also removes its ballots.
+- The "Facility vote" button on the ops floor shows only to the crew and GMs.
+- The vote window drops its "No GM is online" line when someone connects.
+- Switching emblem no longer leaves the old custom image path behind.
+
 ## 1.0.0-alpha.11 (2026-12-19)
 
 First version on GitHub. A full rebuild for Foundry V13 on top of Pneuma Crew Tools; it shares no code with 0.4.11.

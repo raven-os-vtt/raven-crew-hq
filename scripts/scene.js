@@ -198,6 +198,7 @@ export async function upgradeScene(scene) {
 /** Choose this HQ's emblem (GM): { id: "none" }, { id: "<preset id>" } or { id: "custom", src: "<image path>" }. */
 export async function setEmblem(scene, emblem) {
   if (!linkOf(scene)) throw new Error("This scene is not an HQ scene.");
+  await scene.update({ [`flags.${MODULE_ID}.-=emblem`]: null });
   await scene.update({ [`flags.${MODULE_ID}.emblem`]: emblem });
   return syncScene(scene);
 }

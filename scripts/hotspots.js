@@ -1,7 +1,7 @@
 import { MODULE_ID } from "./rules.js";
 import { loadPack } from "./pack.js";
 import { linkOf, linkedScenes } from "./scene.js";
-import { voteState, openVoteWindow } from "./vote.js";
+import { voteState, visibleVotes, openVoteWindow } from "./vote.js";
 
 // Small round buttons on the map (like door icons) that do something when clicked.
 const ICON = { scene: "\u21C5", hqActor: "\u25A3", back: "\u21C5", vote: "\u2713" };
@@ -81,7 +81,7 @@ async function ownButtons(scene, out) {
   for (const spot of pack.hotspots ?? []) {
     if (spot.action === "scene") out.push(button({ x: spot.x, y: spot.y, icon: "scene", label: spot.label, onClick: () => goToScene(scene, spot.key, spot.label) }));
     else if (spot.action === "hqActor") out.push(button({ x: spot.x, y: spot.y, icon: "hqActor", label: spot.label, onClick: () => openHqActor(scene) }));
-    else if (spot.action === "vote" && voteState(link.hqActorId).id) out.push(button({ x: spot.x, y: spot.y, icon: "vote", label: voteState(link.hqActorId).status === "open" ? spot.label : `${spot.label} result`, onClick: () => openVoteWindow(link.hqActorId) }));
+    else if (spot.action === "vote" && visibleVotes().includes(link.hqActorId)) out.push(button({ x: spot.x, y: spot.y, icon: "vote", label: voteState(link.hqActorId).status === "open" ? spot.label : `${spot.label} result`, onClick: () => openVoteWindow(link.hqActorId) }));
   }
 }
 
