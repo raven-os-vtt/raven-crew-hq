@@ -27,9 +27,12 @@ function button({ x, y, icon, label, onClick, onDrop = null, small = false }) {
   const tip = new PIXI.Text(onDrop ? `${label} (drag to move)` : label, { fontFamily: "Signika, Arial", fontSize: Math.max(18, r * 0.75), fill: 0xeafcff, stroke: 0x000000, strokeThickness: 4 });
   tip.anchor.set(0.5, 1); tip.position.set(0, -r - 6); tip.visible = false;
   c.addChild(bg, glyph, tip);
+  // Faint until the mouse is over it, so the art shows through (Kieran: slightly more transparent).
+  const IDLE = 0.45;
+  c.alpha = IDLE;
   c.eventMode = "static"; c.cursor = "pointer"; c.hitArea = new PIXI.Circle(0, 0, r + 4);
-  c.on("pointerover", () => { draw(true); tip.visible = true; });
-  c.on("pointerout", () => { draw(false); tip.visible = false; });
+  c.on("pointerover", () => { draw(true); tip.visible = true; c.alpha = 1; });
+  c.on("pointerout", () => { draw(false); tip.visible = false; c.alpha = IDLE; });
   c.on("pointerdown", (event) => {
     if (event.button !== 0) return;
     event.stopPropagation();
@@ -80,23 +83,28 @@ async function ownButtons(scene, out) {
   const link = linkOf(scene);
   if (!link) return;
   let pack; try { pack = await loadPack(link.pack); } catch { return; }
+  // The GM can drag any of these buttons; the new spot is kept on the scene (flags.spots) and wins over the art pack.
+  const at = (key, d) => link.spots?.[key] ?? { x: d.x, y: d.y };
+  const drop = (key) => game.user.isGM ? (x, y) => scene.update({ [`flags.${MODULE_ID}.spots.${key}`]: { x, y } }) : null;
+  const add = (key, d, opts) => { const p = at(key, d); out.push(button({ ...opts, x: p.x, y: p.y, onDrop: drop(key) })); };
   // Activity switches: anyone can start or stop someone working in a built room (silent during a power cut).
   for (const a of pack.activities ?? []) {
     if ((link.levels?.[a.source] ?? 0) < (a.min ?? 1)) continue;
     const on = Boolean(link.activity?.[a.key]);
-    out.push(button({ x: a.x, y: a.y, icon: on ? "activityOn" : "activity", label: on ? `Stop: ${a.label}` : `Start: ${a.label}`, onClick: () => toggleActivity(scene, a.key) }));
+    add(`act-${a.key}`, a, { icon: on ? "activityOn" : "activity", label: on ? `Stop: ${a.label}` : `Start: ${a.label}`, onClick: () => toggleActivity(scene, a.key) });
   }
   // Interactables: click for a sound (pool, bar, drill…) or to open/shut something (garage door, cell, gate).
   for (const it of pack.interactables ?? []) {
     if (!levelOk(scene, it)) continue;
     const open = Boolean(link.toggles?.[it.key]);
     const label = it.kind === "toggle" ? (it.labels?.[open ? 1 : 0] ?? it.label) : it.label;
-    out.push(button({ x: it.x, y: it.y, icon: it.kind === "toggle" ? "toggle" : "oneshot", label, small: true, onClick: () => interact(scene, it.key) }));
+    add(`int-${it.key}`, it, { icon: it.kind === "toggle" ? "toggle" : "oneshot", label, small: true, onClick: () => interact(scene, it.key) });
   }
   for (const spot of pack.hotspots ?? []) {
-    if (spot.action === "scene") out.push(button({ x: spot.x, y: spot.y, icon: "scene", label: spot.label, onClick: () => goToScene(scene, spot.key, spot.label) }));
-    else if (spot.action === "hqActor") out.push(button({ x: spot.x, y: spot.y, icon: "hqActor", label: spot.label, onClick: () => openHqActor(scene) }));
-    else if (spot.action === "vote" && visibleVotes().includes(link.hqActorId)) out.push(button({ x: spot.x, y: spot.y, icon: "vote", label: voteState(link.hqActorId).status === "open" ? spot.label : `${spot.label} result`, onClick: () => openVoteWindow(link.hqActorId) }));
+    const k = `hot-${spot.key}`;
+    if (spot.action === "scene") add(k, spot, { icon: "scene", label: spot.label, onClick: () => goToScene(scene, spot.key, spot.label) });
+    else if (spot.action === "hqActor") add(k, spot, { icon: "hqActor", label: spot.label, onClick: () => openHqActor(scene) });
+    else if (spot.action === "vote" && visibleVotes().includes(link.hqActorId)) add(k, spot, { icon: "vote", label: voteState(link.hqActorId).status === "open" ? spot.label : `${spot.label} result`, onClick: () => openVoteWindow(link.hqActorId) });
   }
 }
 

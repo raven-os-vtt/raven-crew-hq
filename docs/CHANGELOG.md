@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-alpha.16 (2026-12-20)
+
+- The GM can drag any button on the HQ map (sounds, activity switches, stairs, crew stash, vote) to a new spot; it is saved on the scene, and the sound plays from where the button now sits. `api.resetSpots(scene)` puts them all back.
+- Buttons are fainter (45%) until the mouse is over them.
+
 ## 1.0.0-alpha.15 (2026-12-19)
 
 - Pack 2.5.0. Interactables: every room has things to click. A ▶ button plays a sound for everyone nearby (a random take each time); a ⇄ button opens or shuts something (garage door, car lift, cell, cage gate, padlock, blast door): sound only, walls and doors do not change. Ops floor buttons appear as the Morale art adds the object (arcade, pool, bar, TV, ping pong, kitchen). Electrical ones do nothing in a power cut.

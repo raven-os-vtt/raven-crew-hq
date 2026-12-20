@@ -25,7 +25,8 @@ function emit(scene, pack, it, file) {
   // Everyone on the scene gets it; Foundry's own wall and distance rules decide who hears it.
   // Not awaited: on a client whose browser hasn't allowed sound yet, local playback waits for a click,
   // but the message to the other players has already gone out.
-  canvas.sounds.emitAtPosition(pack.base + file, { x: it.x, y: it.y, elevation: 0 }, it.radius ?? 12,
+  const p = scene.flags?.[MODULE_ID]?.spots?.[`int-${it.key}`] ?? it;     // follows the button if the GM moved it
+  canvas.sounds.emitAtPosition(pack.base + file, { x: p.x, y: p.y, elevation: 0 }, it.radius ?? 12,
     { volume: it.volume ?? 0.7, walls: true, easing: true }).catch((err) => console.warn(MODULE_ID, "sound", err));
 }
 

@@ -231,6 +231,12 @@ export async function setEmblem(scene, emblem) {
   return syncScene(scene);
 }
 
+/** Put every HQ button back where the art pack places it (undo the GM's drags). */
+export async function resetSpots(scene) {
+  if (!linkOf(scene)) throw new Error("This scene is not an HQ scene.");
+  await scene.update({ [`flags.${MODULE_ID}.-=spots`]: null });
+}
+
 /** Switch a room's activity loop on or off (GM; players ask through the socket). Refused for rooms not built yet. */
 export async function setActivity(scene, room, on) {
   const link = linkOf(scene);
