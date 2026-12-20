@@ -34,7 +34,7 @@ export function inRange(entry, level) {
  * ctx.mode: "normal" | "emergency" | "blackout". ctx.modules: ids of active modules (for tiles that need one).
  * Tiles: one tile per key; `src` is the picture to show, or null to show nothing (alpha 0, never "hidden").
  * Lights: on or off. Normal lights go out in an emergency or blackout; emergency lights only come on in an emergency.
- * Sounds: which loop a room plays, and whether it plays at all (silent in a blackout).
+ * Sounds: which loop a room plays, and whether it plays at all (silent in a blackout). ctx.activity: { room: true } for activity loops switched on.
  */
 export function desired(pack, levels, ctx = {}) {
   const mode = ctx.mode ?? "normal";
@@ -59,7 +59,9 @@ export function desired(pack, levels, ctx = {}) {
   for (const s of pack.sounds ?? []) {
     const level = s.source ? (levels[s.source] ?? 0) : 0;
     const state = (s.states ?? []).find((x) => inRange(x, level));
-    sounds[s.key] = { src: state?.src ?? null, on: Boolean(state) && mode !== "blackout" };
+    // An activity loop (someone working in the room) plays only while that room's activity is switched on.
+    const wanted = !s.activity || Boolean(ctx.activity?.[s.activity]);
+    sounds[s.key] = { src: state?.src ?? null, on: Boolean(state) && wanted && mode !== "blackout" };
   }
   return { tiles, lights, sounds };
 }

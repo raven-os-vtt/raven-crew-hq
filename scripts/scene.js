@@ -95,7 +95,7 @@ export async function syncScene(scene, { levels = null, quiet = true } = {}) {
     if (!hq) { warnOnce("Crew Tools HQ not found; the HQ map was left as it is."); return { ok: false, reason: "no-hq" }; }
     use = levelsFor(pack, hq.improvements);
   }
-  const want = desired(pack, use, { mode: modeOf(scene), modules: activeModules(), images: emblemImages(scene, pack) });
+  const want = desired(pack, use, { mode: modeOf(scene), modules: activeModules(), images: emblemImages(scene, pack), activity: link.activity ?? {} });
 
   // Every pack key must have exactly one document on the scene.
   const tiles = new Map(), lights = new Map();
@@ -148,6 +148,8 @@ export async function syncScene(scene, { levels = null, quiet = true } = {}) {
   if (lightUpdates.length) await scene.updateEmbeddedDocuments("AmbientLight", lightUpdates);
   if (wallUpdates.length) await scene.updateEmbeddedDocuments("Wall", wallUpdates);
   if (soundUpdates.length) await scene.updateEmbeddedDocuments("AmbientSound", soundUpdates);
+  // Players can't read Crew Tools, so the levels the map shows are kept on the scene for their room details and activity buttons.
+  if (JSON.stringify(link.levels ?? null) !== JSON.stringify(use)) await scene.update({ [`flags.${MODULE_ID}.-=levels`]: null }).then(() => scene.update({ [`flags.${MODULE_ID}.levels`]: use }));
   const dark = targetDarkness(scene, pack);
   if (Math.abs(scene.environment.darknessLevel - dark) > 0.005) await scene.update({ "environment.darknessLevel": dark }, { animateDarkness: 1500 });
   warned = false;
@@ -226,6 +228,18 @@ export async function setEmblem(scene, emblem) {
   if (!linkOf(scene)) throw new Error("This scene is not an HQ scene.");
   await scene.update({ [`flags.${MODULE_ID}.-=emblem`]: null });
   await scene.update({ [`flags.${MODULE_ID}.emblem`]: emblem });
+  return syncScene(scene);
+}
+
+/** Switch a room's activity loop on or off (GM; players ask through the socket). Refused for rooms not built yet. */
+export async function setActivity(scene, room, on) {
+  const link = linkOf(scene);
+  if (!link) throw new Error("This scene is not an HQ scene.");
+  const pack = await loadPack(link.pack);
+  const act = (pack.activities ?? []).find((a) => a.key === room);
+  if (!act) throw new Error(`No activity for "${room}".`);
+  if (on && (link.levels?.[act.source] ?? 0) < (act.min ?? 1)) throw new Error("That room isn't built yet.");
+  await scene.update({ [`flags.${MODULE_ID}.activity.${room}`]: Boolean(on) });
   return syncScene(scene);
 }
 

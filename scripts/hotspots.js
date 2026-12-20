@@ -2,9 +2,10 @@ import { MODULE_ID } from "./rules.js";
 import { loadPack } from "./pack.js";
 import { linkOf, linkedScenes } from "./scene.js";
 import { voteState, visibleVotes, openVoteWindow } from "./vote.js";
+import { toggleActivity } from "./activity.js";
 
 // Small round buttons on the map (like door icons) that do something when clicked.
-const ICON = { scene: "\u21C5", hqActor: "\u25A3", back: "\u21C5", vote: "\u2713" };
+const ICON = { scene: "\u21C5", hqActor: "\u25A3", back: "\u21C5", vote: "\u2713", activity: "\u266A", activityOn: "\u25A0" };
 let layer = null;
 
 /**
@@ -78,6 +79,12 @@ async function ownButtons(scene, out) {
   const link = linkOf(scene);
   if (!link) return;
   let pack; try { pack = await loadPack(link.pack); } catch { return; }
+  // Activity switches: anyone can start or stop someone working in a built room (silent during a power cut).
+  for (const a of pack.activities ?? []) {
+    if ((link.levels?.[a.source] ?? 0) < (a.min ?? 1)) continue;
+    const on = Boolean(link.activity?.[a.key]);
+    out.push(button({ x: a.x, y: a.y, icon: on ? "activityOn" : "activity", label: on ? `Stop: ${a.label}` : `Start: ${a.label}`, onClick: () => toggleActivity(scene, a.key) }));
+  }
   for (const spot of pack.hotspots ?? []) {
     if (spot.action === "scene") out.push(button({ x: spot.x, y: spot.y, icon: "scene", label: spot.label, onClick: () => goToScene(scene, spot.key, spot.label) }));
     else if (spot.action === "hqActor") out.push(button({ x: spot.x, y: spot.y, icon: "hqActor", label: spot.label, onClick: () => openHqActor(scene) }));

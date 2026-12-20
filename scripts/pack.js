@@ -23,6 +23,10 @@ export async function loadPack(packId) {
     if (!l.key || keys.has(`l:${l.key}`)) throw new Error(`Art pack "${packId}": missing or duplicate light key "${l.key}".`);
     keys.add(`l:${l.key}`);
   }
+  for (const s of pack.sounds ?? []) {
+    if (!s.key || keys.has(`s:${s.key}`)) throw new Error(`Art pack "${packId}": missing or duplicate sound key "${s.key}".`);
+    keys.add(`s:${s.key}`);
+  }
   pack.base = base;
   cache.set(packId, pack);
   return pack;

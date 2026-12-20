@@ -340,7 +340,7 @@ ENV={'workshop':('Tech-Workshop-v1',['00-Bare-Concrete','01-Bench-Idle','02-Shop
  'garage':('Garage-v1',['00-Empty-Shell','01-Parking-Bays','02-Service-Bay']),'trainingArea':('Dojo-v1',['00-Bare-Room','01-Tatami','02-Maple-Dojo']),
  'evidenceWall':('Evidence-Room-v1',['00-Empty-Archive','01-Reporters-Desk','02-Analysis-Suite']),'lounge':('Fixers-Lounge-v1',['00-Concrete-Shell','01-Back-Room','02-Private-Lounge']),
  'studio':('Broadcast-Studio-v1',['00-Empty-Stage','01-Rehearsal-Room','02-Broadcast-Suite']),'lockup':('Lockup-v1',['00-Bare-Concrete','01-Single-Cell','02-Three-Cells']),
- 'ops':('Common-Hall-v1',['00-Abandoned','01-First-Night','02-Hangout','03-Open-Bar','04-After-Hours','05-Maple-Court']),
+ 'ops':('Common-Hall-v1',['00-Abandoned','01-First-Night','02-Hangout','03-Open-Bar']),   # capped at Open Bar: Kieran disliked the kitchen loops (04, 05)
  'utility':('Utility-Room-v1',['02-Boiler-Running']),'entry':('Security-Entrance-v1',['00-Sealed']),'stash':('Storage-Cage-v1',['00-Quiet-Cage'])}
 def aud(folder,stem,name):
     if AUDIO_SRC:
@@ -348,11 +348,11 @@ def aud(folder,stem,name):
         shutil.copyfile(f'{AUDIO_SRC}/{folder}/{stem}.ogg',AOUT+name)
         shutil.copyfile(f'{AUDIO_SRC}/{folder}/Credits.txt',AOUT+f'credits/{folder}.txt')
     return 'audio/'+name
-sounds=[]; SV=0.6
+sounds=[]; SV=0.3   # backgrounds are a quiet bed (Kieran: louder they just read as static)
 for key,(folder,stems) in ENV.items():
     cat,x,y,w,h=ROOMS[key]
     rad=round(math.hypot(w,h)/2*2+1.5,1)            # metres (2 m per square): the whole room, plus a little out of an open door
-    if key=='ops': st=[{'min':lo,'max':hi,'src':aud(folder,stems[i],f'{key}-{i}.ogg')} for i,(lo,hi) in enumerate(STAGES)]
+    if key=='ops': st=[{'min':lo,'max':(hi if i<len(stems)-1 else None),'src':aud(folder,stems[min(i,len(stems)-1)],f'{key}-{min(i,len(stems)-1)}.ogg')} for i,(lo,hi) in enumerate(STAGES[:len(stems)])]
     elif cat: st=[{'min':i,'max':(None if i==len(stems)-1 else i),'src':aud(folder,stems[i],f'{key}-{i}.ogg')} for i in range(len(stems))]
     else: st=[{'min':0,'max':None,'src':aud(folder,stems[0],f'{key}-0.ogg')}]
     sounds.append({'key':f'amb-{key}','source':cat,'x':px(x+w/2),'y':px(y+h/2),'radius':rad,'volume':SV,'walls':True,'easing':False,'states':st})
@@ -363,6 +363,49 @@ for i,(x,y) in enumerate(CORR):
     sounds.append({'key':f'amb-corridor-day-{i}','source':None,'x':px(x),'y':px(y),'radius':13,'volume':SV*0.8,'walls':True,'easing':False,'darkness':{'min':0,'max':0.69},'states':[{'min':0,'max':None,'src':day}]})
     sounds.append({'key':f'amb-corridor-night-{i}','source':None,'x':px(x),'y':px(y),'radius':13,'volume':SV*0.8,'walls':True,'easing':False,'darkness':{'min':0.7,'max':1},'states':[{'min':0,'max':None,'src':night}]})
 _,ux,uy,uw,uh=ROOMS['utility']
+# activity loops: a clickable spot per room switches its loop on and off for everyone (players or GM). Silent in a power cut.
+SYN=os.environ.get('HQ_SYNTH_SRC')
+def syn(name):
+    if SYN: os.makedirs(AOUT,exist_ok=True); shutil.copyfile(f'{SYN}/{name}',AOUT+name)
+    return 'audio/'+name
+ACT={ # room: (label, [(min level, folder, stem)], spot offset inside the room in squares from its top-left)
+ 'garage':('Work on the car',[(1,'Garage-v1','03-Hand-Tools'),(2,'Garage-v1','04-Refit')],(2.0,1.2)),
+ 'workshop':('Bench work',[(1,'Tech-Workshop-v1','03-Bench-Work')],(2.0,1.2)),
+ 'trainingArea':('Train',[(1,'Dojo-v1','03-Heavy-Bag')],(2.0,1.2)),
+ 'workstation':('Desk work',[(1,'Corporate-Office-v1','03-Desk-Work')],(1.2,1.2)),
+ 'medbay':('Treat a patient',[(1,'Medbay-v1','03-Treatment')],(2.0,1.2)),
+ 'lounge':('Tea and chess',[(1,'Fixers-Lounge-v1','04-Tea-and-Chess')],(2.0,1.2))}
+activities=[]
+for key,(label,files,(ox,oy)) in ACT.items():
+    cat,x,y,w,h=ROOMS[key]
+    st=[{'min':lo,'max':(files[i+1][0]-1 if i+1<len(files) else None),'src':aud(f,stem,f'{key}-activity-{i}.ogg')} for i,(lo,f,stem) in enumerate(files)]
+    sounds.append({'key':f'act-{key}','source':cat,'activity':key,'x':px(x+w/2),'y':px(y+h/2),'radius':round(math.hypot(w,h)/2*2+1.5,1),'volume':0.45,'walls':True,'easing':False,'states':st})
+    activities.append({'key':key,'source':cat,'min':files[0][0],'label':label,'x':px(x+ox),'y':px(y+oy)})
+# details: now and then one of a room's small sounds plays, for players whose token is in that room (each player's own timing)
+def D(key,files,lo=0,hi=None,vol=0.5,every=(50,130),area=None,at=None):
+    cat,x,y,w,h=ROOMS[key] if key in ROOMS else (None,0,0,0,0)
+    srcs=[syn(f[1]) if f[0]=='synth' else aud(f[0],f[1],f"detail-{f[1].lower()}.ogg") for f in files]
+    cx,cy=at if at else (x+w/2,y+h/2)
+    return {'key':f'det-{key}-{len(details)}','source':cat,'min':lo,'max':hi,'files':srcs,'volume':vol,'every':list(every),
+            'x':px(cx),'y':px(cy),'radius':round(math.hypot(w,h)/2*2+2,1) if not area else area[1],'area':area[0] if area else [px(x),px(y),px(w),px(h)]}
+details=[]
+details.append(D('utility',[('Utility-Room-v1','05-Utility-Sink'),('Corridors-v1','06-Pipe-Knock')]))
+details.append(D('stash',[('Storage-Cage-v1','04-Fence-Rattle'),('Storage-Cage-v1','02-Padlock-Off'),('Storage-Cage-v1','06-Padlock-On')]))
+details.append(D('lockup',[('Lockup-v1','05-Cell-Open'),('Lockup-v1','06-Cell-Shut')],1))
+details.append(D('workstation',[('Corporate-Office-v1','05-Espresso')],1,every=(70,160)))
+details.append(D('lounge',[('Fixers-Lounge-v1','06-Pour-a-Drink'),('Fixers-Lounge-v1','05-Visitor-Knock')],1))
+details.append(D('evidenceWall',[('Evidence-Room-v1','05-Shutter'),('Evidence-Room-v1','06-Tape-Deck')],1))
+details.append(D('trainingArea',[('Dojo-v1','05-Meditation-Bowl')],1,every=(80,180)))
+details.append(D('medbay',[('Medbay-v1','05-Cryotank-Release')],2,every=(80,180)))
+details.append(D('entry',[('Security-Entrance-v1','03-Stair-Approach')],every=(70,160)))
+details.append(D('studio',[('synth','news-sting.ogg'),('Broadcast-Studio-v1','05-On-Air')],1,every=(60,140)))
+details.append(D('serverRoom',[('synth','netrun-jackin.ogg'),('synth','netrun-data.ogg')],1,every=(45,110)))
+details.append(D('ops',[('Corridors-v1','06-Pipe-Knock')],0,2,vol=0.4))
+_,ox_,oy_,ow_,oh_=ROOMS['ops']
+for (cx,cy,ax,ay,aw,ah) in [(12,cy_t,0,R,16+2*R,C),(12,cy_b,0,3*R+C,16+2*R,C),(cx_l,12,8,R,C,2*R+2*C),(cx_r,12,8+2*R-C,R,C,2*R+2*C)]:
+    details.append(D('ops',[('Corridors-v1','04-Passing-Boots'),('Corridors-v1','05-Distant-Door'),('Corridors-v1','06-Pipe-Knock')],vol=0.4,every=(60,150),area=([px(ax),px(ay),px(aw),px(ah)],12),at=(cx,cy)))
+    details[-1]['source']=None; details[-1]['key']=f'det-corridor-{len(details)}'
+
 POWER={'sound':aud('Utility-Room-v1','06-Breaker','breaker.ogg'),'x':px(ux+uw/2),'y':px(uy+uh/2),'radius':120,'volume':0.9,'delayMs':700}
 
 # ---- hotspots ----
@@ -370,10 +413,10 @@ _,exx,exy,_,_=ROOMS['entry']; _,sx,sy,sw,sh=ROOMS['stash']
 hot=[{'key':'stairs','x':px(exx+5.65)+px(1.55)//2,'y':px(exy+2.3)+int(0.45*S),'action':'scene','label':'Stairs up','returnLabel':'Stairs down'},
      {'key':'stash','x':px(sx+0.2)+int(6.8*S),'y':px(sy+0.3)+int(0.25*S),'action':'hqActor','label':'Crew stash'},
      {'key':'vote','x':px(ROOMS['ops'][1]+7.45),'y':px(ROOMS['ops'][2]+1.0),'action':'vote','label':'Facility vote'}]
-pack={'id':'last-haiku','name':'Basement HQ','version':'2.3.0','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
+pack={'id':'last-haiku','name':'Basement HQ','version':'2.4.0','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
  'grid':{'size':S,'distance':2,'units':'m'},'width':Ww,'height':Hh,
  'environment':{'darknessLevel':0.6,'globalLight':False,'tokenVision':False,'night':0.2,'emergency':0.85,'blackout':0.97},
- 'tiles':tiles,'lights':lights,'walls':walls,'sounds':sounds,'power':POWER,'hotspots':hot}
+ 'tiles':tiles,'lights':lights,'walls':walls,'sounds':sounds,'activities':activities,'details':details,'power':POWER,'hotspots':hot}
 json.dump(pack,open(OUT+'pack.json','w'),indent=1)
 print(len(tiles),'tiles',len(lights),'lights',len(walls),'walls',len(sounds),'sounds'); 
 tot=sum(os.path.getsize(OUT+f) for f in os.listdir(OUT)); print('pack MB',round(tot/1e6,1), len(os.listdir(OUT)),'files')
