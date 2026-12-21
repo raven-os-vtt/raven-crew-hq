@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0 (2026-12-21)
+
+First full release, for the V13 upgrade: the alpha.24 build unchanged. Upgradable HQ map driven by Crew Tools, facility vote and crews, power and day/night, room sound, player buttons and activities, real doors with sound sets, chat cards, token vision with fog exploration. Existing HQ scenes: run "Update map" in the HQ Map window after installing.
+
 ## 1.0.0-alpha.24 (2026-12-21)
 
 - New HQ maps start with token vision and fog exploration on (Kieran): players see what their token sees, and places they've been stay visible but dimmed. Existing maps keep their own setting (Scene → Vision). Pack 2.6.3.
