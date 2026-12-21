@@ -140,4 +140,15 @@ export async function drawHotspots() {
   layer = new PIXI.Container(); layer.eventMode = "passive";
   layer.addChild(...buttons);
   canvas.controls.addChild(layer);
+  refreshButtonVisibility();
+}
+
+/**
+ * With token vision on, a player only sees the buttons where their tokens can see right now, the way Foundry shows
+ * door icons. GMs always see them all.
+ */
+export function refreshButtonVisibility() {
+  if (!layer || layer.destroyed) return;
+  const limit = !game.user.isGM && canvas.visibility?.tokenVision;
+  for (const b of layer.children) b.visible = !limit || canvas.visibility.testVisibility({ x: b.x, y: b.y }, { tolerance: 4 });
 }

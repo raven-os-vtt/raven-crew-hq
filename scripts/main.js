@@ -1,7 +1,7 @@
 import { MODULE_ID, improvementLevel, levelsFor, desired } from "./rules.js";
 import { loadPack, clearPackCache } from "./pack.js";
 import { setEmblem, setActivity, resetSpots, upgradeScene, setMode, setAlarm, setDayNight, onWorldTime, rebuildWalls, applyEnvironment, buildScene, syncScene, previewLevels, setLink, linkOf, linkedScenes, readHq, isPrimaryGM, onHqPageChange } from "./scene.js";
-import { drawHotspots } from "./hotspots.js";
+import { drawHotspots, refreshButtonVisibility } from "./hotspots.js";
 import { openConsole, refreshConsole } from "./console.js";
 import { registerRoomInfoKey, hideRoomInfo } from "./labels.js";
 import { applyAlarm } from "./alarm.js";
@@ -68,6 +68,8 @@ Hooks.on("updateScene", (scene, changed) => {
   if (scene === canvas.scene && changed.flags?.[MODULE_ID]) applyAlarm();
   if (changed.flags?.[MODULE_ID] || "name" in changed) refreshConsole();
 });
+// With token vision on, players see a button only where they can see.
+Hooks.on("sightRefresh", () => refreshButtonVisibility());
 // Padlock button labels follow their door.
 Hooks.on("updateWall", (wall, changed) => { if (wall.parent === canvas.scene && "ds" in changed && wall.flags?.[MODULE_ID]?.key) drawHotspots(); });
 for (const h of ["updateTile", "updateAmbientLight", "createScene", "deleteScene"]) Hooks.on(h, () => refreshConsole());
