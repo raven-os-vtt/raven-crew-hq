@@ -4,7 +4,9 @@ import { linkOf, linkedScenes, isPrimaryGM } from "./scene.js";
 import { getCrew } from "./crews.js";
 
 // Enter / Leave base: a player puts their own character's token into the HQ at the arrival point, or takes it out.
-// Players can't create or delete tokens themselves, so the primary GM's client does it (socket); a GM must be online.
+// Players who may create / delete tokens (Foundry's "Create New Tokens" / "Delete Own Tokens" permissions; on in our world)
+// do it themselves. Otherwise the primary GM's client does it (socket), and then a GM must be online.
+// Never a second token: if the character already has a token in this base, Enter just takes you to it.
 const SOCKET = `module.${MODULE_ID}`;
 const note = (msg) => { ui.notifications.info(msg); return false; };
 const gmOnline = () => game.users.some((u) => u.active && u.isGM);
@@ -41,7 +43,7 @@ export async function enterBase(scene = myBase()) {
   if (!actor) return note("You need a character assigned to you first (Player Configuration).");
   if (!canUseBase(scene)) return note("This base belongs to another crew.");
   if (!tokenOf(scene, actor)) {
-    if (game.user.isGM) await placeToken(scene, actor);
+    if (game.user.isGM || game.user.can("TOKEN_CREATE")) await placeToken(scene, actor);
     else if (!gmOnline()) return note("A GM needs to be online for that.");
     else game.socket.emit(SOCKET, { type: "enter", sceneId: scene.id, actorId: actor.id, userId: game.user.id });
   }
@@ -59,7 +61,7 @@ export async function leaveBase(scene = myBase()) {
   const actor = game.user.character;
   const tok = scene && actor ? tokenOf(scene, actor) : null;
   if (!tok) return note("Your character isn't in the base.");
-  if (game.user.isGM) { await tok.delete(); return true; }
+  if (game.user.isGM || game.user.can("TOKEN_DELETE")) { await tok.delete(); return true; }
   if (!gmOnline()) return note("A GM needs to be online for that.");
   game.socket.emit(SOCKET, { type: "leave", sceneId: scene.id, actorId: actor.id, userId: game.user.id });
   return true;
