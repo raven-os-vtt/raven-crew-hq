@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-alpha.24 (2026-12-21)
+
+- New HQ maps start with token vision and fog exploration on (Kieran): players see what their token sees, and places they've been stay visible but dimmed. Existing maps keep their own setting (Scene → Vision). Pack 2.6.3.
+
 ## 1.0.0-alpha.23 (2026-12-21)
 
 - With token vision on, players see a map button only where their token can see it right now (like Foundry's door icons). GMs still see all buttons.

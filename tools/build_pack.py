@@ -538,9 +538,9 @@ for _pre,_lst in (('act-',activities),('int-',interactables),('hot-',hot)):
 _unused=set(SPOTS)-{pre+d['key'] for pre,l in (('act-',activities),('int-',interactables),('hot-',hot)) for d in l}
 assert not _unused, _unused
 
-pack={'id':'last-haiku','name':'Basement HQ','version':'2.6.2','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
+pack={'id':'last-haiku','name':'Basement HQ','version':'2.6.3','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
  'grid':{'size':S,'distance':2,'units':'m'},'width':Ww,'height':Hh,
- 'environment':{'darknessLevel':0.6,'globalLight':False,'tokenVision':False,'night':0.2,'emergency':0.85,'blackout':0.97},
+ 'environment':{'darknessLevel':0.6,'globalLight':False,'tokenVision':True,'fogExploration':True,'night':0.2,'emergency':0.85,'blackout':0.97},
  'tiles':tiles,'lights':lights,'walls':walls,'sounds':sounds,'activities':activities,'interactables':interactables,'doorSounds':DOORSND,'details':details,'power':POWER,'hotspots':hot}
 json.dump(pack,open(OUT+'pack.json','w'),indent=1)
 print(len(tiles),'tiles',len(lights),'lights',len(walls),'walls',len(sounds),'sounds'); 

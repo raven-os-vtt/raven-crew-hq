@@ -348,7 +348,7 @@ export async function buildScene({ packId = "last-haiku", hqActorId, name, emble
     name: name ?? `${hq.name} — HQ`,
     width: pack.width, height: pack.height, padding: 0, backgroundColor: "#0a0a0c",
     grid: { type: 1, size: pack.grid.size, distance: pack.grid.distance, units: pack.grid.units, alpha: 0.12 },
-    tokenVision: env.tokenVision ?? false, fog: { exploration: false },
+    tokenVision: env.tokenVision ?? false, fog: { exploration: env.fogExploration ?? false },
     environment: { darknessLevel: darknessFor(env, "normal", hourNow()), globalLight: { enabled: env.globalLight ?? true } },
     navigation: false,
     tiles, lights, walls, sounds,
