@@ -3,10 +3,9 @@ import { loadPack } from "./pack.js";
 
 const CT = "pneuma-crewtools";
 
-/** Same rule as Crew Tools: the first active GM (by user id) does the GM work. */
+/** The one client that does the HQ's shared work: Foundry's own pick (active GM with the highest role, so Paul before an AGM). */
 export function isPrimaryGM() {
-  return game.user?.isGM === true &&
-    Array.from(game.users).filter((u) => u.active && u.isGM).sort((a, b) => a.id.localeCompare(b.id))[0]?.id === game.user.id;
+  return game.users?.activeGM?.isSelf === true;
 }
 
 export function linkOf(scene) {

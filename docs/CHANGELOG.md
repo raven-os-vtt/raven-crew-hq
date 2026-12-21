@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-alpha.22 (2026-12-20)
+
+- The client that does the HQ's shared work (startup sync, votes, player requests) is now Foundry's own active GM: highest role first, so Paul before an Assistant GM. Before, it was the active GM with the lowest user id, which picked the AGM in Paul's world.
+
 ## 1.0.0-alpha.21 (2026-12-20)
 
 - Map buttons: the positions Kieran set by dragging are now the defaults (42 buttons). Pack 2.6.2.
