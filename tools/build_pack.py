@@ -529,7 +529,16 @@ _,exx,exy,_,_=ROOMS['entry']; _,sx,sy,sw,sh=ROOMS['stash']
 hot=[{'key':'stairs','x':px(exx+5.65)+px(1.55)//2,'y':px(exy+2.3)+int(0.45*S),'action':'scene','label':'Stairs up','returnLabel':'Stairs down'},
      {'key':'stash','x':px(sx+0.2)+int(6.8*S),'y':px(sy+0.3)+int(0.25*S),'action':'hqActor','label':'Crew stash'},
      {'key':'vote','x':px(ROOMS['ops'][1]+7.45),'y':px(ROOMS['ops'][2]+1.0),'action':'vote','label':'Facility vote'}]
-pack={'id':'last-haiku','name':'Basement HQ','version':'2.6.1','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
+# Button spots Kieran set by dragging on the test copy (2026-12-20): scene px of the button centre, by key
+# (act-<activity>, int-<interactable>, hot-<hotspot>). They win over the positions worked out above.
+SPOTS={"act-garage":[123,1648],"act-lockup":[2308,2873],"act-lounge":[3780,2073],"act-medbay":[2797,680],"act-studio":[1790,3039],"act-utility":[928,2852],"act-workshop":[663,471],"act-workstation":[2104,464],"hot-stairs":[3627,3264],"hot-stash":[1923,2405],"int-applause":[1531,3235],"int-arcade":[2465,1156],"int-archery":[878,2466],"int-bar":[1517,1672],"int-camera":[2787,1523],"int-cheers":[1603,1857],"int-cigar":[3031,1979],"int-cryo":[3498,278],"int-datarun":[1794,137],"int-deal":[3463,2357],"int-drill":[219,402],"int-grinder":[403,213],"int-jackin":[1651,280],"int-katana":[687,1826],"int-knock":[3726,3086],"int-lift":[658,1254],"int-news":[1442,2890],"int-onair":[1502,2992],"int-padlock":[2437,2468],"int-pharma":[3759,464],"int-pingpong":[2285,1766],"int-pool":[2259,1285],"int-pool-pocket":[2266,1055],"int-press":[1020,436],"int-sink":[1014,2934],"int-spar":[291,2048],"int-surgery":[3181,272],"int-tape":[3036,1238],"int-tv":[1630,1070],"int-weld":[1038,139],"int-whiskey":[3581,1836],"int-wrench":[695,1077]}
+for _pre,_lst in (('act-',activities),('int-',interactables),('hot-',hot)):
+    for _d in _lst:
+        if _pre+_d['key'] in SPOTS: _d['x'],_d['y']=SPOTS[_pre+_d['key']]
+_unused=set(SPOTS)-{pre+d['key'] for pre,l in (('act-',activities),('int-',interactables),('hot-',hot)) for d in l}
+assert not _unused, _unused
+
+pack={'id':'last-haiku','name':'Basement HQ','version':'2.6.2','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
  'grid':{'size':S,'distance':2,'units':'m'},'width':Ww,'height':Hh,
  'environment':{'darknessLevel':0.6,'globalLight':False,'tokenVision':False,'night':0.2,'emergency':0.85,'blackout':0.97},
  'tiles':tiles,'lights':lights,'walls':walls,'sounds':sounds,'activities':activities,'interactables':interactables,'doorSounds':DOORSND,'details':details,'power':POWER,'hotspots':hot}

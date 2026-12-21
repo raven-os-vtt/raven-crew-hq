@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-alpha.21 (2026-12-20)
+
+- Map buttons: the positions Kieran set by dragging are now the defaults (42 buttons). Pack 2.6.2.
+
 ## 1.0.0-alpha.20 (2026-12-20)
 
 - Room doors use Foundry's Industrial door sounds instead of Futuristic (fast). Pack 2.6.1; run "Update map" to apply.
