@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-alpha.20 (2026-12-20)
+
+- Room doors use Foundry's Industrial door sounds instead of Futuristic (fast). Pack 2.6.1; run "Update map" to apply.
+
 ## 1.0.0-alpha.19 (2026-12-20)
 
 - Real doors instead of door sound buttons. The garage shutter (new door in the outside wall), the blast door (new, across the top of the entry stairs, with walls down the stairwell), the cell doors (new see-through bars: cell 1 from Lockup level 1, cells 2 and 3 from level 2) and the two cage gates are Foundry doors with their own sound sets ("RAVEN HQ: …" in the wall's door sound list). Every other room door gets Foundry's Futuristic (fast) sound.

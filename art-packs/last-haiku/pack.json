@@ -1,7 +1,7 @@
 {
  "id": "last-haiku",
  "name": "Basement HQ",
- "version": "2.6.0",
+ "version": "2.6.1",
  "format": 2,
  "alarm": "alarm.ogg",
  "emblems": [
@@ -2761,7 +2761,7 @@
    null,
    "workshop",
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -2818,7 +2818,7 @@
    null,
    "serverRoom",
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -2875,7 +2875,7 @@
    null,
    "workstation",
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -2932,7 +2932,7 @@
    null,
    "medbay",
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3030,7 +3030,7 @@
    null,
    "garage",
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3087,7 +3087,7 @@
    null,
    "trainingArea",
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3135,7 +3135,7 @@
    null,
    "evidenceWall",
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3183,7 +3183,7 @@
    null,
    "lounge",
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3213,7 +3213,7 @@
    null,
    "lounge",
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3252,7 +3252,7 @@
    null,
    null,
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3282,7 +3282,7 @@
    null,
    null,
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3312,7 +3312,7 @@
    null,
    null,
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3342,7 +3342,7 @@
    null,
    null,
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3372,7 +3372,7 @@
    null,
    null,
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3429,7 +3429,7 @@
    null,
    "studio",
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3486,7 +3486,7 @@
    null,
    "lockup",
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [
@@ -3543,7 +3543,7 @@
    null,
    null,
    {
-    "sound": "futuristicFast"
+    "sound": "industrial"
    }
   ],
   [

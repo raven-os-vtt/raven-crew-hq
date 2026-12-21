@@ -226,7 +226,7 @@ for key in DOORS:
 walls=[]
 CUR=[None]
 # 8th field (doors, bars): {'sound': Foundry door sound set or 'rhq:<key>' from pack.doorSounds, 'key', 'power', 'min'}
-ROOMDOOR={'sound':'futuristicFast'}
+ROOMDOOR={'sound':'industrial'}
 def seg(x0,y0,x1,y1,door=0,meta=None):
     w_=[px(x0),px(y0),px(x1),px(y1),door,None,CUR[0] if door else None]
     if door or meta: w_.append(dict(meta or ROOMDOOR))
@@ -529,7 +529,7 @@ _,exx,exy,_,_=ROOMS['entry']; _,sx,sy,sw,sh=ROOMS['stash']
 hot=[{'key':'stairs','x':px(exx+5.65)+px(1.55)//2,'y':px(exy+2.3)+int(0.45*S),'action':'scene','label':'Stairs up','returnLabel':'Stairs down'},
      {'key':'stash','x':px(sx+0.2)+int(6.8*S),'y':px(sy+0.3)+int(0.25*S),'action':'hqActor','label':'Crew stash'},
      {'key':'vote','x':px(ROOMS['ops'][1]+7.45),'y':px(ROOMS['ops'][2]+1.0),'action':'vote','label':'Facility vote'}]
-pack={'id':'last-haiku','name':'Basement HQ','version':'2.6.0','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
+pack={'id':'last-haiku','name':'Basement HQ','version':'2.6.1','format':2,'alarm':'alarm.ogg','emblems':EMBLEMS,
  'grid':{'size':S,'distance':2,'units':'m'},'width':Ww,'height':Hh,
  'environment':{'darknessLevel':0.6,'globalLight':False,'tokenVision':False,'night':0.2,'emergency':0.85,'blackout':0.97},
  'tiles':tiles,'lights':lights,'walls':walls,'sounds':sounds,'activities':activities,'interactables':interactables,'doorSounds':DOORSND,'details':details,'power':POWER,'hotspots':hot}
