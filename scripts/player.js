@@ -41,11 +41,14 @@ export function effectTile(t) {
   if (video instanceof HTMLVideoElement && video.paused) video.play().catch(() => {});
 }
 
-/** The player's own locker at this base: a container they own, on the HQ map, or named "… Locker(s)". */
-function lockerOf(scene, user, hqActorId) {
-  const owned = (a) => a?.type === "container" && a.id !== hqActorId && (a.ownership?.[user.id] ?? 0) >= 3;
-  const onMap = scene.tokens.map((t) => t.actor).find(owned);
-  return onMap ?? game.actors.find((a) => owned(a) && /locker/i.test(a.name)) ?? null;
+/** The player's own stashes at this base: every container on the HQ map that they own (Kieran: any stash they own on the map). */
+function stashesOf(scene, user, hqActorId) {
+  const out = new Map();
+  for (const t of scene.tokens) {
+    const a = t.actor;
+    if (a?.type === "container" && a.id !== hqActorId && (a.ownership?.[user.id] ?? 0) >= 3 && !out.has(a.id)) out.set(a.id, { id: a.id, name: a.name });
+  }
+  return [...out.values()].sort((x, y) => x.name.localeCompare(y.name));
 }
 
 let app = null;
@@ -91,14 +94,14 @@ export class HqPlayerConsole extends HandlebarsApplicationMixin(ApplicationV2) {
     }));
     const vote = visibleVotes().includes(link.hqActorId) ? voteState(link.hqActorId) : null;
     const voteOpen = vote?.status === "open";
-    const locker = lockerOf(scene, game.user, link.hqActorId);
+    const own = game.user.isGM ? [] : stashesOf(scene, game.user, link.hqActorId);
     return {
       none: false, hqName: hq?.name ?? scene.name, crewName: crew?.name ?? null, morale: levels.moraleBoost ?? 0,
       charName: actor?.name ?? null, inside, outside: Boolean(actor) && !inside, noChar: !actor, sceneName: canvas.scene?.name,
       vote: vote ? { open: voteOpen, closed: vote.status === "closed", hasVoted: vote.voted?.includes(game.user.id), in: vote.voted?.length ?? 0, of: vote.eligible?.length ?? 0 } : null,
       primaryEnter: Boolean(actor) && !inside, primaryVote: Boolean(actor) && inside && voteOpen && !vote.voted?.includes(game.user.id),
       crewStash: hq && hq.testUserPermission(game.user, "OBSERVER") ? { id: hq.id, name: hq.name } : null,
-      locker: locker ? { id: locker.id, name: locker.name } : null,
+      own, anyStash: Boolean(own.length || (hq && hq.testUserPermission(game.user, "OBSERVER"))),
       built, unbuilt, unbuiltOpen: this.ui.unbuiltOpen, activities, low: lowEffects(), status: this.ui.status,
     };
   }

@@ -1,23 +1,23 @@
-<div class="rhq-root">
+<div class="ros-root rhq-root">
   {{#if scene}}
     {{#if preview}}
       <div class="rhq-banner" role="status">Preview is on: the map shows test levels, not what the crew owns. Players see it too.
-        <button type="button" class="rhq-mini cyan" data-action="endPreview">End preview</button></div>
+        <button type="button" class="ros-mini cyan" data-action="endPreview">End preview</button></div>
     {{/if}}
     {{#if problem}}<div class="rhq-banner bad" role="alert">{{problem}}</div>{{/if}}
     {{#if outdated}}
       <div class="rhq-banner" role="status">The art pack has changed since this map was built.
-        <button type="button" class="rhq-mini cyan" data-action="upgrade">Update map</button></div>
+        <button type="button" class="ros-mini cyan" data-action="upgrade">Update map</button></div>
     {{/if}}
     <div class="rhq-body">
       {{#if maps}}
         <div class="rhq-row"><label class="nm" for="rhq-map">Headquarters</label>
           <select id="rhq-map" data-map aria-label="Which headquarters this window shows">{{#each maps}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></div>
       {{/if}}
-      <h3 class="rhq-hd">{{hqName}}</h3>
+      <h3 class="ros-hd">{{hqName}}</h3>
       <p class="rhq-note">Map: <strong>{{scene.name}}</strong>{{#unless preview}} · follows Crew Tools automatically{{/unless}} · hold I on the map for room names</p>
 
-      <h3 class="rhq-hd">Where the buttons lead</h3>
+      <h3 class="ros-hd">Where the buttons lead</h3>
       {{#each links}}
         <div class="rhq-row">
           <label class="nm" for="rhq-link-{{key}}">{{label}}</label>
@@ -29,7 +29,7 @@
       {{/each}}
       <p class="rhq-note">The scene you pick gets a matching button back to this map. Go there and drag it to where the stairs are.</p>
 
-      <h3 class="rhq-hd">Crew</h3>
+      <h3 class="ros-hd">Crew</h3>
       {{#if crewEdit}}
         <div class="rhq-panel">
           <div class="rhq-row"><label class="nm" for="rhq-crew-name">Crew name</label>
@@ -38,9 +38,9 @@
             {{#each crewEdit.players}}<label class="rhq-check" title="{{character}}"><input type="checkbox" data-crew-member="{{id}}" {{#if on}}checked{{/if}}> {{name}}</label>{{/each}}
           </div>
           <div class="rhq-row rhq-power">
-            <button type="button" class="rhq-btn small set" data-action="crewSave">Save crew</button>
-            <button type="button" class="rhq-btn small" data-action="crewCancel">Cancel</button>
-            {{#unless crewEdit.isNew}}<button type="button" class="rhq-btn small danger" data-action="crewDelete">Delete crew</button>{{/unless}}
+            <button type="button" class="ros-btn small set" data-action="crewSave">Save crew</button>
+            <button type="button" class="ros-btn small" data-action="crewCancel">Cancel</button>
+            {{#unless crewEdit.isNew}}<button type="button" class="ros-btn small danger" data-action="crewDelete">Delete crew</button>{{/unless}}
           </div>
         </div>
       {{else}}
@@ -50,88 +50,88 @@
             <option value="">No crew yet</option>
             {{#each crews}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
           </select>
-          {{#if hasCrew}}<button type="button" class="rhq-mini" data-action="crewEditOpen">Edit</button>{{/if}}
-          <button type="button" class="rhq-mini cyan" data-action="crewNew">New crew</button>
+          {{#if hasCrew}}<button type="button" class="ros-mini" data-action="crewEditOpen">Edit</button>{{/if}}
+          <button type="button" class="ros-mini cyan" data-action="crewNew">New crew</button>
         </div>
         <p class="rhq-note">{{#if hasCrew}}{{crewNames}}. Only they see and vote in this headquarters' facility vote.{{else}}Make a crew once (name it, tick its players) and pick it here.{{/if}}</p>
       {{/if}}
 
-      <h3 class="rhq-hd">Emblem</h3>
+      <h3 class="ros-hd">Emblem</h3>
       <div class="rhq-row">
         <label class="nm" for="rhq-emblem">On the ops floor and at the entry</label>
         <select id="rhq-emblem" data-emblem aria-label="Emblem for this headquarters">{{#each emblems}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
-        {{#if emblemCustom}}<button type="button" class="rhq-mini" data-action="emblemBrowse">Change image</button>{{/if}}
+        {{#if emblemCustom}}<button type="button" class="ros-mini" data-action="emblemBrowse">Change image</button>{{/if}}
       </div>
 
-      <h3 class="rhq-hd">Facility vote</h3>
+      <h3 class="ros-hd">Facility vote</h3>
       {{#if vote.none}}
         <p class="rhq-note">Tick what goes on the ballot. Voters: {{#if vote.voters}}{{vote.voters}}{{else}}nobody yet (pick a crew above){{/if}}.</p>
         <div class="rhq-choices">
           {{#each vote.candidates}}<label class="rhq-check"><input type="checkbox" data-vote-choice="{{id}}" checked> {{label}}</label>{{/each}}
         </div>
-        <div class="rhq-row rhq-power"><button type="button" class="rhq-btn small set" data-action="voteOpen">Open vote</button></div>
+        <div class="rhq-row rhq-power"><button type="button" class="ros-btn small set" data-action="voteOpen">Open vote</button></div>
       {{/if}}
       {{#if vote.open}}
         <div class="rhq-row"><span class="nm">Open · {{vote.votedCount}} of {{vote.eligibleCount}} have voted{{#if vote.waitingOn}} · waiting on {{vote.waitingOn}}{{/if}}</span>
-          <button type="button" class="rhq-mini cyan" data-action="voteView">View</button>
-          <button type="button" class="rhq-mini" data-action="voteClose">Close vote</button></div>
+          <button type="button" class="ros-mini cyan" data-action="voteView">View</button>
+          <button type="button" class="ros-mini" data-action="voteClose">Close vote</button></div>
       {{/if}}
       {{#if vote.closed}}
         <div class="rhq-row"><span class="nm">Closed · top: {{vote.top}} ({{vote.ballotCount}} ballots)</span>
-          <button type="button" class="rhq-mini cyan" data-action="voteView">View</button>
-          <button type="button" class="rhq-mini bad" data-action="voteClear">Clear</button></div>
+          <button type="button" class="ros-mini cyan" data-action="voteView">View</button>
+          <button type="button" class="ros-mini bad" data-action="voteClear">Clear</button></div>
       {{/if}}
 
-      <h3 class="rhq-hd">Power</h3>
+      <h3 class="ros-hd">Power</h3>
       <div class="rhq-row rhq-power">
-        <button type="button" class="rhq-btn small {{#if isNormal}}on{{/if}}" data-action="mode" data-mode="normal" aria-pressed="{{isNormal}}">Normal</button>
-        <button type="button" class="rhq-btn small {{#if isEmergency}}on{{/if}}" data-action="mode" data-mode="emergency" aria-pressed="{{isEmergency}}">Emergency lights</button>
-        <button type="button" class="rhq-btn small {{#if isBlackout}}on{{/if}}" data-action="mode" data-mode="blackout" aria-pressed="{{isBlackout}}">Power out</button>
-        <button type="button" class="rhq-btn small danger {{#if alarm}}on{{/if}}" data-action="alarm" aria-pressed="{{alarm}}">Alarm {{#if alarm}}on{{else}}off{{/if}}</button>
+        <button type="button" class="ros-btn small {{#if isNormal}}on{{/if}}" data-action="mode" data-mode="normal" aria-pressed="{{isNormal}}">Normal</button>
+        <button type="button" class="ros-btn small {{#if isEmergency}}on{{/if}}" data-action="mode" data-mode="emergency" aria-pressed="{{isEmergency}}">Emergency lights</button>
+        <button type="button" class="ros-btn small {{#if isBlackout}}on{{/if}}" data-action="mode" data-mode="blackout" aria-pressed="{{isBlackout}}">Power out</button>
+        <button type="button" class="ros-btn small danger {{#if alarm}}on{{/if}}" data-action="alarm" aria-pressed="{{alarm}}">Alarm {{#if alarm}}on{{else}}off{{/if}}</button>
       </div>
       <div class="rhq-row">
         <span class="nm">Dim the lights late at night</span>
-        <button type="button" class="rhq-mini {{#if dayNight}}cyan{{/if}}" data-action="dayNight" aria-pressed="{{dayNight}}">{{#if dayNight}}On{{else}}Off{{/if}}</button>
+        <button type="button" class="ros-mini {{#if dayNight}}cyan{{/if}}" data-action="dayNight" aria-pressed="{{dayNight}}">{{#if dayNight}}On{{else}}Off{{/if}}</button>
       </div>
       <div class="rhq-row">
         <span class="nm">Map buttons{{#if movedSpots}} · <span class="rhq-note">{{movedSpots}} moved</span>{{/if}}</span>
-        <button type="button" class="rhq-mini" data-action="resetSpots" {{#unless movedSpots}}disabled{{/unless}} title="Put every button you dragged back where the art pack places it">Reset all</button>
+        <button type="button" class="ros-mini" data-action="resetSpots" {{#unless movedSpots}}disabled{{/unless}} title="Put every button you dragged back where the art pack places it">Reset all</button>
       </div>
       <p class="rhq-note">GMs can drag any button on the map to move it.</p>
 
-      <h3 class="rhq-hd">Rooms</h3>
+      <h3 class="ros-hd">Rooms</h3>
       {{#each rooms}}
         <div class="rhq-row {{#if level}}on{{/if}}">
           <span class="nm">{{name}}</span>
           <span class="st {{#if level}}good{{/if}}">{{state}}</span>
           {{#if ../preview}}
             <span class="rhq-step">
-              <button type="button" class="rhq-mini" data-action="step" data-id="{{id}}" data-d="-1" aria-label="Lower {{name}}" {{#unless level}}disabled{{/unless}}>−</button>
-              <button type="button" class="rhq-mini" data-action="step" data-id="{{id}}" data-d="1" aria-label="Raise {{name}}" {{#if atMax}}disabled{{/if}}>+</button>
+              <button type="button" class="ros-mini" data-action="step" data-id="{{id}}" data-d="-1" aria-label="Lower {{name}}" {{#unless level}}disabled{{/unless}}>−</button>
+              <button type="button" class="ros-mini" data-action="step" data-id="{{id}}" data-d="1" aria-label="Raise {{name}}" {{#if atMax}}disabled{{/if}}>+</button>
             </span>
           {{/if}}
         </div>
       {{/each}}
       {{#if unmapped.length}}
-        <h3 class="rhq-hd">Another headquarters</h3>
+        <h3 class="ros-hd">Another headquarters</h3>
         <p class="rhq-note">Crew Tools has a headquarters with no map. Building one creates a new scene with its own crew, vote and stairs.</p>
         <div class="rhq-row"><select name="hq" aria-label="Headquarters to build a map for">{{#each unmapped}}<option value="{{actorId}}">{{name}}</option>{{/each}}</select>
-          <button type="button" class="rhq-mini cyan" data-action="build">Build its map</button></div>
+          <button type="button" class="ros-mini cyan" data-action="build">Build its map</button></div>
       {{/if}}
     </div>
-    <footer class="rhq-bottom">
-      <button type="button" class="rhq-btn gear" data-action="viewScene">Open map</button>
+    <footer class="ros-bottom">
+      <button type="button" class="ros-btn gear" data-action="viewScene">Open map</button>
       {{#if preview}}
-        <button type="button" class="rhq-btn set" data-action="endPreview">End preview</button>
+        <button type="button" class="ros-btn set" data-action="endPreview">End preview</button>
       {{else}}
-        <button type="button" class="rhq-btn" data-action="startPreview" title="Try out facility levels on the map without buying anything">Preview upgrades</button>
+        <button type="button" class="ros-btn" data-action="startPreview" title="Try out facility levels on the map without buying anything">Preview upgrades</button>
       {{/if}}
-      <button type="button" class="rhq-btn small" data-action="syncNow" {{#if preview}}disabled{{/if}}>Sync now</button>
-      <span class="rhq-status" role="status">{{status}}</span>
+      <button type="button" class="ros-btn small" data-action="syncNow" {{#if preview}}disabled{{/if}}>Sync now</button>
+      <span class="ros-status" role="status">{{status}}</span>
     </footer>
   {{else}}
     <div class="rhq-body">
-      <h3 class="rhq-hd">No HQ map yet</h3>
+      <h3 class="ros-hd">No HQ map yet</h3>
       {{#if hqs.length}}
         <p class="rhq-note">Pick the Crew Tools headquarters this map belongs to. A new scene is created; nothing else changes.</p>
         <div class="rhq-row">
@@ -142,9 +142,9 @@
         <p class="rhq-note">Crew Tools has no headquarters yet. Create one in Crew Tools first.</p>
       {{/if}}
     </div>
-    <footer class="rhq-bottom">
-      <button type="button" class="rhq-btn gear" data-action="build" {{#unless hqs.length}}disabled{{/unless}}>Build HQ map</button>
-      <span class="rhq-status" role="status">{{status}}</span>
+    <footer class="ros-bottom">
+      <button type="button" class="ros-btn gear" data-action="build" {{#unless hqs.length}}disabled{{/unless}}>Build HQ map</button>
+      <span class="ros-status" role="status">{{status}}</span>
     </footer>
   {{/if}}
 </div>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0-alpha.4 (2026-12-21)
+
+- The HQ Map and vote windows use Interface Core's ros kit too (same look; buttons, headings, footer from the kit). Our stylesheet now loads unlayered, so all HQ windows hold up next to Pneuma Visual Tools' window skin.
+- Player console: Stashes lists the crew stash and every container on the HQ map that you own (Kieran). Leave base is purple.
+
 ## 1.1.0-alpha.3 (2026-12-21)
 
 - Player console "RAVEN//OS — HQ" ("HQ" in the Crew Tools HUD for players): the base and crew, where your character is with Enter / Leave base, open the crew stash and your locker, built rooms and what they give you (unbuilt rooms folded), room activities with Start / Stop, the facility vote, and Effects Full / Low for this computer.

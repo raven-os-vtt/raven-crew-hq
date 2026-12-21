@@ -1,11 +1,11 @@
-<div class="rhq-root">
+<div class="ros-root rhq-root">
   <div class="rhq-body">
     {{#if none}}
-      <h3 class="rhq-hd">No vote right now</h3>
+      <h3 class="ros-hd">No vote right now</h3>
       <p class="rhq-note">When the GM opens a facility vote, it shows up here.</p>
     {{/if}}
     {{#if open}}
-      <h3 class="rhq-hd">{{hqName}}: what should the crew buy next?</h3>
+      <h3 class="ros-hd">{{hqName}}: what should the crew buy next?</h3>
       {{#if eligible}}
         <p class="rhq-note">Pick a first choice (2 points) and, if you like, a second (1 point). Nobody sees how you voted. The result is advice for the crew, not a purchase.</p>
       {{else}}
@@ -16,17 +16,17 @@
           <span class="nm">{{label}}</span>
           {{#if ../eligible}}
             <span class="rhq-step">
-              <button type="button" class="rhq-mini {{#if isFirst}}pick{{/if}}" data-action="pick" data-rank="first" data-id="{{id}}" aria-pressed="{{isFirst}}">1st</button>
-              <button type="button" class="rhq-mini {{#if isSecond}}pick2{{/if}}" data-action="pick" data-rank="second" data-id="{{id}}" aria-pressed="{{isSecond}}">2nd</button>
+              <button type="button" class="ros-mini {{#if isFirst}}pick{{/if}}" data-action="pick" data-rank="first" data-id="{{id}}" aria-pressed="{{isFirst}}">1st</button>
+              <button type="button" class="ros-mini {{#if isSecond}}pick2{{/if}}" data-action="pick" data-rank="second" data-id="{{id}}" aria-pressed="{{isSecond}}">2nd</button>
             </span>
           {{/if}}
         </div>
       {{/each}}
-      <h3 class="rhq-hd">Votes in: {{votedCount}} of {{eligibleCount}}</h3>
+      <h3 class="ros-hd">Votes in: {{votedCount}} of {{eligibleCount}}</h3>
       <p class="rhq-note">{{#if voted.length}}Voted: {{#each voted}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}. {{/if}}{{#if waitingOn.length}}Waiting on: {{#each waitingOn}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}</p>
     {{/if}}
     {{#if closed}}
-      <h3 class="rhq-hd">{{hqName}}: result</h3>
+      <h3 class="ros-hd">{{hqName}}: result</h3>
       <p class="rhq-note">{{ballotCount}} ballot(s). First choice 2 points, second choice 1. Advice only: the GM buys in Crew Tools.</p>
       {{#each results}}
         <div class="rhq-row {{#if tied}}on{{/if}}">
@@ -36,10 +36,10 @@
       {{/each}}
     {{/if}}
   </div>
-  <footer class="rhq-bottom">
+  <footer class="ros-bottom">
     {{#if open}}{{#if eligible}}
-      <button type="button" class="rhq-btn gear" data-action="cast" {{#unless canCast}}disabled{{/unless}}>{{#if hasVoted}}Change vote{{else}}Cast vote{{/if}}</button>
+      <button type="button" class="ros-btn gear" data-action="cast" {{#unless canCast}}disabled{{/unless}}>{{#if hasVoted}}Change vote{{else}}Cast vote{{/if}}</button>
     {{/if}}{{/if}}
-    <span class="rhq-status" role="status">{{status}}</span>
+    <span class="ros-status" role="status">{{status}}</span>
   </footer>
 </div>

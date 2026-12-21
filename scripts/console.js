@@ -19,7 +19,7 @@ const stateText = (id, level) => {
 export class HqConsole extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "raven-crew-hq-console",
-    classes: ["rhq1"],
+    classes: ["ros", "rhq1"],
     tag: "div",
     window: { title: "RAVEN//OS — HQ Map", icon: "fas fa-warehouse", resizable: true },
     position: { width: 540, height: 760 },

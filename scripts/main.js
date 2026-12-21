@@ -36,6 +36,11 @@ Hooks.once("ready", () => {
 
 // GM entry points: Configure Settings → RAVEN//OS HQ, and a button in the Crew Tools HUD.
 Hooks.once("init", () => {
+  // Our stylesheet loads unlayered (like Interface Core's), so it holds up next to Pneuma Visual Tools' unlayered window skin.
+  const mod = game.modules.get(MODULE_ID);
+  const link = document.createElement("link");
+  link.rel = "stylesheet"; link.href = `${foundry.utils.getRoute(`modules/${MODULE_ID}/styles/hq.css`)}?v=${mod.version}`;
+  document.head.append(link);
   registerRoomInfoKey();
   registerChatSetting();
   registerEffectsSetting();

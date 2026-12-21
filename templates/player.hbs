@@ -13,7 +13,7 @@
     <div class="rhq-pline">
       {{#if noChar}}<span class="where missing">No character assigned (Player Configuration)</span>{{/if}}
       {{#if inside}}<span class="where on">● {{charName}} · in the base</span>
-        <button type="button" class="ros-btn small" data-action="leave">Leave base</button>{{/if}}
+        <button type="button" class="ros-btn small rhq-leave" data-action="leave">Leave base</button>{{/if}}
       {{#if outside}}<span class="where">○ {{charName}} · {{sceneName}}</span>{{/if}}
     </div>
   </div>
@@ -26,17 +26,13 @@
   {{/if}}
 
   <div class="ros-pad ros-scroll rhq-pbody">
-    {{#if crewStash}}
+    {{#if anyStash}}
       <div class="ros-hd amber">Stashes</div>
-      <div class="ros-row stash"><div class="top"><span class="nm">Crew stash <small>· {{crewStash.name}}</small></span>
-        <button type="button" class="ros-mini amber" data-action="stash" data-id="{{crewStash.id}}">Open</button></div></div>
-      {{#if locker}}<div class="ros-row stash"><div class="top"><span class="nm">Your locker <small>· {{locker.name}}</small></span>
-        <button type="button" class="ros-mini amber" data-action="stash" data-id="{{locker.id}}">Open</button></div></div>{{/if}}
-    {{else}}{{#if locker}}
-      <div class="ros-hd amber">Stashes</div>
-      <div class="ros-row stash"><div class="top"><span class="nm">Your locker <small>· {{locker.name}}</small></span>
-        <button type="button" class="ros-mini amber" data-action="stash" data-id="{{locker.id}}">Open</button></div></div>
-    {{/if}}{{/if}}
+      {{#if crewStash}}<div class="ros-row stash"><div class="top"><span class="nm">Crew stash <small>· {{crewStash.name}}</small></span>
+        <button type="button" class="ros-mini amber" data-action="stash" data-id="{{crewStash.id}}">Open</button></div></div>{{/if}}
+      {{#each own}}<div class="ros-row stash"><div class="top"><span class="nm">{{name}} <small>· yours</small></span>
+        <button type="button" class="ros-mini amber" data-action="stash" data-id="{{id}}">Open</button></div></div>{{/each}}
+    {{/if}}
 
     <div class="ros-hd">Your base</div>
     {{#each built}}

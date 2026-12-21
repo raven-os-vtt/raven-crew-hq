@@ -130,7 +130,7 @@ const myKey = (id) => `${MODULE_ID}.ballot.${id}.${game.user.id}`;
 /** The window players vote in (and everyone reads results in). */
 export class VoteApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
-    id: "raven-crew-hq-vote", classes: ["rhq1"], tag: "div",
+    id: "raven-crew-hq-vote", classes: ["ros", "rhq1"], tag: "div",
     window: { title: "RAVEN//OS — Facility Vote", icon: "fas fa-square-poll-vertical", resizable: true },
     position: { width: 480, height: 560 },
     actions: { pick: VoteApp.#pick, cast: VoteApp.#cast },

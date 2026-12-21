@@ -1,62 +1,38 @@
-/* RAVEN//OS — HQ Extension. House neon HUD style (cpred-ui-style). Everything is scoped to .rhq1 (our window only). */
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap');
+/* RAVEN//OS — HQ Extension. Look and components come from RAVEN//OS Interface Core (required): windows carry the "ros" class
+ * and use its ros-* kit (buttons, headings, footer, rows). This file holds only what is HQ-specific, scoped under .ros.ros so it
+ * outranks Pneuma Visual Tools' window skin. Loaded unlayered from scripts/main.js, like Interface Core's own stylesheet. */
 
-.rhq1 {
-  --red: #ff4655; --red-dim: #7a2531; --red-deep: #3f141b; --cyan: #5ef6ff; --cyan-dim: #145a63;
-  --yellow: #fcee0a; --green: #3fffa8; --purple: #c79bff;
-  --bg: #0b0608; --panel: #170b0e; --panel2: #120709; --text: #f5e9ea; --soft: #e8c9cd; --muted: #c98d96; --dim: #7d4a53;
-  --head: Rajdhani, 'Arial Narrow', sans-serif;
-}
-.rhq1 .window-content { padding: 0; background: var(--bg); color: var(--text); overflow: hidden; }
-.rhq1 .window-header { background: #060304; border-bottom: 1px solid var(--red-dim); color: var(--soft); }
-.rhq1.application { border: 1px solid var(--red); box-shadow: 0 0 0 1px #2a0a10, 0 0 40px rgba(255, 70, 85, .25); }
+/* HQ Map and vote windows: layout and the few HQ-only components. */
+.ros.rhq1 .window-content { overflow: hidden; }
+.ros.ros .rhq-root { height: 100%; }
+.ros.ros .rhq-root input[type="text"] { flex: 1; min-width: 0; max-width: 60%; }
+.ros.ros .rhq-root select { flex: 1; min-width: 0; max-width: 60%; color: var(--cyan); border-color: var(--cyan-dim); }
+.ros.ros .rhq-panel { border: 1px solid var(--cyan-dim); padding: 8px; margin-bottom: 6px; background: #071014; }
+.ros.ros .rhq-body { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 12px; }
+.ros.ros .rhq-root .ros-hd { margin-top: 10px; }
+.ros.ros .rhq-note { margin: 0 0 6px; font-size: 12px; color: var(--muted); }
+.ros.ros .rhq-note strong { color: var(--soft); }
 
-.rhq-root { position: relative; display: flex; flex-direction: column; height: 100%; font: 13px/1.35 Inter, system-ui, sans-serif; color: var(--text);
-  background: var(--bg) repeating-linear-gradient(0deg, rgba(255, 70, 85, .035) 0 1px, transparent 1px 4px); }
-.rhq-root button { font-family: inherit; }
-.rhq-root input[type="text"] { height: 30px; flex: 1; min-width: 0; max-width: 60%; background: #0e0608; color: var(--text); border: 1px solid var(--red-dim); border-radius: 0; font: 600 12px Inter, sans-serif; padding: 0 6px; }
-.rhq-panel { border: 1px solid var(--cyan-dim); padding: 8px; margin-bottom: 6px; background: #071014; }
-.rhq-root select { height: 30px; background: #0e0608; color: var(--cyan); border: 1px solid var(--cyan-dim); border-radius: 0; font: 600 12px Inter, sans-serif; padding: 0 6px; min-width: 0; flex: 1; max-width: 60%; }
-.rhq-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--red-dim) transparent; padding: 6px 16px 12px; }
-.rhq-hd { margin: 10px 0 6px; padding: 0 0 3px; border-bottom: 1px solid var(--red-dim); font: 700 14px var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--red); text-shadow: 0 0 8px rgba(255, 70, 85, .55); }
-.rhq-note { margin: 0 0 6px; font-size: 12px; color: var(--muted); }
-.rhq-note strong { color: var(--soft); }
+.ros.ros .rhq-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; padding: 6px 10px; background: var(--panel2); border: 1px solid var(--red-deep); min-height: 34px; }
+.ros.ros .rhq-row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--text); }
+.ros.ros .rhq-row .st { flex: none; font-size: 12px; color: var(--muted); }
+.ros.ros .rhq-row .st.good { color: var(--green); }
+.ros.ros .rhq-row.on { border-color: #2b3a20; }
+.ros.ros .rhq-step { flex: none; display: flex; gap: 4px; }
+.ros.ros .rhq-power { flex-wrap: wrap; }
 
-.rhq-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; padding: 6px 10px; background: var(--panel2); border: 1px solid var(--red-deep); min-height: 34px; }
-.rhq-row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--text); }
-.rhq-row .st { flex: none; font-size: 12px; color: var(--muted); }
-.rhq-row .st.good { color: var(--green); }
-.rhq-row.on { border-color: #2b3a20; }
-.rhq-step { flex: none; display: flex; gap: 4px; }
-
-.rhq-btn { height: 34px; padding: 0 14px; border: 1px solid var(--red-dim); background: #1a0a0e; color: var(--text); font: 700 13px var(--head); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; white-space: nowrap; width: auto; line-height: 1;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
-.rhq-btn:hover:not(:disabled) { border-color: var(--red); box-shadow: inset 0 0 12px rgba(255, 70, 85, .35); }
-.rhq-btn:disabled { opacity: .35; cursor: not-allowed; }
-.rhq-btn:focus-visible, .rhq-mini:focus-visible, .rhq-root select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.rhq-btn.small { height: 28px; padding: 0 10px; font-size: 12px; }
-.rhq-btn.gear { height: 44px; padding: 0 30px; background: var(--yellow); color: #120608; border-color: var(--yellow); font-size: 18px; letter-spacing: .18em; box-shadow: 0 0 18px rgba(252, 238, 10, .35); }
-.rhq-btn.gear:hover:not(:disabled) { background: #fff35a; }
-.rhq-btn.danger { border-color: var(--red); color: #ff8a95; }
-.rhq-btn.on { border-color: var(--red); color: var(--red); box-shadow: inset 0 0 12px rgba(255, 70, 85, .35); }
-.rhq-power { flex-wrap: wrap; }
-.rhq-btn.set { border-color: var(--cyan-dim); color: var(--cyan); }
-.rhq-btn.set:hover:not(:disabled) { border-color: var(--cyan); box-shadow: inset 0 0 12px rgba(94, 246, 255, .3); }
-.rhq-mini { height: 24px; min-width: 26px; padding: 0 8px; border: 1px solid var(--red-dim); background: transparent; color: var(--soft); font: 600 11px Inter, sans-serif; cursor: pointer; white-space: nowrap; width: auto; line-height: 1; }
-.rhq-mini:hover:not(:disabled) { border-color: var(--red); }
-.rhq-mini:disabled { opacity: .35; cursor: not-allowed; }
-.rhq-mini.cyan { color: var(--cyan); border-color: var(--cyan-dim); background: #061a1f; margin-left: 8px; }
-
-.rhq-mini.bad { color: #ff8a95; border-color: #5a2730; }
-.rhq-mini.pick { color: #120608; background: var(--yellow); border-color: var(--yellow); }
-.rhq-mini.pick2 { color: var(--cyan); border-color: var(--cyan); background: #061a1f; }
-.rhq-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; margin: 0 0 6px; }
-.rhq-check { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--soft); min-width: 0; }
-.rhq-root input[type="checkbox"] { accent-color: var(--red); width: 16px; height: 16px; margin: 0; flex: none; }
-.rhq-banner { flex: none; padding: 8px 16px; border-bottom: 1px solid #5a5205; background: #1a1703; color: var(--yellow); font-size: 12px; }
-.rhq-banner.bad { border-color: var(--red-dim); background: #1c0a0d; color: #ff8a95; }
-.rhq-bottom { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--red-dim); background: #080405; flex-wrap: wrap; }
-.rhq-status { flex: 1; min-width: 140px; text-align: right; font-size: 12px; color: var(--soft); }
+/* Kit components with the HQ's small extras (kept so the windows look as they did). */
+.ros.ros .rhq-root .ros-btn.on { box-shadow: inset 0 0 12px rgba(255, 70, 85, .35); }
+.ros.ros .rhq-root .ros-mini { min-width: 26px; }
+.ros.ros .rhq-root .ros-mini.cyan { margin-left: 8px; }
+.ros.ros .rhq-root .ros-mini.pick { color: #120608; background: var(--yellow); border-color: var(--yellow); }
+.ros.ros .rhq-root .ros-mini.pick2 { color: var(--cyan); border-color: var(--cyan); background: #061a1f; }
+.ros.ros .rhq-root .ros-status { min-width: 140px; }
+.ros.ros .rhq-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; margin: 0 0 6px; }
+.ros.ros .rhq-check { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--soft); min-width: 0; }
+.ros.ros .rhq-root input[type="checkbox"] { flex: none; }
+.ros.ros .rhq-banner { flex: none; padding: 8px 16px; border-bottom: 1px solid #5a5205; background: #1a1703; color: var(--yellow); font-size: 12px; }
+.ros.ros .rhq-banner.bad { border-color: var(--red-dim); background: #1c0a0d; color: var(--ros-red-text); }
 
 /* Button in the Crew Tools HUD (outside our window, so hex values are repeated). */
 #pneuma-crewtools-calendar .rhq-hudbtn { height: 26px; padding: 0 10px; border: 1px solid #7a2531; border-radius: 0; background: #1a0a0e; color: #f5e9ea; font: 700 12px Rajdhani, 'Arial Narrow', sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; width: auto; line-height: 1; white-space: nowrap; }
@@ -84,3 +60,6 @@
 .ros.ros .rhq-pbody .ros-hd:first-child { margin-top: 2px; }
 .ros.ros .ros-fold .rhq-count { color: var(--ros-muted); }
 .ros.ros .rhq-pills { display: flex; gap: 4px; }
+/* Leave base: purple (Kieran). */
+.ros.ros .ros-btn.rhq-leave { border-color: #4a3566; color: var(--purple); }
+.ros.ros .ros-btn.rhq-leave:hover:not(:disabled) { border-color: var(--purple); box-shadow: inset 0 0 12px rgba(199, 155, 255, .3); }
