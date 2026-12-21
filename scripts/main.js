@@ -1,6 +1,6 @@
 import { MODULE_ID, improvementLevel, levelsFor, desired } from "./rules.js";
 import { loadPack, clearPackCache } from "./pack.js";
-import { setEmblem, setActivity, resetSpots, upgradeScene, setMode, setAlarm, setDayNight, onWorldTime, rebuildWalls, applyEnvironment, buildScene, syncScene, previewLevels, setLink, linkOf, linkedScenes, readHq, isPrimaryGM, onHqPageChange } from "./scene.js";
+import { crewToolsCheck, setEmblem, setActivity, resetSpots, upgradeScene, setMode, setAlarm, setDayNight, onWorldTime, rebuildWalls, applyEnvironment, buildScene, syncScene, previewLevels, setLink, linkOf, linkedScenes, readHq, isPrimaryGM, onHqPageChange } from "./scene.js";
 import { drawHotspots, refreshButtonVisibility } from "./hotspots.js";
 import { openConsole, refreshConsole } from "./console.js";
 import { registerRoomInfoKey, hideRoomInfo } from "./labels.js";
@@ -21,12 +21,20 @@ Hooks.once("ready", () => {
     vote: { state: voteState, open: openVote, close: closeVote, clear: clearVote, window: openVoteWindow, votersFor, setCrew },
     crews: { list: crewList, save: saveCrew, remove: deleteCrew },
     setEmblem, setActivity, interact, resetSpots, enterBase, leaveBase, openPlayerConsole,
-    rules: { improvementLevel, levelsFor, desired },
+    rules: { improvementLevel, levelsFor, desired }, crewToolsCheck,
     /** Sync every linked HQ scene now. */
     syncAll: async () => { const out = []; for (const s of linkedScenes()) out.push(await syncScene(s)); return out; },
   };
   // Door sound sets are registered when a pack loads, so load the HQ packs now on every client.
   for (const s of linkedScenes()) loadPack(linkOf(s).pack).catch(() => {});
+  // Crew Tools shape check: one plain warning to the GM if the data we read has changed shape.
+  if (game.user.isGM && linkedScenes().length) {
+    const problems = crewToolsCheck();
+    if (problems.length) {
+      ui.notifications.warn(`RAVEN//OS HQ: Crew Tools has changed in a way the HQ map may not understand. The map may stop following purchases. ${problems[0]}${problems.length > 1 ? ` (+${problems.length - 1} more in the console)` : ""}`, { permanent: true });
+      console.warn(`${MODULE_ID} | Crew Tools check`, problems);
+    }
+  }
   // One reconcile at start, by the primary GM only.
   if (isPrimaryGM()) for (const s of linkedScenes()) syncScene(s).catch((e) => console.error(MODULE_ID, e));
   addHudButton();

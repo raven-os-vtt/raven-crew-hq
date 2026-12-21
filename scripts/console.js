@@ -2,7 +2,7 @@ import { MODULE_ID, levelsFor, packSources } from "./rules.js";
 import { loadPack } from "./pack.js";
 import { voteState, candidateChoices, openVote, closeVote, clearVote, openVoteWindow, votersFor, setCrew, playerAccounts, suggestedVoters } from "./vote.js";
 import { crewList, getCrew, saveCrew, deleteCrew } from "./crews.js";
-import { buildScene, syncScene, previewLevels, setLink, linkOf, linkedScenes, readHq, upgradeScene, setMode, setAlarm, setDayNight, modeOf, setEmblem, resetSpots } from "./scene.js";
+import { crewToolsCheck, buildScene, syncScene, previewLevels, setLink, linkOf, linkedScenes, readHq, upgradeScene, setMode, setAlarm, setDayNight, modeOf, setEmblem, resetSpots } from "./scene.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const CT = "pneuma-crewtools";
@@ -54,6 +54,7 @@ export class HqConsole extends HandlebarsApplicationMixin(ApplicationV2) {
     let pack = null, problem = "";
     try { pack = await loadPack(link.pack); } catch (err) { problem = err.message; }
     const hq = readHq(link.hqActorId);
+    if (!problem) { const ct = crewToolsCheck(); if (ct.length) problem = `Crew Tools has changed: ${ct[0]} The map may stop following purchases.`; }
     if (!hq && !problem) problem = "Crew Tools HQ not found. The map stays as it is until it is back.";
     const preview = link.preview ?? null;
     const levels = preview ?? (pack && hq ? levelsFor(pack, hq.improvements) : {});

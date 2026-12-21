@@ -25,6 +25,34 @@ export function readHq(hqActorId) {
   return state.headquarters.find((h) => h.actorId === hqActorId || h.id === hqActorId) ?? null;
 }
 
+/**
+ * Does Crew Tools still look the way this module reads it? Returns a list of problems (empty = fine).
+ * Checked: the API call we use, the shape of each headquarters and improvement, and the "Headquarters" journal whose page
+ * changes tell us to sync. Pneuma updates often; this turns a silent "map stopped following" into a plain GM warning.
+ */
+export function crewToolsCheck() {
+  const mod = game.modules.get(CT);
+  if (!mod?.active) return ["Crew Tools is not active."];
+  const out = [];
+  const get = mod.api?.headquarters?.getState;
+  if (typeof get !== "function") return [`Crew Tools ${mod.version}: api.headquarters.getState is missing.`];
+  let state;
+  try { state = get(false); } catch (err) { return [`Crew Tools ${mod.version}: getState failed (${err.message}).`]; }
+  if (!state || !Array.isArray(state.headquarters)) return [`Crew Tools ${mod.version}: getState no longer returns a headquarters list.`];
+  for (const h of state.headquarters) {
+    if (typeof (h.actorId ?? h.id) !== "string") out.push("a headquarters has no actor id");
+    if (!Array.isArray(h.improvements)) out.push(`"${h.name ?? "?"}" has no improvements list`);
+    else for (const i of h.improvements) {
+      if (typeof i.name !== "string" && typeof i.catalogId !== "string") out.push(`"${h.name}" has an improvement with neither name nor catalogId`);
+      if (i.level != null && typeof i.level !== "number") out.push(`"${h.name}": improvement level is not a number`);
+    }
+  }
+  const journal = game.journal?.find((j) => j.flags?.[CT]?.headquarters);
+  if (state.headquarters.length && !journal) out.push("the \"Headquarters\" journal (flag headquarters) is gone, so the map won't follow purchases by itself");
+  else if (journal && state.headquarters.length && !journal.pages.some((p) => p.flags?.[CT]?.recordKey === "hq")) out.push("no Headquarters page has recordKey \"hq\", so the map won't follow purchases by itself");
+  return [...new Set(out)].map((p) => `Crew Tools ${mod.version}: ${p}.`);
+}
+
 let warned = false;
 function warnOnce(message) {
   if (warned) return;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0-alpha.5 (2026-12-21)
+
+- Crew Tools check: at start-up the GM gets one plain warning if Crew Tools' HQ data no longer looks the way this module reads it (API call, headquarters and improvement shape, the Headquarters journal that triggers syncing); the HQ Map window shows it as a banner. `api.crewToolsCheck()`.
+
 ## 1.1.0-alpha.4 (2026-12-21)
 
 - The HQ Map and vote windows use Interface Core's ros kit too (same look; buttons, headings, footer from the kit). Our stylesheet now loads unlayered, so all HQ windows hold up next to Pneuma Visual Tools' window skin.
