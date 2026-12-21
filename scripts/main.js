@@ -8,6 +8,7 @@ import { applyAlarm } from "./alarm.js";
 import { registerActivitySocket } from "./activity.js";
 import { registerInteractSocket, interact } from "./interact.js";
 import { registerChatSetting } from "./chat.js";
+import { registerPresenceSocket, refreshPresenceHud, enterBase, leaveBase } from "./presence.js";
 import { startDetails, stopDetails } from "./details.js";
 import { registerCrewSetting, crewList, saveCrew, deleteCrew } from "./crews.js";
 import { registerVoteSetting, registerVoteSocket, refreshVoteUi, onVoteUi, openVoteWindow, openVote, closeVote, clearVote, voteState, votersFor, setCrew } from "./vote.js";
@@ -18,7 +19,7 @@ Hooks.once("ready", () => {
     buildScene, syncScene, previewLevels, setLink, linkOf, linkedScenes, readHq, loadPack, clearPackCache, openConsole, rebuildWalls, applyEnvironment, upgradeScene, setMode, setAlarm, setDayNight,
     vote: { state: voteState, open: openVote, close: closeVote, clear: clearVote, window: openVoteWindow, votersFor, setCrew },
     crews: { list: crewList, save: saveCrew, remove: deleteCrew },
-    setEmblem, setActivity, interact, resetSpots,
+    setEmblem, setActivity, interact, resetSpots, enterBase, leaveBase,
     rules: { improvementLevel, levelsFor, desired },
     /** Sync every linked HQ scene now. */
     syncAll: async () => { const out = []; for (const s of linkedScenes()) out.push(await syncScene(s)); return out; },
@@ -28,7 +29,7 @@ Hooks.once("ready", () => {
   // One reconcile at start, by the primary GM only.
   if (isPrimaryGM()) for (const s of linkedScenes()) syncScene(s).catch((e) => console.error(MODULE_ID, e));
   addHudButton();
-  registerVoteSocket(); registerActivitySocket(); registerInteractSocket(); onVoteUi(refreshConsole); onVoteUi(drawHotspots); refreshVoteUi();
+  registerVoteSocket(); registerActivitySocket(); registerInteractSocket(); registerPresenceSocket(); refreshPresenceHud(); onVoteUi(refreshPresenceHud); onVoteUi(refreshConsole); onVoteUi(drawHotspots); refreshVoteUi();
   console.log(`${MODULE_ID} | ${mod.version} ready`);
 });
 
@@ -70,6 +71,15 @@ Hooks.on("updateScene", (scene, changed) => {
 });
 // With token vision on, players see a button only where they can see.
 Hooks.on("sightRefresh", () => refreshButtonVisibility());
+// Enter / Leave base: buttons and the HUD follow the player's own token.
+const presenceChanged = (tok) => {
+  if (tok.parent === canvas.scene) drawHotspots();
+  if (tok.actorId && tok.actorId === game.user.character?.id) refreshPresenceHud();
+};
+Hooks.on("createToken", presenceChanged);
+Hooks.on("deleteToken", presenceChanged);
+Hooks.on("canvasReady", () => refreshPresenceHud());
+Hooks.on("updateUser", (user, changed) => { if (user.isSelf && "character" in changed) { refreshPresenceHud(); drawHotspots(); } });
 // Padlock button labels follow their door.
 Hooks.on("updateWall", (wall, changed) => { if (wall.parent === canvas.scene && "ds" in changed && wall.flags?.[MODULE_ID]?.key) drawHotspots(); });
 for (const h of ["updateTile", "updateAmbientLight", "createScene", "deleteScene"]) Hooks.on(h, () => refreshConsole());

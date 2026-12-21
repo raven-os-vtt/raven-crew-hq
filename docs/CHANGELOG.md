@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0-alpha.1 (2026-12-21)
+
+- Enter / Leave base: a player with an assigned character presses Enter base (button at the entrance, shown even in the dark, or "Enter HQ" in the Crew Tools HUD) and their token is placed on the nearest free square at the top of the entry stairs; Leave base (same spot, or "Leave HQ" in the HUD) takes it out. Only the HQ's crew (any player if it has no crew), only their own character; done by the GM's client, so a GM must be online. GMs see the arrival point and can drag it. Pack 2.7.0 adds the arrival point.
+
 ## 1.0.0 (2026-12-21)
 
 First full release, for the V13 upgrade: the alpha.24 build unchanged. Upgradable HQ map driven by Crew Tools, facility vote and crews, power and day/night, room sound, player buttons and activities, real doors with sound sets, chat cards, token vision with fog exploration. Existing HQ scenes: run "Update map" in the HQ Map window after installing.

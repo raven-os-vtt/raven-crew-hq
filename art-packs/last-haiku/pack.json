@@ -1,7 +1,7 @@
 {
  "id": "last-haiku",
  "name": "Basement HQ",
- "version": "2.6.3",
+ "version": "2.7.0",
  "format": 2,
  "alarm": "alarm.ogg",
  "emblems": [
@@ -5749,6 +5749,24 @@
    ],
    "test": "sounds/doors/jail/test.ogg"
   }
+ },
+ "arrival": {
+  "x": 3672,
+  "y": 2952,
+  "area": [
+   2688,
+   2688,
+   1152,
+   768
+  ],
+  "avoid": [
+   [
+    3507,
+    3026,
+    236,
+    430
+   ]
+  ]
  },
  "details": [
   {

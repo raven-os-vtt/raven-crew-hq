@@ -4,17 +4,19 @@ import { linkOf, linkedScenes } from "./scene.js";
 import { voteState, visibleVotes, openVoteWindow } from "./vote.js";
 import { toggleActivity } from "./activity.js";
 import { interact, levelOk, lockDoor } from "./interact.js";
+import { canUseBase, tokenOf, arrivalOf, enterBase, leaveBase } from "./presence.js";
 
 // Small round buttons on the map (like door icons) that do something when clicked.
-const ICON = { scene: "\u21C5", hqActor: "\u25A3", back: "\u21C5", vote: "\u2713", activity: "\u266A", activityOn: "\u25A0", oneshot: "\u25B6", toggle: "\u21C4" };
+const ICON = { scene: "\u21C5", hqActor: "\u25A3", back: "\u21C5", vote: "\u2713", activity: "\u266A", activityOn: "\u25A0", oneshot: "\u25B6", toggle: "\u21C4", enter: "\u2193", leave: "\u2191", arrival: "\u2193" };
 let layer = null;
 
 /**
  * One round map button. `onDrop(x, y)` (GM only) makes it draggable: a drag saves the new spot, a plain click runs onClick.
  */
-function button({ x, y, icon, label, onClick, onDrop = null, small = false }) {
+function button({ x, y, icon, label, onClick, onDrop = null, small = false, always = false }) {
   const c = new PIXI.Container();
   c.position.set(x, y);
+  c.rhqAlways = always;   // shown even where the player's token can't see (Enter base)
   const r = Math.round(canvas.grid.size * (small ? 0.17 : 0.24));
   const bg = new PIXI.Graphics();
   const draw = (hot) => {
@@ -101,6 +103,14 @@ async function ownButtons(scene, out) {
     if (it.kind === "lock") { const d = lockDoor(scene, it); if (!d) continue; label = it.labels?.[d.ds === 2 ? 0 : 1] ?? it.label; }
     add(`int-${it.key}`, it, { icon: it.kind === "oneshot" ? "oneshot" : "toggle", label, small: true, onClick: () => interact(scene, it.key) });
   }
+  // Enter / Leave base at the arrival point. Players: Enter shows even in the dark (no token yet); Leave only where they can see.
+  const arrival = arrivalOf(scene, pack);
+  if (arrival && game.user.isGM) add("hot-arrival", arrival, { icon: "arrival", label: "Arrival point: players enter the base here", onClick: () => ui.notifications.info("Players who press Enter base arrive here. Drag to move it.") });
+  else if (arrival && game.user.character && canUseBase(scene)) {
+    const inside = tokenOf(scene, game.user.character);
+    if (inside) add("hot-arrival", arrival, { icon: "leave", label: "Leave base", onClick: () => leaveBase(scene) });
+    else add("hot-arrival", arrival, { icon: "enter", label: "Enter base", always: true, onClick: () => enterBase(scene) });
+  }
   for (const spot of pack.hotspots ?? []) {
     const k = `hot-${spot.key}`;
     if (spot.action === "scene") add(k, spot, { icon: "scene", label: spot.label, onClick: () => goToScene(scene, spot.key, spot.label) });
@@ -150,5 +160,5 @@ export async function drawHotspots() {
 export function refreshButtonVisibility() {
   if (!layer || layer.destroyed) return;
   const limit = !game.user.isGM && canvas.visibility?.tokenVision;
-  for (const b of layer.children) b.visible = !limit || canvas.visibility.testVisibility({ x: b.x, y: b.y }, { tolerance: 4 });
+  for (const b of layer.children) b.visible = !limit || b.rhqAlways || canvas.visibility.testVisibility({ x: b.x, y: b.y }, { tolerance: 4 });
 }
