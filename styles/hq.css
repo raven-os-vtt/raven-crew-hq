@@ -71,3 +71,16 @@
 .chat-message .rhq-chat-ico { flex: none; font-style: normal; color: #ff4655; font-weight: 700; }
 .chat-message .rhq-chat-toggle .rhq-chat-ico { color: #5ef6ff; }
 .chat-message .rhq-chat-oneshot .rhq-chat-ico { color: #c98d96; }
+
+/* Player console (ros kit from Interface Core; only layout bits here). */
+.ros.rhq-player .window-content { overflow: hidden; }
+.ros.ros .rhq-player-root { height: 100%; }
+.ros.ros .rhq-ptop { flex-direction: column; align-items: stretch; gap: 4px; }
+.ros.ros .rhq-pline { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.ros.ros .rhq-pline .ros-title { overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; font-size: 22px; }
+.ros.ros .rhq-vote { font: 700 14px var(--ros-head); letter-spacing: .12em; text-transform: uppercase; color: var(--ros-yellow); }
+.ros.ros .rhq-pbody { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.ros.ros .rhq-pbody .ros-hd { margin-top: 10px; }
+.ros.ros .rhq-pbody .ros-hd:first-child { margin-top: 2px; }
+.ros.ros .ros-fold .rhq-count { color: var(--ros-muted); }
+.ros.ros .rhq-pills { display: flex; gap: 4px; }

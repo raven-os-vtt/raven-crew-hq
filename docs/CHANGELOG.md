@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0-alpha.3 (2026-12-21)
+
+- Player console "RAVEN//OS — HQ" ("HQ" in the Crew Tools HUD for players): the base and crew, where your character is with Enter / Leave base, open the crew stash and your locker, built rooms and what they give you (unbuilt rooms folded), room activities with Start / Stop, the facility vote, and Effects Full / Low for this computer.
+- Effects Low (client setting "HQ map: effects on this computer"): hides and pauses the moving video effects and stops the random room sounds.
+- Now requires RAVEN//OS Interface Core 0.6.0 or newer (the console uses its ros kit).
+
 ## 1.1.0-alpha.2 (2026-12-21)
 
 - Enter / Leave base no longer need a GM online when players may create and delete their own tokens (Foundry permissions; on in our world). Otherwise it still goes through the GM.

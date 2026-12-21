@@ -1,0 +1,78 @@
+<div class="ros-root rhq-player-root">
+{{#if none}}
+  <div class="ros-pad">
+    <div class="ros-hd">No base yet</div>
+    <p class="ros-empty">There's no HQ map for your crew yet. Ask your GM.</p>
+  </div>
+{{else}}
+  <div class="ros-top rhq-ptop">
+    <div class="rhq-pline">
+      <div class="ros-title">{{hqName}}</div>
+      <span class="where">{{#if crewName}}{{crewName}} · {{/if}}Morale {{morale}}</span>
+    </div>
+    <div class="rhq-pline">
+      {{#if noChar}}<span class="where missing">No character assigned (Player Configuration)</span>{{/if}}
+      {{#if inside}}<span class="where on">● {{charName}} · in the base</span>
+        <button type="button" class="ros-btn small" data-action="leave">Leave base</button>{{/if}}
+      {{#if outside}}<span class="where">○ {{charName}} · {{sceneName}}</span>{{/if}}
+    </div>
+  </div>
+
+  {{#if vote.open}}
+    <div class="ros-banner rhq-pline">
+      <span class="rhq-vote">Facility vote open</span>
+      <span class="where">{{#if vote.hasVoted}}You've voted{{else}}You haven't voted{{/if}} · {{vote.in}} of {{vote.of}} in</span>
+    </div>
+  {{/if}}
+
+  <div class="ros-pad ros-scroll rhq-pbody">
+    {{#if crewStash}}
+      <div class="ros-hd amber">Stashes</div>
+      <div class="ros-row stash"><div class="top"><span class="nm">Crew stash <small>· {{crewStash.name}}</small></span>
+        <button type="button" class="ros-mini amber" data-action="stash" data-id="{{crewStash.id}}">Open</button></div></div>
+      {{#if locker}}<div class="ros-row stash"><div class="top"><span class="nm">Your locker <small>· {{locker.name}}</small></span>
+        <button type="button" class="ros-mini amber" data-action="stash" data-id="{{locker.id}}">Open</button></div></div>{{/if}}
+    {{else}}{{#if locker}}
+      <div class="ros-hd amber">Stashes</div>
+      <div class="ros-row stash"><div class="top"><span class="nm">Your locker <small>· {{locker.name}}</small></span>
+        <button type="button" class="ros-mini amber" data-action="stash" data-id="{{locker.id}}">Open</button></div></div>
+    {{/if}}{{/if}}
+
+    <div class="ros-hd">Your base</div>
+    {{#each built}}
+      <div class="ros-row"><div class="top"><span class="nm">{{name}}</span><span class="where on">{{state}}</span></div>
+        <span class="over note">{{now}}</span>{{#if more}}<span class="over note">{{more}}</span>{{/if}}</div>
+    {{else}}<p class="ros-empty">Nothing built yet.</p>{{/each}}
+    {{#if unbuilt.length}}
+      <button type="button" class="ros-fold" data-action="fold" aria-expanded="{{unbuiltOpen}}">{{#if unbuiltOpen}}▾{{else}}▸{{/if}} Not built yet <small class="rhq-count">{{unbuilt.length}} rooms</small></button>
+      {{#if unbuiltOpen}}
+        {{#each unbuilt}}<div class="ros-row ghost"><div class="top"><span class="nm">{{name}}</span><span class="where">If built</span></div><span class="over note">{{ifBuilt}}</span></div>{{/each}}
+        <p class="ros-note">Hold I on the HQ map to see every room.</p>
+      {{/if}}
+    {{/if}}
+
+    <div class="ros-hd cyan">Happening now</div>
+    {{#each activities}}
+      <div class="ros-row"><div class="top"><span class="nm">{{room}} <small>· {{label}}</small></span>
+        <button type="button" class="ros-mini {{#if on}}cyan{{/if}}" data-action="activity" data-key="{{key}}" data-label="{{room}} · {{label}}" aria-label="{{#if on}}Stop{{else}}Start{{/if}} {{label}}">{{#if on}}Stop{{else}}Start{{/if}}</button></div></div>
+    {{else}}<p class="ros-empty">No built room has an activity yet.</p>{{/each}}
+    <p class="ros-note">Starts or stops the sound in that room for everyone.</p>
+
+    <div class="ros-hd">This computer</div>
+    <div class="rhq-pline"><span>Effects</span>
+      <span class="rhq-pills">
+        <button type="button" class="ros-pill {{#unless low}}on{{/unless}}" data-action="effects" data-value="full" aria-pressed="{{#unless low}}true{{else}}false{{/unless}}">Full</button>
+        <button type="button" class="ros-pill {{#if low}}on{{/if}}" data-action="effects" data-value="low" aria-pressed="{{#if low}}true{{else}}false{{/if}}">Low</button>
+      </span></div>
+    <p class="ros-note">{{#if low}}Low: no moving video effects and no random room sounds, on this computer only.{{else}}Full: moving video effects and random room sounds.{{/if}}</p>
+  </div>
+
+  <div class="ros-bottom">
+    {{#if primaryEnter}}<button type="button" class="ros-btn gear" data-action="enter">Enter base</button>{{/if}}
+    {{#if primaryVote}}<button type="button" class="ros-btn gear" data-action="vote">Vote</button>{{/if}}
+    {{#if inside}}<button type="button" class="ros-btn set" data-action="show">Show me</button>{{/if}}
+    {{#if vote}}{{#unless primaryVote}}<button type="button" class="ros-btn" data-action="vote">{{#if vote.closed}}Vote result{{else}}Vote{{/if}}</button>{{/unless}}{{/if}}
+    <span class="ros-status">{{status}}</span>
+  </div>
+{{/if}}
+</div>

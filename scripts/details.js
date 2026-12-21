@@ -1,6 +1,7 @@
 import { MODULE_ID } from "./rules.js";
 import { loadPack } from "./pack.js";
 import { linkOf, modeOf } from "./scene.js";
+import { lowEffects } from "./player.js";
 
 // Now and then a room plays one of its small sounds (a pipe knock, the espresso machine, a cell door).
 // Each player's own client decides when, and only while one of their tokens is in that room. No GM involved.
@@ -26,7 +27,7 @@ export async function startDetails() {
       timers.push(setTimeout(() => { play(); next(); }, wait));
     };
     const play = () => {
-      if (canvas.scene !== scene || game.audio.locked) return;
+      if (canvas.scene !== scene || game.audio.locked || lowEffects()) return;
       const f = scene.flags[MODULE_ID] ?? {};
       if (modeOf(scene) === "blackout") return;
       const level = d.source ? (f.levels?.[d.source] ?? 0) : 0;
