@@ -41,7 +41,7 @@ export function effectTile(t) {
   if (video instanceof HTMLVideoElement && video.paused) video.play().catch(() => {});
 }
 
-/** The player's own stashes at this base: every container on the HQ map that they own (Kieran: any stash they own on the map). */
+/** The player's own stashes at this base: every container on the HQ map that they own (Lawless: any stash they own on the map). */
 function stashesOf(scene, user, hqActorId) {
   const out = new Map();
   for (const t of scene.tokens) {

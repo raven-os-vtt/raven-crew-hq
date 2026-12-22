@@ -46,7 +46,7 @@ INFO={'evidenceWall':['Lawmen and Medias: +2 to investigation skills (Criminolog
  'workshop':['A Tech using Maker specialties here banks the same time toward a second project.','And toward a third project as well.'],
  'workstation':["One of the Exec's Team Members becomes a full crew member who earns IP and pay.",'That Team Member stays loyal no matter what, unless the Exec betrays them.'],
  'utility':['Boiler, power and laundry. Always here.'],'entry':['The way in, and the stairs up to the apartments.'],'stash':['Personal lockers and the crew stash.']}
-# Morale Boost level -> art stage (Open: Kieran to confirm)
+# Morale Boost level -> art stage (Open: Lawless to confirm)
 STAGES=[(0,0),(1,1),(2,2),(3,4),(5,7),(8,None)]
 tiles=[]; lights=[]
 def rectpx(key): _,x,y,w,h=ROOMS[key]; return [px(x),px(y),px(w),px(h)]
@@ -324,7 +324,7 @@ cold='#9fb4c8'
 A=lambda t,s=5,i=6:{'type':t,'speed':s,'intensity':i}
 fl=A('torch',5,6); pulse=lambda s=5,i=7:A('pulse',s,i)
 for key,(cat,x,y,w,h) in ROOMS.items():
-    pass  # unbuilt rooms stay dark and unlit (Kieran, 2026-12-19)
+    pass  # unbuilt rooms stay dark and unlit (Lawless, 2026-12-19)
 # colour, built spots, then upgraded extras [(x,y,colour,animation,dim,bright,alpha)]
 MOOD={'workshop':('#ffb060',[(2.2,2.2),(5.8,2.2)],[(5.3,2.9,'#ffd27a',A('torch',8,9),5,2,0.7)]),
  'medbay':('#8fe6dc',[(2.3,2.6),(5.6,2.6)],[(6.6,1.1,'#40d0ff',pulse(4,8),5,2,0.7)]),
@@ -364,7 +364,7 @@ ENV={'workshop':('Tech-Workshop-v1',['00-Bare-Concrete','01-Bench-Idle','02-Shop
  'garage':('Garage-v1',['00-Empty-Shell','01-Parking-Bays','02-Service-Bay']),'trainingArea':('Dojo-v1',['00-Bare-Room','01-Tatami','02-Maple-Dojo']),
  'evidenceWall':('Evidence-Room-v1',['00-Empty-Archive','01-Reporters-Desk','02-Analysis-Suite']),'lounge':('Fixers-Lounge-v1',['00-Concrete-Shell','01-Back-Room','02-Private-Lounge']),
  'studio':('Broadcast-Studio-v1',['00-Empty-Stage','01-Rehearsal-Room','02-Broadcast-Suite']),'lockup':('Lockup-v1',['00-Bare-Concrete','01-Single-Cell','02-Three-Cells']),
- 'ops':('Common-Hall-v1',['00-Abandoned','01-First-Night','02-Hangout','03-Open-Bar']),   # capped at Open Bar: Kieran disliked the kitchen loops (04, 05)
+ 'ops':('Common-Hall-v1',['00-Abandoned','01-First-Night','02-Hangout','03-Open-Bar']),   # capped at Open Bar: Lawless disliked the kitchen loops (04, 05)
  'utility':('Utility-Room-v1',['02-Boiler-Running']),'entry':('Security-Entrance-v1',['00-Sealed']),'stash':('Storage-Cage-v1',['00-Quiet-Cage'])}
 def aud(folder,stem,name):
     if AUDIO_SRC:
@@ -372,7 +372,7 @@ def aud(folder,stem,name):
         shutil.copyfile(f'{AUDIO_SRC}/{folder}/{stem}.ogg',AOUT+name)
         shutil.copyfile(f'{AUDIO_SRC}/{folder}/Credits.txt',AOUT+f'credits/{folder}.txt')
     return 'audio/'+name
-sounds=[]; SV=0.3   # backgrounds are a quiet bed (Kieran: louder they just read as static)
+sounds=[]; SV=0.3   # backgrounds are a quiet bed (Lawless: louder they just read as static)
 for key,(folder,stems) in ENV.items():
     cat,x,y,w,h=ROOMS[key]
     rad=round(math.hypot(w,h)/2*2+1.5,1)            # metres (2 m per square): the whole room, plus a little out of an open door
@@ -533,7 +533,7 @@ hot=[{'key':'stairs','x':px(exx+5.65)+px(1.55)//2,'y':px(exy+2.3)+int(0.45*S),'a
 # free square in, and the stairwell below the blast door to keep out of. Art: entry tile px.
 ARRIVAL={'x':px(nx_)+984,'y':px(ny_)+264,'area':[px(nx_),px(ny_),px(8),px(R)],'avoid':[[px(nx_)+819,px(ny_)+338,236,430]]}
 
-# Button spots Kieran set by dragging on the test copy (2026-12-20): scene px of the button centre, by key
+# Button spots Lawless set by dragging on the test copy (2026-12-20): scene px of the button centre, by key
 # (act-<activity>, int-<interactable>, hot-<hotspot>). They win over the positions worked out above.
 SPOTS={"act-garage":[123,1648],"act-lockup":[2308,2873],"act-lounge":[3780,2073],"act-medbay":[2797,680],"act-studio":[1790,3039],"act-utility":[928,2852],"act-workshop":[663,471],"act-workstation":[2104,464],"hot-stairs":[3627,3264],"hot-stash":[1923,2405],"int-applause":[1531,3235],"int-arcade":[2465,1156],"int-archery":[878,2466],"int-bar":[1517,1672],"int-camera":[2787,1523],"int-cheers":[1603,1857],"int-cigar":[3031,1979],"int-cryo":[3498,278],"int-datarun":[1794,137],"int-deal":[3463,2357],"int-drill":[219,402],"int-grinder":[403,213],"int-jackin":[1651,280],"int-katana":[687,1826],"int-knock":[3726,3086],"int-lift":[658,1254],"int-news":[1442,2890],"int-onair":[1502,2992],"int-padlock":[2437,2468],"int-pharma":[3759,464],"int-pingpong":[2285,1766],"int-pool":[2259,1285],"int-pool-pocket":[2266,1055],"int-press":[1020,436],"int-sink":[1014,2934],"int-spar":[291,2048],"int-surgery":[3181,272],"int-tape":[3036,1238],"int-tv":[1630,1070],"int-weld":[1038,139],"int-whiskey":[3581,1836],"int-wrench":[695,1077]}
 for _pre,_lst in (('act-',activities),('int-',interactables),('hot-',hot)):

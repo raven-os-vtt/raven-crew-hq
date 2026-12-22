@@ -11,7 +11,7 @@ Full release: the 1.1.0-alpha.6 build. New since 1.0.0:
 
 ## 1.1.0-alpha.6 (2026-12-21)
 
-- The separate "Enter HQ" / "Leave HQ" button in the Crew Tools HUD is gone (Kieran): players enter and leave from the "HQ" button's console, or at the entrance on the map.
+- The separate "Enter HQ" / "Leave HQ" button in the Crew Tools HUD is gone (Lawless): players enter and leave from the "HQ" button's console, or at the entrance on the map.
 
 ## 1.1.0-alpha.5 (2026-12-21)
 
@@ -20,7 +20,7 @@ Full release: the 1.1.0-alpha.6 build. New since 1.0.0:
 ## 1.1.0-alpha.4 (2026-12-21)
 
 - The HQ Map and vote windows use Interface Core's ros kit too (same look; buttons, headings, footer from the kit). Our stylesheet now loads unlayered, so all HQ windows hold up next to Pneuma Visual Tools' window skin.
-- Player console: Stashes lists the crew stash and every container on the HQ map that you own (Kieran). Leave base is purple.
+- Player console: Stashes lists the crew stash and every container on the HQ map that you own (Lawless). Leave base is purple.
 
 ## 1.1.0-alpha.3 (2026-12-21)
 
@@ -42,7 +42,7 @@ First full release, for the V13 upgrade: the alpha.24 build unchanged. Upgradabl
 
 ## 1.0.0-alpha.24 (2026-12-21)
 
-- New HQ maps start with token vision and fog exploration on (Kieran): players see what their token sees, and places they've been stay visible but dimmed. Existing maps keep their own setting (Scene → Vision). Pack 2.6.3.
+- New HQ maps start with token vision and fog exploration on (Lawless): players see what their token sees, and places they've been stay visible but dimmed. Existing maps keep their own setting (Scene → Vision). Pack 2.6.3.
 
 ## 1.0.0-alpha.23 (2026-12-21)
 
@@ -54,7 +54,7 @@ First full release, for the V13 upgrade: the alpha.24 build unchanged. Upgradabl
 
 ## 1.0.0-alpha.21 (2026-12-20)
 
-- Map buttons: the positions Kieran set by dragging are now the defaults (42 buttons). Pack 2.6.2.
+- Map buttons: the positions Lawless set by dragging are now the defaults (42 buttons). Pack 2.6.2.
 
 ## 1.0.0-alpha.20 (2026-12-20)
 

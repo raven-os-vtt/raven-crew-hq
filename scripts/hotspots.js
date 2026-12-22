@@ -29,7 +29,7 @@ function button({ x, y, icon, label, onClick, onDrop = null, small = false, alwa
   const tip = new PIXI.Text(onDrop ? `${label} (drag to move)` : label, { fontFamily: "Signika, Arial", fontSize: Math.max(18, r * 0.75), fill: 0xeafcff, stroke: 0x000000, strokeThickness: 4 });
   tip.anchor.set(0.5, 1); tip.position.set(0, -r - 6); tip.visible = false;
   c.addChild(bg, glyph, tip);
-  // Faint until the mouse is over it, so the art shows through (Kieran: slightly more transparent).
+  // Faint until the mouse is over it, so the art shows through (Lawless: slightly more transparent).
   const IDLE = 0.45;
   c.alpha = IDLE;
   c.eventMode = "static"; c.cursor = "pointer"; c.hitArea = new PIXI.Circle(0, 0, r + 4);
