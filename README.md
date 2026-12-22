@@ -2,6 +2,8 @@
 
 An upgradable headquarters map for **Cyberpunk RED** (RED-Core) on **Foundry VTT V13**, built on top of **Pneuma's Crew Tools**. Crew Tools keeps the HQ's books; this module draws them. As facilities are built, upgraded or removed in Crew Tools, the map changes: rooms fill in, lights come on, doors unlock. It only reads Crew Tools data and never writes it.
 
+<img src=".github/images/hq-extension-map.png" alt="An HQ map with some rooms built and lit, others still dark and locked" width="49%"> <img src=".github/images/hq-extension-player-window.png" alt="The player HQ window: stashes, built rooms, activities" width="49%">
+
 ## What it does
 
 - **A map that follows the HQ:** one picture per room and facility level, with lights, moving effects and boarded-up doors for rooms not built yet. Hallways and the ops floor improve with Morale Boost.
