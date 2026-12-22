@@ -137,7 +137,7 @@ export function addPlayerHudButton() {
   if (game.user.isGM) return;
   const shortcuts = game.modules.get("pneuma-crewtools")?.api?.hudShortcuts;
   if (!shortcuts?.register || hudBtn) return;
-  hudBtn = document.createElement("button"); hudBtn.type = "button"; hudBtn.className = "rhq-hudbtn"; hudBtn.textContent = "HQ"; hudBtn.title = "Your base: RAVEN//OS — HQ";
+  hudBtn = document.createElement("button"); hudBtn.type = "button"; hudBtn.className = "rhq-hudbtn"; hudBtn.textContent = "HQ"; hudBtn.title = "Your base: enter or leave, stashes, rooms (RAVEN//OS — HQ)";
   hudBtn.addEventListener("click", (ev) => { ev.preventDefault(); openPlayerConsole(); });
   try { shortcuts.register(`${MODULE_ID}-player`, hudBtn, { after: MODULE_ID }); } catch (err) { console.warn(MODULE_ID, err); }
 }

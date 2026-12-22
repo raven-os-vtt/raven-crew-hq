@@ -8,7 +8,7 @@ import { applyAlarm } from "./alarm.js";
 import { registerActivitySocket } from "./activity.js";
 import { registerInteractSocket, interact } from "./interact.js";
 import { registerChatSetting } from "./chat.js";
-import { registerPresenceSocket, refreshPresenceHud, enterBase, leaveBase } from "./presence.js";
+import { registerPresenceSocket, enterBase, leaveBase } from "./presence.js";
 import { registerEffectsSetting, applyEffects, effectTile, openPlayerConsole, refreshPlayerConsole, addPlayerHudButton } from "./player.js";
 import { startDetails, stopDetails } from "./details.js";
 import { registerCrewSetting, crewList, saveCrew, deleteCrew } from "./crews.js";
@@ -38,7 +38,7 @@ Hooks.once("ready", () => {
   // One reconcile at start, by the primary GM only.
   if (isPrimaryGM()) for (const s of linkedScenes()) syncScene(s).catch((e) => console.error(MODULE_ID, e));
   addHudButton();
-  registerVoteSocket(); registerActivitySocket(); registerInteractSocket(); registerPresenceSocket(); refreshPresenceHud(); addPlayerHudButton(); onVoteUi(refreshPresenceHud); onVoteUi(refreshPlayerConsole); onVoteUi(refreshConsole); onVoteUi(drawHotspots); refreshVoteUi();
+  registerVoteSocket(); registerActivitySocket(); registerInteractSocket(); registerPresenceSocket(); addPlayerHudButton(); onVoteUi(refreshPlayerConsole); onVoteUi(refreshConsole); onVoteUi(drawHotspots); refreshVoteUi();
   console.log(`${MODULE_ID} | ${mod.version} ready`);
 });
 
@@ -89,14 +89,14 @@ Hooks.on("sightRefresh", () => refreshButtonVisibility());
 // Enter / Leave base: buttons and the HUD follow the player's own token.
 const presenceChanged = (tok) => {
   if (tok.parent === canvas.scene) drawHotspots();
-  if (tok.actorId && tok.actorId === game.user.character?.id) { refreshPresenceHud(); refreshPlayerConsole(); }
+  if (tok.actorId && tok.actorId === game.user.character?.id) { refreshPlayerConsole(); }
 };
 Hooks.on("createToken", presenceChanged);
 Hooks.on("deleteToken", presenceChanged);
-Hooks.on("canvasReady", () => { refreshPresenceHud(); applyEffects(); refreshPlayerConsole(); });
+Hooks.on("canvasReady", () => { applyEffects(); refreshPlayerConsole(); });
 // Effects on this computer: video effect tiles hidden and paused when set to Low.
 Hooks.on("refreshTile", (t) => effectTile(t));
-Hooks.on("updateUser", (user, changed) => { if (user.isSelf && "character" in changed) { refreshPresenceHud(); drawHotspots(); refreshPlayerConsole(); } });
+Hooks.on("updateUser", (user, changed) => { if (user.isSelf && "character" in changed) { drawHotspots(); refreshPlayerConsole(); } });
 // Padlock button labels follow their door.
 Hooks.on("updateWall", (wall, changed) => { if (wall.parent === canvas.scene && "ds" in changed && wall.flags?.[MODULE_ID]?.key) drawHotspots(); });
 for (const h of ["updateTile", "updateAmbientLight", "createScene", "deleteScene"]) Hooks.on(h, () => refreshConsole());

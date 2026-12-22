@@ -119,20 +119,3 @@ export function registerPresenceSocket() {
     } catch (err) { console.error(MODULE_ID, "enter/leave", err); }
   });
 }
-
-// "Enter HQ" / "Leave HQ" in the Crew Tools HUD for players, from any scene.
-let hudBtn = null;
-export function refreshPresenceHud() {
-  const shortcuts = game.modules.get("pneuma-crewtools")?.api?.hudShortcuts;
-  if (!shortcuts?.register || game.user.isGM) return;
-  const scene = myBase(), actor = game.user.character;
-  if (!scene || !actor) { if (hudBtn) { try { shortcuts.unregister(`${MODULE_ID}-presence`); } catch { /* fine */ } hudBtn = null; } return; }
-  if (!hudBtn) {
-    hudBtn = document.createElement("button"); hudBtn.type = "button"; hudBtn.className = "rhq-hudbtn presence";
-    hudBtn.addEventListener("click", (ev) => { ev.preventDefault(); const s = myBase(); if (!s) return; tokenOf(s, game.user.character) ? leaveBase(s) : enterBase(s); });
-  }
-  const inside = Boolean(tokenOf(scene, actor));
-  hudBtn.textContent = inside ? "Leave HQ" : "Enter HQ";
-  hudBtn.title = inside ? `Take ${actor.name} out of the base` : `Put ${actor.name} in the base, at the entrance`;
-  try { shortcuts.register(`${MODULE_ID}-presence`, hudBtn, { after: MODULE_ID }); } catch (err) { console.warn(MODULE_ID, err); }
-}

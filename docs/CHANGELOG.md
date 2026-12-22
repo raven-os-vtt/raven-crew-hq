@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0-alpha.6 (2026-12-21)
+
+- The separate "Enter HQ" / "Leave HQ" button in the Crew Tools HUD is gone (Kieran): players enter and leave from the "HQ" button's console, or at the entrance on the map.
+
 ## 1.1.0-alpha.5 (2026-12-21)
 
 - Crew Tools check: at start-up the GM gets one plain warning if Crew Tools' HQ data no longer looks the way this module reads it (API call, headquarters and improvement shape, the Headquarters journal that triggers syncing); the HQ Map window shows it as a banner. `api.crewToolsCheck()`.
