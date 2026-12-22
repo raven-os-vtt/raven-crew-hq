@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 (2026-12-21)
+
+Full release: the 1.1.0-alpha.6 build. New since 1.0.0:
+- Enter / Leave base for players (from the HQ window or at the entrance; no GM needed when players may create and delete their own tokens; never a second token).
+- Player window "RAVEN//OS — HQ" (the "HQ" button in the Crew Tools HUD): base and crew, Enter / Leave, your stashes, built rooms, activities, the vote, Effects Full / Low.
+- All HQ windows use RAVEN//OS Interface Core's look. **Now requires Interface Core 0.6.0 or newer.**
+- Crew Tools check: the GM is warned at start-up if Crew Tools' HQ data changes shape.
+- Pack 2.7.0 (arrival point). Existing HQ maps: run "Update map" in the HQ Map window after updating.
+
 ## 1.1.0-alpha.6 (2026-12-21)
 
 - The separate "Enter HQ" / "Leave HQ" button in the Crew Tools HUD is gone (Kieran): players enter and leave from the "HQ" button's console, or at the entrance on the map.
