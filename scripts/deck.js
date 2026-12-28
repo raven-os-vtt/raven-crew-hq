@@ -7,7 +7,7 @@ import { MODULE_ID } from "./rules.js";
 
 const CORE = "raven-os-interface-core", FILE = "styles/hq-deck.css";
 /** Bumped with every change to the stylesheet, so no browser keeps an old copy. */
-const BUILD = "1";
+const BUILD = "2";
 export const deckOn = () => !!game.modules.get(CORE)?.api?.deck?.on;
 export function deckStyle(doc = globalThis.document) {
   if (!deckOn() || !doc?.head || doc.head.querySelector(`link[data-raven-hq="${FILE}"]`)) return;
