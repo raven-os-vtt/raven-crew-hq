@@ -2,7 +2,7 @@
 {{#if none}}<header class="rhd-top"><div><h1>No base yet</h1><p>There's no HQ map for your crew yet. Ask your GM.</p></div></header>
 {{else}}
   <header class="rhd-top"><div><h1>{{hqName}}</h1><p>{{#if crewName}}{{crewName}} · {{/if}}Morale {{morale}}</p></div>
-    <div class="rhd-me">{{#if noChar}}<span class="rhd-fact red">No character assigned (Player Configuration)</span>{{/if}}{{#if inside}}<span class="rhd-fact green"><i></i>{{charName}} is in the base</span><button type="button" class="ros-btn purple rhd-b" data-action="leave">Leave base</button>{{/if}}{{#if outside}}<span class="rhd-fact"><i></i>{{charName}} is out{{#if sceneName}}: {{sceneName}}{{/if}}</span>{{/if}}</div></header>
+    <div class="rhd-me">{{#if noChar}}<span class="rhd-fact red">No character assigned (Player Configuration)</span>{{/if}}{{#if inside}}<span class="rhd-fact green"><i></i>{{charName}} is in the base</span><button type="button" class="ros-btn purple rhd-b" data-action="leave">Leave base</button>{{/if}}{{#if outside}}<span class="rhd-fact"><i></i>{{charName}} is not in the base</span>{{/if}}</div></header>
   <div class="rhd-body ros-scroll rhq-pbody">
     {{#if vote.open}}<div class="rhd-note {{#if vote.hasVoted}}{{else}}yellow{{/if}}"><i class="fa-solid fa-square-poll-vertical" aria-hidden="true"></i><span><b>What should the crew buy next?</b> {{#if vote.hasVoted}}You've voted{{else}}You haven't voted yet{{/if}}. {{vote.in}} of {{vote.of}} are in.</span></div>{{/if}}
     <div class="rhd-grid">
