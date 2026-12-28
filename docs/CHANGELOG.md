@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.1 (2026-12-28, Deck polish, branch `deck`, not released)
+- Deck: that Start and Stop are heard by everyone stands above the buttons.
+
 ## 1.2.0 (2026-12-28, Deck 04, branch `deck`, not released)
 - **Deck pages** for the GM's HQ Map window, the player's HQ window and the facility vote: what needs somebody first (an open vote, a missing crew, a problem with the map), then cards beside each other, one column when it is narrow. Every control of the Classic windows is there (tested). Classic, the map, the rules and the saved data are unchanged.
 
