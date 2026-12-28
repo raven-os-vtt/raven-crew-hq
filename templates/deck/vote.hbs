@@ -1,0 +1,14 @@
+<div class="ros-root rhq-root rhq-deck">
+  <header class="rhd-top"><div>{{#if none}}<h1>No vote right now</h1><p>When the GM opens a facility vote, it shows up here.</p>{{/if}}{{#if open}}<h1>What should the crew buy next?</h1><p>{{hqName}} · {{votedCount}} of {{eligibleCount}} votes are in</p>{{/if}}{{#if closed}}<h1>The crew's choice</h1><p>{{hqName}} · {{ballotCount}} ballot(s)</p>{{/if}}</div></header>
+  <div class="rhq-body rhd-body ros-scroll">
+    {{#if open}}
+      {{#if eligible}}<p class="rhq-note">Pick a first choice (2 points) and, if you like, a second (1 point). The result is advice for the crew, not a purchase.</p>{{else}}<p class="rhq-note">{{#if isGM}}GMs don't vote.{{else}}You aren't on the voter list for this vote. It's for this headquarters' crew.{{/if}}</p>{{/if}}
+      <section class="rhd-card">{{#each choices}}<div class="rhq-row {{#if isFirst}}first{{/if}}{{#if isSecond}} second{{/if}}"><span class="nm">{{label}}</span>{{#if ../eligible}}<span class="rhd-seg small" role="group" aria-label="Your choice for {{label}}"><button type="button" class="{{#if isFirst}}on yellow{{/if}}" data-action="pick" data-rank="first" data-id="{{id}}" aria-pressed="{{isFirst}}">1st</button><button type="button" class="{{#if isSecond}}on{{/if}}" data-action="pick" data-rank="second" data-id="{{id}}" aria-pressed="{{isSecond}}">2nd</button></span>{{/if}}</div>{{/each}}</section>
+      {{#if eligible}}<p class="rhq-note priv"><i class="fa-solid fa-lock" aria-hidden="true"></i> Private: nobody sees how you voted.</p>{{/if}}
+      <p class="rhq-note">{{#if voted.length}}Voted: {{#each voted}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}. {{/if}}{{#if waitingOn.length}}Waiting on: {{#each waitingOn}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}</p>
+    {{/if}}
+    {{#if closed}}<p class="rhq-note">First choice 2 points, second choice 1. Advice only: the GM buys in Crew Tools.</p>
+      <section class="rhd-card">{{#each results}}<div class="rhq-row {{#if tied}}on{{/if}}"><span class="nm">{{label}}</span><span class="st {{#if tied}}good{{/if}}">{{points}} pts{{#if winner}} · top choice{{else}}{{#if tied}} · tied{{/if}}{{/if}}</span></div>{{/each}}</section>{{/if}}
+  </div>
+  <footer class="ros-bottom rhd-foot">{{#if open}}{{#if eligible}}<button type="button" class="ros-btn gear" data-action="cast" {{#unless canCast}}disabled{{/unless}}>{{#if hasVoted}}Change vote{{else}}Cast vote{{/if}}</button>{{/if}}{{/if}}<span class="ros-status" role="status">{{status}}</span></footer>
+</div>

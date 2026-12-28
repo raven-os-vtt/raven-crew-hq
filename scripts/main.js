@@ -1,3 +1,4 @@
+import { deckStyle } from "./deck.js";
 import { MODULE_ID, improvementLevel, levelsFor, desired } from "./rules.js";
 import { loadPack, clearPackCache } from "./pack.js";
 import { crewToolsCheck, setEmblem, setActivity, resetSpots, upgradeScene, setMode, setAlarm, setDayNight, onWorldTime, rebuildWalls, applyEnvironment, buildScene, syncScene, previewLevels, setLink, linkOf, linkedScenes, readHq, isPrimaryGM, onHqPageChange } from "./scene.js";
@@ -100,3 +101,7 @@ Hooks.on("updateUser", (user, changed) => { if (user.isSelf && "character" in ch
 // Padlock button labels follow their door.
 Hooks.on("updateWall", (wall, changed) => { if (wall.parent === canvas.scene && "ds" in changed && wall.flags?.[MODULE_ID]?.key) drawHotspots(); });
 for (const h of ["updateTile", "updateAmbientLight", "createScene", "deleteScene"]) Hooks.on(h, () => refreshConsole());
+
+// Deck (Interface Core 0.21+): its stylesheet before the first window opens, and the Classic pages at once when Deck gives up.
+Hooks.once("ready", () => deckStyle());
+Hooks.on("raven-os-interface-core.deckStopped", () => { refreshConsole(); refreshVoteUi(); refreshPlayerConsole(); });

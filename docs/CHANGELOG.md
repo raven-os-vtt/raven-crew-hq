@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0 (2026-12-28, Deck 04, branch `deck`, not released)
+- **Deck pages** for the GM's HQ Map window, the player's HQ window and the facility vote: what needs somebody first (an open vote, a missing crew, a problem with the map), then cards beside each other, one column when it is narrow. Every control of the Classic windows is there (tested). Classic, the map, the rules and the saved data are unchanged.
+
 ## 1.1.0 (2026-12-21)
 
 Full release: the 1.1.0-alpha.6 build. New since 1.0.0:

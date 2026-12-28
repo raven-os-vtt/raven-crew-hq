@@ -1,0 +1,28 @@
+<div class="ros-root rhq-player-root rhq-deck">
+{{#if none}}<header class="rhd-top"><div><h1>No base yet</h1><p>There's no HQ map for your crew yet. Ask your GM.</p></div></header>
+{{else}}
+  <header class="rhd-top"><div><h1>{{hqName}}</h1><p>{{#if crewName}}{{crewName}} · {{/if}}Morale {{morale}}</p></div>
+    <div class="rhd-me">{{#if noChar}}<span class="rhd-fact red">No character assigned (Player Configuration)</span>{{/if}}{{#if inside}}<span class="rhd-fact green"><i></i>{{charName}} is in the base</span><button type="button" class="ros-btn purple rhd-b" data-action="leave">Leave base</button>{{/if}}{{#if outside}}<span class="rhd-fact"><i></i>{{charName}} is out{{#if sceneName}}: {{sceneName}}{{/if}}</span>{{/if}}</div></header>
+  <div class="rhd-body ros-scroll rhq-pbody">
+    {{#if vote.open}}<div class="rhd-note {{#if vote.hasVoted}}{{else}}yellow{{/if}}"><i class="fa-solid fa-square-poll-vertical" aria-hidden="true"></i><span><b>What should the crew buy next?</b> {{#if vote.hasVoted}}You've voted{{else}}You haven't voted yet{{/if}}. {{vote.in}} of {{vote.of}} are in.</span></div>{{/if}}
+    <div class="rhd-grid">
+      <section class="rhd-card rhd-rooms"><h2>Rooms</h2>
+        {{#each built}}<div class="rhd-room"><b>{{name}}</b><span class="rhd-fact green">{{state}}</span><p>{{now}}{{#if more}} {{more}}{{/if}}</p></div>{{else}}<p class="ros-empty">Nothing built yet.</p>{{/each}}
+        {{#if unbuilt.length}}<button type="button" class="ros-fold" data-action="fold" aria-expanded="{{unbuiltOpen}}"><i class="fa-solid fa-chevron-{{#if unbuiltOpen}}down{{else}}right{{/if}}" aria-hidden="true"></i> Not built yet <small class="rhq-count">{{unbuilt.length}} rooms</small></button>
+        {{#if unbuiltOpen}}{{#each unbuilt}}<div class="rhd-room ghost"><b>{{name}}</b><span class="rhd-fact">If built</span><p>{{ifBuilt}}</p></div>{{/each}}{{/if}}{{/if}}
+        <p class="ros-note">Hold I on the HQ map to see every room.</p></section>
+      {{#if anyStash}}<section class="rhd-card amber"><h2>Storage</h2>
+        {{#if crewStash}}<div class="rhq-row"><span class="nm">{{crewStash.name}} <small>the crew's</small></span><button type="button" class="ros-btn amber rhd-b" data-action="stash" data-id="{{crewStash.id}}">Open</button></div>{{/if}}
+        {{#each own}}<div class="rhq-row"><span class="nm">{{name}} <small>yours</small></span><button type="button" class="ros-btn amber rhd-b" data-action="stash" data-id="{{id}}">Open</button></div>{{/each}}</section>{{/if}}
+      <section class="rhd-card"><h2>Happening now</h2>
+        {{#each activities}}<div class="rhq-row {{#if on}}on{{/if}}"><span class="nm">{{room}} <small>{{label}}</small></span>{{#if on}}<span class="rhd-fact green"><i></i>On</span>{{/if}}<button type="button" class="ros-btn {{#if on}}{{else}}cyan{{/if}} rhd-b" data-action="activity" data-key="{{key}}" data-label="{{room}} · {{label}}" aria-label="{{#if on}}Stop{{else}}Start{{/if}} {{label}}">{{#if on}}Stop{{else}}Start{{/if}}</button></div>{{else}}<p class="ros-empty">No built room has an activity yet.</p>{{/each}}
+        <p class="ros-note">Starts or stops the sound in that room for everyone.</p></section>
+      <section class="rhd-card"><h2>Effects on this computer</h2>
+        <div class="rhd-seg" role="group" aria-label="Effects"><button type="button" class="{{#unless low}}on{{/unless}}" data-action="effects" data-value="full" aria-pressed="{{#unless low}}true{{else}}false{{/unless}}">Full</button><button type="button" class="{{#if low}}on{{/if}}" data-action="effects" data-value="low" aria-pressed="{{#if low}}true{{else}}false{{/if}}">Low</button></div>
+        <p class="ros-note">{{#if low}}Low: no moving video effects and no random room sounds, on this computer only.{{else}}Full: moving video effects and random room sounds.{{/if}}</p></section>
+    </div>
+  </div>
+  <footer class="ros-bottom rhd-foot">{{#if primaryEnter}}<button type="button" class="ros-btn gear" data-action="enter">Enter base</button>{{/if}}{{#if primaryVote}}<button type="button" class="ros-btn gear" data-action="vote">Vote</button>{{/if}}
+    {{#if inside}}<button type="button" class="ros-btn cyan rhd-b" data-action="show">Show me on the map</button>{{/if}}{{#if vote}}{{#unless primaryVote}}<button type="button" class="ros-btn cyan rhd-b" data-action="vote">{{#if vote.closed}}Vote result{{else}}{{#if vote.hasVoted}}Change your vote{{else}}Vote{{/if}}{{/if}}</button>{{/unless}}{{/if}}<span class="ros-status">{{status}}</span></footer>
+{{/if}}
+</div>

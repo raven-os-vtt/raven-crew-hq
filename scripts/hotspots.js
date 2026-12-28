@@ -1,3 +1,4 @@
+import { dressed } from "./deck.js";
 import { MODULE_ID } from "./rules.js";
 import { loadPack } from "./pack.js";
 import { linkOf, linkedScenes } from "./scene.js";
@@ -56,9 +57,9 @@ function button({ x, y, icon, label, onClick, onDrop = null, small = false, alwa
 
 async function confirmGo(target, title) {
   const name = foundry.utils.escapeHTML(target.navName || target.name);
-  const go = await foundry.applications.api.DialogV2.confirm({
+  const go = await foundry.applications.api.DialogV2.confirm(dressed({
     window: { title }, content: `<p>Go to <strong>${name}</strong>?</p>`, rejectClose: false,
-  });
+  }));
   if (go) await target.view();
 }
 

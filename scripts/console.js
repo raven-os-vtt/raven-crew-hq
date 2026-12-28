@@ -1,3 +1,4 @@
+import { deckPart, deckStyle, dressed } from "./deck.js";
 import { MODULE_ID, levelsFor, packSources } from "./rules.js";
 import { loadPack } from "./pack.js";
 import { voteState, candidateChoices, openVote, closeVote, clearVote, openVoteWindow, votersFor, setCrew, playerAccounts, suggestedVoters } from "./vote.js";
@@ -30,6 +31,7 @@ export class HqConsole extends HandlebarsApplicationMixin(ApplicationV2) {
     },
   };
   static PARTS = { main: { template: `modules/${MODULE_ID}/templates/console.hbs` } };
+  _configureRenderParts(options) { return deckPart(super._configureRenderParts(options), "console", [".rhd-body"]); }
 
   ui = { status: "", busy: false, sceneId: null, crewEdit: null };
 
@@ -90,6 +92,7 @@ export class HqConsole extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   _onRender() {
+    deckStyle(this.element?.ownerDocument);
     this.element.querySelector("select[data-map]")?.addEventListener("change", (ev) => { this.ui.sceneId = ev.target.value; this.ui.status = ""; this.render(); });
     this.element.querySelector("select[data-crew-pick]")?.addEventListener("change", (ev) => this.#run(async () => {
       await setCrew(linkOf(this.scene).hqActorId, ev.target.value || null);
@@ -188,7 +191,7 @@ export class HqConsole extends HandlebarsApplicationMixin(ApplicationV2) {
   static #crewDelete() {
     return this.#run(async () => {
       const crew = getCrew(this.ui.crewEdit?.id); if (!crew) return "";
-      const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "Delete crew" }, content: `<p>Delete the crew <strong>${foundry.utils.escapeHTML(crew.name)}</strong>? Headquarters using it will have no crew.</p>`, rejectClose: false });
+      const ok = await foundry.applications.api.DialogV2.confirm(dressed({ window: { title: "Delete crew" }, content: `<p>Delete the crew <strong>${foundry.utils.escapeHTML(crew.name)}</strong>? Headquarters using it will have no crew.</p>`, rejectClose: false }));
       if (!ok) return "";
       await deleteCrew(crew.id); this.ui.crewEdit = null;
       return `Crew "${crew.name}" deleted.`;
@@ -233,8 +236,8 @@ export class HqConsole extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #resetSpots() {
     const n = Object.keys(linkOf(this.scene)?.spots ?? {}).length;
     if (!n) return;
-    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "Reset buttons" },
-      content: `<p>Put the ${n} moved button${n === 1 ? "" : "s"} back where the art pack places ${n === 1 ? "it" : "them"}?</p>`, rejectClose: false });
+    const ok = await foundry.applications.api.DialogV2.confirm(dressed({ window: { title: "Reset buttons" },
+      content: `<p>Put the ${n} moved button${n === 1 ? "" : "s"} back where the art pack places ${n === 1 ? "it" : "them"}?</p>`, rejectClose: false }));
     if (!ok) return;
     return this.#run(async () => { await resetSpots(this.scene); return `${n} button${n === 1 ? "" : "s"} back in ${n === 1 ? "its" : "their"} original spot.`; });
   }
