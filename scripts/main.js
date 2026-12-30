@@ -102,6 +102,5 @@ Hooks.on("updateUser", (user, changed) => { if (user.isSelf && "character" in ch
 Hooks.on("updateWall", (wall, changed) => { if (wall.parent === canvas.scene && "ds" in changed && wall.flags?.[MODULE_ID]?.key) drawHotspots(); });
 for (const h of ["updateTile", "updateAmbientLight", "createScene", "deleteScene"]) Hooks.on(h, () => refreshConsole());
 
-// Deck (Interface Core 0.21+): its stylesheet before the first window opens, and the Classic pages at once when Deck gives up.
+// The look of our windows, before the first one opens.
 Hooks.once("ready", () => deckStyle());
-Hooks.on("raven-os-interface-core.deckStopped", () => { refreshConsole(); refreshVoteUi(); refreshPlayerConsole(); });

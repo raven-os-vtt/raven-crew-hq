@@ -1,4 +1,4 @@
-import { deckPart, deckStyle } from "./deck.js";
+import { page, deckStyle } from "./deck.js";
 import { MODULE_ID } from "./rules.js";
 import { loadPack } from "./pack.js";
 import { linkOf } from "./scene.js";
@@ -66,9 +66,8 @@ export class HqPlayerConsole extends HandlebarsApplicationMixin(ApplicationV2) {
       stash: HqPlayerConsole.#stash, activity: HqPlayerConsole.#activity, effects: HqPlayerConsole.#effects, fold: HqPlayerConsole.#fold,
     },
   };
-  static PARTS = { main: { template: `modules/${MODULE_ID}/templates/player.hbs` } };
+  static PARTS = page("player");
   _onRender(context, options) { super._onRender?.(context, options); deckStyle(this.element?.ownerDocument); }
-  _configureRenderParts(options) { return deckPart(super._configureRenderParts(options), "player", [".rhd-body"]); }
 
   ui = { status: "", unbuiltOpen: false };
 

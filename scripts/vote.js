@@ -1,4 +1,4 @@
-import { deckPart, deckStyle } from "./deck.js";
+import { page, deckStyle } from "./deck.js";
 import { MODULE_ID, levelsFor, tallyVote, voteCandidates } from "./rules.js";
 import { loadPack } from "./pack.js";
 import { linkOf, linkedScenes, readHq, isPrimaryGM } from "./scene.js";
@@ -136,9 +136,8 @@ export class VoteApp extends HandlebarsApplicationMixin(ApplicationV2) {
     position: { width: 480, height: 560 },
     actions: { pick: VoteApp.#pick, cast: VoteApp.#cast },
   };
-  static PARTS = { main: { template: `modules/${MODULE_ID}/templates/vote.hbs` } };
+  static PARTS = page("vote");
   _onRender(context, options) { super._onRender?.(context, options); deckStyle(this.element?.ownerDocument); }
-  _configureRenderParts(options) { return deckPart(super._configureRenderParts(options), "vote", [".rhd-body"]); }
   ui = { status: "", busy: false, first: null, second: null, loadedFor: null, hqId: null };
 
   async _prepareContext() {

@@ -22,7 +22,7 @@ All three are needed. Install and enable them **before** this module:
 |---|---|---|
 | Foundry VTT + Cyberpunk RED-Core | V13 (tested on 13.351) + 0.93.x (tested on 0.93.2) | |
 | **Pneuma's Crew Tools** | 2.0.4 or newer | From Pneuma's post in the FVTT Cyberpunk RED Discord |
-| **RAVEN//OS — Interface Core** | 0.6.0 or newer | `https://github.com/raven-os-vtt/raven-os-interface-core/releases/latest/download/module.json` |
+| **RAVEN//OS — Interface Core** | 0.26.0 or newer | `https://github.com/raven-os-vtt/raven-os-interface-core/releases/latest/download/module.json` |
 
 Interface Core supplies the look of every HQ window, so Foundry will not enable the HQ Extension without it. Moving effects also use JB2A (`jb2a_patreon`) when it is active; without it they are skipped.
 

@@ -7,7 +7,6 @@
 .ros.ros .rhq-root { height: 100%; }
 .ros.ros .rhq-root input[type="text"] { flex: 1; min-width: 0; max-width: 60%; }
 .ros.ros .rhq-root select { flex: 1; min-width: 0; max-width: 60%; color: var(--cyan); border-color: var(--cyan-dim); }
-.ros.ros .rhq-panel { border: 1px solid var(--cyan-dim); padding: 8px; margin-bottom: 6px; background: #071014; }
 .ros.ros .rhq-body { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 12px; }
 .ros.ros .rhq-root .ros-hd { margin-top: 10px; }
 .ros.ros .rhq-note { margin: 0 0 6px; font-size: 12px; color: var(--muted); }
@@ -19,20 +18,16 @@
 .ros.ros .rhq-row .st.good { color: var(--green); }
 .ros.ros .rhq-row.on { border-color: #2b3a20; }
 .ros.ros .rhq-step { flex: none; display: flex; gap: 4px; }
-.ros.ros .rhq-power { flex-wrap: wrap; }
 
 /* Kit components with the HQ's small extras (kept so the windows look as they did). */
 .ros.ros .rhq-root .ros-btn.on { box-shadow: inset 0 0 12px rgba(255, 70, 85, .35); }
 .ros.ros .rhq-root .ros-mini { min-width: 26px; }
 .ros.ros .rhq-root .ros-mini.cyan { margin-left: 8px; }
 .ros.ros .rhq-root .ros-mini.pick { color: #120608; background: var(--yellow); border-color: var(--yellow); }
-.ros.ros .rhq-root .ros-mini.pick2 { color: var(--cyan); border-color: var(--cyan); background: #061a1f; }
 .ros.ros .rhq-root .ros-status { min-width: 140px; }
 .ros.ros .rhq-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; margin: 0 0 6px; }
 .ros.ros .rhq-check { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--soft); min-width: 0; }
 .ros.ros .rhq-root input[type="checkbox"] { flex: none; }
-.ros.ros .rhq-banner { flex: none; padding: 8px 16px; border-bottom: 1px solid #5a5205; background: #1a1703; color: var(--yellow); font-size: 12px; }
-.ros.ros .rhq-banner.bad { border-color: var(--red-dim); background: #1c0a0d; color: var(--ros-red-text); }
 
 /* Button in the Crew Tools HUD (outside our window, so hex values are repeated). */
 #pneuma-crewtools-calendar .rhq-hudbtn { height: 26px; padding: 0 10px; border: 1px solid #7a2531; border-radius: 0; background: #1a0a0e; color: #f5e9ea; font: 700 12px Rajdhani, 'Arial Narrow', sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; width: auto; line-height: 1; white-space: nowrap; }
@@ -51,15 +46,8 @@
 /* Player console (ros kit from Interface Core; only layout bits here). */
 .ros.rhq-player .window-content { overflow: hidden; }
 .ros.ros .rhq-player-root { height: 100%; }
-.ros.ros .rhq-ptop { flex-direction: column; align-items: stretch; gap: 4px; }
-.ros.ros .rhq-pline { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-.ros.ros .rhq-pline .ros-title { overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; font-size: 22px; }
-.ros.ros .rhq-vote { font: 700 14px var(--ros-head); letter-spacing: .12em; text-transform: uppercase; color: var(--ros-yellow); }
 .ros.ros .rhq-pbody { flex: 1; display: flex; flex-direction: column; gap: 2px; }
 .ros.ros .rhq-pbody .ros-hd { margin-top: 10px; }
 .ros.ros .rhq-pbody .ros-hd:first-child { margin-top: 2px; }
 .ros.ros .ros-fold .rhq-count { color: var(--ros-muted); }
-.ros.ros .rhq-pills { display: flex; gap: 4px; }
 /* Leave base: purple (Lawless). */
-.ros.ros .ros-btn.rhq-leave { border-color: #4a3566; color: var(--purple); }
-.ros.ros .ros-btn.rhq-leave:hover:not(:disabled) { border-color: var(--purple); box-shadow: inset 0 0 12px rgba(199, 155, 255, .3); }

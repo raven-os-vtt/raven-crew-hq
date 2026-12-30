@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 (2026-12-30, clean-up, branch `cleanup`, not released)
+- One look: the Classic pages and their styles are gone. The windows look and work as they did on Deck. HQ's lines in chat are unchanged.
+- **Now requires Interface Core 0.26.0 or newer.**
+
 ## 1.2.1 (2026-12-28, Deck polish, branch `deck`, not released)
 - Deck: that Start and Stop are heard by everyone stands above the buttons.
 

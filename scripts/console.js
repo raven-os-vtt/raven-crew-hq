@@ -1,4 +1,4 @@
-import { deckPart, deckStyle, dressed } from "./deck.js";
+import { page, deckStyle, dressed } from "./deck.js";
 import { MODULE_ID, levelsFor, packSources } from "./rules.js";
 import { loadPack } from "./pack.js";
 import { voteState, candidateChoices, openVote, closeVote, clearVote, openVoteWindow, votersFor, setCrew, playerAccounts, suggestedVoters } from "./vote.js";
@@ -30,8 +30,7 @@ export class HqConsole extends HandlebarsApplicationMixin(ApplicationV2) {
       upgrade: HqConsole.#upgrade, crewNew: HqConsole.#crewNew, crewEditOpen: HqConsole.#crewEditOpen, crewCancel: HqConsole.#crewCancel, crewSave: HqConsole.#crewSave, crewDelete: HqConsole.#crewDelete, emblemBrowse: HqConsole.#emblemBrowse, voteOpen: HqConsole.#voteOpen, voteClose: HqConsole.#voteClose, voteClear: HqConsole.#voteClear, voteView: HqConsole.#voteView, mode: HqConsole.#mode, alarm: HqConsole.#alarm, dayNight: HqConsole.#dayNight, resetSpots: HqConsole.#resetSpots,
     },
   };
-  static PARTS = { main: { template: `modules/${MODULE_ID}/templates/console.hbs` } };
-  _configureRenderParts(options) { return deckPart(super._configureRenderParts(options), "console", [".rhd-body"]); }
+  static PARTS = page("console");
 
   ui = { status: "", busy: false, sceneId: null, crewEdit: null };
 
